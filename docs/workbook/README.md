@@ -323,9 +323,9 @@ Wear the appliance and:
 
 #### Protocol: what the person said and did (bullets)
 
-- Vorsicht: beim Grüßen ist die Hand womöglich senkrecht zum Boden
-- Lieber leichtes Feedback für wenn es gut läuft? Könnte motivieren! (nicht zu penetrant!)
-- Leichtes grünes LED-Leuchten
+- Caution: when greeting someone, the hand may be perpendicular to the ground
+- Rather give light feedback when things go well? Could be motivating! (not too intrusive!)
+- Soft green LED glow
 
 | Two patterns I noticed | One surprising phenomenon |
 |------------------------|---------------------------|
