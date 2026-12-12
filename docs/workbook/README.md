@@ -295,15 +295,17 @@ Which phenomenon of the body or the setting shows your problem? Which signal doe
 - [x] Blink and Serial output work on my XIAO.
 - [ ] I read the sensor values my device needs (IMU and/or microphone and/or extra sensor).
 - [ ] My device gives feedback to the user (LED, vibration, BLE message to phone …).
-- [ ] Code is in my repository (link on the cover page).
+- [x] Code is in my repository (link on the cover page).
 
 #### How I checked that the readings are right (test, plot, comparison)
 
-&nbsp;
+Plot of IMU 3 axes accelerometer
+
+![[IMU_Graph_in_g.png]]
 
 #### What the AI wrote, what I changed or fixed myself
 
-&nbsp;
+Blink, Serial, IMU sensor check are all example scripts from the libraries, so no Ai, but I also just put in the right pins / baude rate, rest is stock.
 
 ---
 
