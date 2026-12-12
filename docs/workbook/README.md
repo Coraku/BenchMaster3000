@@ -488,10 +488,10 @@ One line per use. Add rows as needed.
 |------|------|------|------------------|---------------------------|
 | 24.11.2026 | 2 (AI check) | Claude Sonnet 5.5 and Opus 5.5 (Anthropic) | Read the workbook and complement the current step | Changed nothing, noted the thumb check for the suicide grip |
 | 12.12.2026 | 6 (PCB / component selection) | Claude Opus 5.5 (Anthropic) | Which MOSFET is in the BOM and what it is for | Suggested P-channel MOSFET AO3401A (SOT-23, JLCPCB basic part C15127) as a high-side switch that cuts the 3.3 V supply of all 8 Hall sensors when not measuring, so the 200 mAh battery is not drained; switches at 3.3 V gate voltage, driven directly by a GPIO of the MG24. Adopted this design decision |
-|      |      |      |                  |                           |
-|      |      |      |                  |                           |
-|      |      |      |                  |                           |
-|      |      |      |                  |                           |
+| 12.12.2026 | all (documentation) | Claude Opus 5.5 (Anthropic) | Convert the workbook from .docx to Markdown, fix spelling, translate the Step 5 protocol to English | Reviewed the list of spelling corrections in the pull request; content otherwise unchanged; approved the translation |
+| 12.12.2026 | 6 (component selection, BOM) | Claude Opus 5.5 (Anthropic) | Find suitable Hall sensors, analog mux, LEDs and magnets on Mouser/DigiKey and draft a BOM | Decided myself: THT sensors, max. €2.50 per sensor, hand-solder the mux, plain red/green LEDs instead of WS2811. Datasheet values still to be checked by me during PCB design (open) |
+| 12.12.2026 | 6 (PCB) | Claude Opus 5.5 (Anthropic) | Step-by-step KiCad guide for the PCB (anchor, distribution and sensor boards on one panel) | Will follow it while designing; pinout and footprints still to be checked against the datasheets by me (open) |
+| 12.12.2026 | all (planning) | Claude Opus 5.5 (Anthropic) | To-do list of what is still missing in the workbook, compared with the template | Set the real deadlines myself; list marks template items vs. AI suggestions |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
