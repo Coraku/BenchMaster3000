@@ -45,15 +45,17 @@ Laurin already has the JST XH parts, so they are not in this BOM. Needed: 1 × 6
 
 Common 0603 values are JLCPCB Basic parts (pick the exact LCSC numbers in the KiCad JLC library when laying out).
 
-| Value | Qty | Where |
-|-------|-----|-------|
-| 100 nF | 8 | 1 per sensor breakout |
-| 100 nF | 2 | Mux, anchor |
-| 10 µF | 2 | 3V3 bulk on anchor and distribution |
-| 1–10 nF | 1 | Optional, on the mux output (AOUT) |
-| 10 kΩ | 1 | Gate pull-up of AO3401A |
-| 330 Ω | 2 | Red LED resistors |
-| 68–100 Ω | 2 | Green LED resistors |
+| Value | Qty | Where | LCSC (JLC Basic) |
+|-------|-----|-------|------------------|
+| 100 nF | 8 | 1 per sensor breakout (DRV5055 VCC) | C14663 |
+| 100 nF | 2 | Mux VCC, anchor 3V3 | C14663 |
+| 10 µF | 2 | 3V3 bulk on anchor, 3V3_SENS bulk on distribution | C19702 |
+| 1 kΩ + 1 nF | 1 + 1 | RC at the ADC pin for AOUT (never a cap directly on the sensor output) | C21190, C1588 |
+| 10 kΩ | 1 (+3 optional) | Gate pull-up of AO3401A; optional pull-downs on S0–S2 | C25804 |
+| 100 Ω | 1 + 2 | Optional gate series resistor; green LED resistors | C22775 |
+| 330 Ω | 2 | Red LED resistors | C23138 |
+
+Wiring details per part: [kicad-tutorial.md](kicad-tutorial.md), section 4.
 
 ## Sensor options compared (THT, ≤ €2.50)
 
