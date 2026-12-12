@@ -97,6 +97,20 @@ needs 10 wires (3V3_SENS, GND, 8 × OUT) instead of 6.
 Power: all sensors hang on one switched 3V3 line (P-MOSFET on the anchor, controlled by a GPIO), so the
 firmware can turn them off between sessions.
 
+### Design decision: MCU/IMU stays on the wrist, not on the back of the hand
+
+**Decision (Laurin, 2026-12-12):** The whole system (XIAO MG24 with its IMU, anchor board, battery) is **not**
+moved onto the back of the hand. It stays on the wrist/forearm. Laurin's reasoning: the back of the hand
+would be the wrong place for the IMU.
+
+Added rationale (not from Laurin, for the workbook):
+- The IMU is the forearm reference. It gives the forearm's orientation in space (e.g. detecting that the
+  forearm is vertical, as during a bench press rep, which can be used to switch the Hall sensors on).
+- The hand angle relative to the forearm comes from the Hall encoder chain (wrist joints first).
+- An IMU on the back of the hand would move together with exactly the motion that is to be measured,
+  and the reference to the forearm would be lost.
+- Only the distribution board sits on the back of the hand.
+
 ## 3. Feedback LEDs
 
 Decision (Laurin, 2026-12-12): no addressable LEDs. Instead **4 plain SMD LEDs on the anchor board**,
