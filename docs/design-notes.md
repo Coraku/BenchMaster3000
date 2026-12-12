@@ -114,7 +114,7 @@ The anchor board is then mirror-symmetric and the same board works on the left a
 
 ## 4. PCB concept
 
-Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bites / break-off tabs.
+Three kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bites; the boards are separated by hand with a Dremel (see 4.4).
 
 ```
  forearm / wrist                back of hand                      fingers
@@ -160,9 +160,14 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
 
 - Rough area: anchor about 30 × 25 mm, distribution about 45 × 35 mm, 8 breakouts at about 12 × 10 mm each.
   This fits on 100 × 100 mm with space for rails.
-- Mouse bites (0.5 mm holes) or V-cuts between the boards.
-- To check with the course's group order (PCB feedback 15.12., order 18.12.): whether several
-  different boards on one panel are allowed at the 10 × 10 cm price. Some fabs charge extra for this.
+- Decision (Laurin, 2026-12-12): **one continuous 100 × 100 mm outline** on Edge.Cuts, no mouse bites, drill rows,
+  V-cuts or slots. JLCPCB counts every board that is separable by V-cut, milling or drill holes as a separate design
+  and charges extra; one outline without separation features counts as one design
+  ([JLCPCB help](https://jlcpcb.com/help/article/different-design-in-your-pcb-files)).
+- Sub-boards are drawn as cut lines on the silkscreen. 3 mm cutting lanes between boards, with a copper keepout
+  on all layers. Tracks/copper ≥ 1 mm, SMD parts ≥ 2 mm, THT pads ≥ 1.5 mm from the lane edge.
+- Cut at home with a Dremel (diamond or fibre-reinforced disc), wet or with a vacuum at the cut, P2/P3 mask and goggles
+  (FR4 glass-fibre dust). Cut first, then solder the THT parts. Details: [kicad-tutorial.md](kicad-tutorial.md), section 8.
 
 ### Connector notes
 
