@@ -1,0 +1,500 @@
+# Device Workbook
+
+**Ubiquitous Computing · WS 2026/27**
+
+*From a real problem to your own working device – one section per step*
+
+| Field                            | Your entry                                                                     |
+|----------------------------------|--------------------------------------------------------------------------------|
+| Name                             | Laurin Lack                                                                    |
+| Matriculation number             | 2702126                                                                        |
+| Device working title             | BenchMaster 3000                                                               |
+| Your device in one sentence      | Never hurt yourself during Bench Press again!                                  |
+| Where it is worn or used         | During Bench Press (Gym)                                                       |
+| Repository link (code, PCB, CAD) | [github.com/Coraku/BenchMaster3000](https://github.com/Coraku/BenchMaster3000) |
+
+Michael Beigl · TECO / Pervasive Computing Systems · Karlsruhe Institute of Technology
+
+## Contents
+
+- [How to use this workbook](#how-to-use-this-workbook)
+- [Step 1 – Observe and find the problem](#step-1--observe-and-find-the-problem)
+- [Step 2 – Ideate](#step-2--ideate)
+- [Step 3 – Prototype and feedback](#step-3--prototype-and-feedback)
+- [Step 4 – Sensing and firmware](#step-4--sensing-and-firmware)
+- [Step 5 – Formative study](#step-5--formative-study)
+- [Step 6 – PCB](#step-6--pcb)
+- [Step 7 – Enclosure](#step-7--enclosure)
+- [Step 8 – Assembly](#step-8--assembly)
+- [Step 9 – Evaluation and reflection](#step-9--evaluation-and-reflection)
+- [AI log](#ai-log)
+
+---
+
+## How to use this workbook
+
+Everyone builds their own device. This workbook documents your path through the nine steps of the exercise. It is part of your oral exam: we discuss your device and this workbook.
+
+- Fill in the grey fields. Replace the grey hints with your text, photos and screenshots. Keep it short: bullets and pictures beat long text.
+- There are **two submissions** on ILIAS (preliminary dates), each as PDF named **Matrikelnummer_Workbook.pdf**: **Fri 11.12.2026** (Steps 1–7, plus Gerber zip, BOM and STL) and **Fri 12.2.2027** (the complete workbook). Deadline 23:59, no exceptions. **All dates in this workbook are preliminary**: delivery delays or unfinished exercises can shift them; changes are announced on ILIAS.
+- Photos of hand sketches and prototypes are fine (phone camera). Every picture needs a one-line caption.
+- Bring your device and the final workbook to the oral exam.
+
+### Working with AI
+
+You may use AI tools for coding, PCB layout, CAD, literature search and wording. That is how devices are built today. What AI cannot do for you, and what we therefore ask for, is evidence from the real world:
+
+- Observing real people and talking to them (Steps 1, 3, 5, 9) must be done by you. Invented observations or interviews are an exam failure.
+- Your decisions (which problem, which concept, which sensor) must be yours, with your reasons.
+- Every factual claim an AI gives you about the body, sensors or components must be checked in a source you opened yourself. Name the source.
+- Code and designs that AI produced must work and you must be able to explain them in the exam.
+- Log your AI use in the AI log at the end (one line per use is enough).
+
+*This is why this workbook asks for observations, photos, test results and decisions, and no longer for long persona texts, requirement specifications or cost models: an AI writes those in seconds, but it cannot watch your users.*
+
+### The steps
+
+| Step                           | Phase                | Exercise / date (preliminary) | Submitted with                     |
+|--------------------------------|----------------------|-------------------------------|------------------------------------|
+| 1 Observe and find the problem | Problem (Empathize)  | Kickoff 3.11., E01 10.11.     | Submission 1 (11.12., preliminary) |
+| 2 Ideate                       | Idea                 | E01 10.11.                    | Submission 1 (11.12., preliminary) |
+| 3 Prototype and feedback       | Solution Development | E02 25.11.                    | Submission 1 (11.12., preliminary) |
+| 4 Sensing and firmware         | Hardware, Software   | E03 take-home from 10.11.     | Submission 1 (11.12., preliminary) |
+| 5 Formative study              | Evaluation           | E04 take-home from 1.12.      | Submission 1 (11.12., preliminary) |
+| 6 PCB                          | Hardware             | E05 2.12.                     | Submission 1 (11.12., preliminary) |
+| 7 Enclosure                    | Enclosure            | E06 8.12.                     | Submission 1 (11.12., preliminary) |
+| 8 Assembly                     | Implementation       | E07 9.12., E10 12.1.–3.2.     | Submission 2 (12.2., preliminary)  |
+| 9 Evaluation and reflection    | Evaluation           | E09 2.2., take-home           | Submission 2 (12.2., preliminary)  |
+
+---
+
+## Step 1 – Observe and find the problem
+
+> **Phase:** Problem (Empathize – Discover is covered in the lecture) · Kickoff 3.11., Exercise E01 10.11. · Submission 1 (preliminary): Fri 11.12.2026 · about 2 h
+
+The exercise starts with Empathize: you observe real people. Good devices start from a real problem of real people, not from a sensor. A problem statement names the problem, the setting and the user: “Students forget to drink enough water during long library sessions”, not “I build a hydration sensor”.
+
+**What to do**
+
+1. Choose an everyday activity with a health aspect (sleep, sitting, eating, sports, stress, medication, care …).
+2. Observe it unobtrusively for at least 20 minutes, at a real place. Note what people do. Mark each note as Pattern (repeats, seen more than twice) or Phenomenon (unusual, surprising).
+3. Write 3–4 problem statements: problem + setting + user.
+4. In E01, cluster your notes and score your problems in the decision matrix. Choose one.
+
+### Observation log
+
+| When / where | What I saw or heard                         | Pattern or phenomenon                  |
+|--------------|---------------------------------------------|----------------------------------------|
+| Gym          | People doing their Workouts                 | Controlled, slow movement (pattern)    |
+| Gym          | People looking at their Hands / arms / legs | Supervising their actions (phenomenon) |
+| Gym          | People looking at their Phones              | Phenomenon                             |
+|              |                                             |                                        |
+|              |                                             |                                        |
+|              |                                             |                                        |
+
+#### Photo or sketch of the setting (no faces without consent)
+
+*[insert photo or sketch + one-line caption]*
+
+### Problem statements
+
+| #   | Problem                                                                            | Setting                                   | User                             |
+|-----|------------------------------------------------------------------------------------|-------------------------------------------|----------------------------------|
+| 1   | Doing the Workout Wrong (physical harm), e.g. Wrong wrist position during benching | Gym, training alone, new User             | New, maybe motivated gym member  |
+| 2   | Getting distracted by the phone                                                    | Training alone, also blocking the machine | Any gym member                   |
+| 3   | Not training enough                                                                | Low motivation, maybe alone               | Any non-hustling gym member      |
+| 4   | Doing the Workout non-optimal                                                      | Non-optimal time to gain ratio            | New user or user with bad habits |
+
+### Decision matrix (1 = poor, 5 = good)
+
+| Problem # | Matters to the user | Observed, not assumed | Sensing possible | Doable in one semester | Low risk for users | Sum |
+|:---------:|:-------------------:|:---------------------:|:----------------:|:----------------------:|:------------------:|:---:|
+| 1         | 5                   | 5                     | 5                | 5                      | 5                  | 25  |
+| 4         | 3                   | 4                     | 4                | 4                      | 5                  | 20  |
+| 2         | 3                   | 5                     | 5                | 5                      | 5                  | 23  |
+
+#### My chosen problem and why (3 sentences)
+
+*[problem + setting + user, and why this one]*
+
+The Problem that people harm themselves with bad workout habits, especially with a misaligned wrist during benching. The Setting is in a public gym on a bench (so vertically), with the user having to feel little to no interference with his range of motion.
+
+#### Who is my user? (5 lines, based on what you observed – no invented life story)
+
+*[age group, situation, what they do today, what bothers them, what they would not accept]*
+
+Young Adults but no hard limit, active environment, optimally they are prepared (warmed up body, lower risk of tendon/ muscle harm), probably after workday -> tired? Distracted?, bothered maybe by full gym, low energy, but they still want to finish their workout  
+-> tired, unfocussed and maybe inexperienced gym-goers would be the main focus, probably highest risk of harm
+
+> [!NOTE]
+> **AI:** Do not let an AI invent observations or personas. You may ask an AI to challenge your problem statement (“what is unclear, what is a solution in disguise?”). Log it.
+
+---
+
+## Step 2 – Ideate
+
+> **Phase:** Idea · Exercise E01 10.11. · Submission 1 (preliminary): Fri 11.12.2026 · about 1 h
+
+The 10+10 method: first many different concepts, then many variations of the best one. Sketch by hand; speed and quantity matter, not beauty.
+
+**What to do**
+
+1. Sketch 10 different concepts for your problem in 10 minutes (one per sticky note or box).
+2. Pick the 1–4 most promising ones (80:20 rule) and say why.
+3. Sketch 10 details or variations of the chosen concept.
+4. Draw your final concept with annotations: where on the body, what is sensed, how the user notices it.
+
+### First 10 concepts (photo of your hand sketches)
+
+| | |
+|:---:|:---:|
+| **1. Reminder (not on the Wrist)**<br><img src="images/step2-concept-01-reminder.png" width="255" alt="Concept 1: Reminder (not on the Wrist)"> | **2. Fixed Wrist**<br><img src="images/step2-concept-02-fixed-wrist.png" width="242" alt="Concept 2: Fixed Wrist"> |
+| **3. Strings from the fingers**<br><img src="images/step2-concept-03-strings-fingers.png" width="224" alt="Concept 3: Strings from the fingers"> | **4. Magnets & Hall Effect Sensors**<br><img src="images/step2-concept-04-magnets-hall.png" width="247" alt="Concept 4: Magnets & Hall Effect Sensors"> |
+| **5. Spikes**<br><img src="images/step2-concept-05-spikes.png" width="266" alt="Concept 5: Spikes"> | **6. Strings from the Wrist**<br><img src="images/step2-concept-06-strings-wrist.png" width="300" alt="Concept 6: Strings from the Wrist"> |
+| **7. Optical Measurement**<br><img src="images/step2-concept-07-optical.png" width="221" alt="Concept 7: Optical Measurement"> | **8. Metal Contacts**<br><img src="images/step2-concept-08-metal-contacts.png" width="233" alt="Concept 8: Metal Contacts"> |
+| **9. Automatic Visual Supervision**<br><img src="images/step2-concept-09-visual-supervision.png" width="228" alt="Concept 9: Automatic Visual Supervision"> | **10. Mechanical Strain Gauges**<br><img src="images/step2-concept-10-strain-gauges.png" width="243" alt="Concept 10: Mechanical Strain Gauges"> |
+
+### Chosen concept and why (3 sentences)
+
+*[which concept, which criteria decided]*
+
+**4. Magnetic Encoders**
+
+- No Mechanical Interaction
+- Sensor Cheap
+- Would be a satisfactory solution (I assume)
+
+### 10 variations of the chosen concept (photo)
+
+*[insert photo + caption]*
+
+| | |
+|:---:|:---:|
+| **The Classic**<br><img src="images/step2-variation-01-classic.png" width="225" alt="Variation: The Classic"> | **3 Points, the Minimalist**<br><img src="images/step2-variation-02-minimalist.png" width="210" alt="Variation: 3 Points, the Minimalist"> |
+| **In between, the cryptic**<br><img src="images/step2-variation-03-cryptic.png" width="225" alt="Variation: In between, the cryptic"> | **Active Electromagnets, the Tesla**<br><img src="images/step2-variation-04-tesla.png" width="273" alt="Variation: Active Electromagnets, the Tesla"> |
+| **Two IMUs for solving the state estimation, the Different**<br><img src="images/step2-variation-05-different.png" width="238" alt="Variation: Two IMUs, the Different"> | **Over/Under design, the Swapped**<br><img src="images/step2-variation-06-swapped.png" width="246" alt="Variation: Over/Under design, the Swapped"> |
+
+I have to be honest here, the rest were primarily to fill the 10, not really new ideas
+
+| | |
+|:---:|:---:|
+| **Two magnets on the side, the Duo**<br><img src="images/step2-variation-07-duo.png" width="202" alt="Variation: Two magnets on the side, the Duo"> | **Three Magnets in a non-parallel assortion, the Bent**<br><img src="images/step2-variation-08-bent.png" width="257" alt="Variation: Three Magnets, the Bent"> |
+| **„Ball-joint“ Style, the Complex**<br><img src="images/step2-variation-09-complex.png" width="209" alt="Variation: Ball-joint Style, the Complex"> | **One Large Magnet, the Heavy**<br><img src="images/step2-variation-10-heavy.png" width="257" alt="Variation: One Large Magnet, the Heavy"> |
+
+### Final concept sketch with annotations
+
+*[insert annotated sketch: body location, sensed signal, feedback to the user]*
+
+On Wrist, Sensing Wrist position with Hall Effect, Movement of Hands with IMU (if missing, User on Phone!), Finger position with Hall effect (optional, with the IMU overkill. PCB with optional Ports!)
+
+<p align="center"><img src="images/step2-final-concept.png" width="360" alt="Final concept sketch with annotations"></p>
+
+Why Chosen? – Simpler design from the assortion, classic in Data-gloves (proven design), I will return for the 9 other derivations after paper prototyping
+
+### AI check, only after your own 10: ask an AI for 5 more concepts. What did it add that you had not thought of?
+
+*[one or two lines – “nothing useful” is a valid answer]*
+
+**Sonnet 5.5:** bit confused what it shall do, most of the ideas was stuff I already voted out. One good Idea, but for a later phase: maybe some stuff can be hidden in a Wrist Band, common to wear during sports. Generally, the free Model was overwhelmed by giving it the whole file.
+
+**Opus 5.5:**
+
+This did a lot. It also wrote the following summary itself:
+
+> Opus 5.5: added what my 10 lacked: sensing the cause (where the bar sits in the palm, measured with pressure pads) instead of the wrist angle, a thumb-grip check as a more acute safety risk, and *when* to give feedback (a buzz mid-rep could startle). I'm carrying the feedback timing into the Step 3 interview.
+
+It added the following 5 points:
+
+1. **Measure where the bar sits, not the wrist angle.**  
+   The wrist bends back because the bar sits too high in the palm, near the fingers instead of over the heel of the hand. Two or three thin pressure pads (FSRs) in a half-glove, one at the heel of the palm and one at the finger base, would show where the load is.
+2. **Use only the built-in IMU and the rules of the exercise.**  
+   In a good bench press the forearm stays roughly vertical under the bar. If the XIAO sits on the back of the hand, its own IMU can measure the hand's tilt against gravity during the press.
+3. **Thumb check before unracking.**  
+   A grip without the thumb wrapped around the bar ("suicide grip") is the acute danger on the bench, because the bar can slip onto the chest or neck. A bent wrist mostly causes slow, chronic strain.
+4. **Choose when the feedback comes, not just how.**  
+   All 10 of your concepts are about sensing, and none is about feedback. A sudden buzz in the middle of a heavy rep could startle a tired beginner, which is your own target user, and that is a safety risk in itself.
+5. **Teach-in instead of fixed limits.**  
+   Wrist anatomy, glove fit and magnet position change from person to person and between sessions. Before the first set, the user (ideally with a trainer) takes a correct grip and presses a button. The device saves that as "good" and warns only when the grip moves away from it.
+
+It also added what parts I should have a look at in the doc until now:
+
+- **Scope creep in the final sketch**
+- **"Chosen concept and why":**
+- **Decision matrix:** Problem 1 scores 5/5 on "Sensing possible" before you've tested anything. A 4 is more honest and easier to defend.
+- **Check claims yourself:**
+
+I will definitely take these into account, as they appear sensible to me
+
+---
+
+## Step 3 – Prototype and feedback
+
+> **Phase:** Solution Development · Exercise E02 25.11. · Submission 1 (preliminary): Fri 11.12.2026 · about 1 h
+
+A cardboard prototype in real size shows quickly whether placement, size and interaction work. It is built to be thrown away.
+
+**What to do**
+
+1. Build your device from cardboard, tape and paper in real size, including where the electronics, battery and buttons would go.
+2. Wear or use it for 10 minutes yourself.
+3. Interview a fellow student with the six questions below, using your prototype. Then swap roles.
+4. Decide on three changes.
+
+| Photo 1: the prototype | Photo 2: worn or in use |
+|:---:|:---:|
+| <img src="images/step3-prototype.png" width="283" alt="Photo 1: the cardboard prototype"> | <img src="images/step3-prototype-worn.jpeg" width="351" alt="Photo 2: prototype worn"> |
+
+#### What does this prototype test? (size, placement, interaction …)
+
+Size and Placement, not weight, mainly collision during usage
+
+### Peer interview (about 3 minutes per question)
+
+| Question                                          | Answer of my interviewee                                                        |
+|---------------------------------------------------|---------------------------------------------------------------------------------|
+| 1 Describe the situation where you would use it.  | Gym, if I don't know how to really do bench pressing as a support or guideline  |
+| 2 How would you use the device in that situation? | Put on, look for the light signals, keep right position, react on signals       |
+| 3 What is good about it?                          | Flexible, easy to wear, not annoying, adds value for beginners                  |
+| 4 What is bad about it?                           | Isn't a glove yet, could be more dynamic and customizable for different persons |
+| 5 What is unusual or surprising?                  | Gym as a use case, topic unknown till now                                       |
+| 6 Tips for building it?                           | Using a Biking Glove as a Base                                                  |
+
+### Three changes I will make
+
+| #   | Change                                                   | Reason (which observation or answer)                                                      |
+|-----|----------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| 1   | Use one Base (Bike Glove) for all systems                | Less difference between user and sessions in placement, easier handling                   |
+| 2   | Place the chip like a watch but a bit back               | Better placement, less interference while bending the hand                                |
+| 3   | Only use sensors + magnets on the upper side of the Hand | Less interference while bending the hand, should still measure the full angle of the hand |
+
+---
+
+## Step 4 – Sensing and firmware
+
+> **Phase:** Hardware, Software · Exercise E03 (XIAO, take-home from 10.11.) · Submission 1 (preliminary): Fri 11.12.2026 · about 4 h
+
+Your device runs on the Seeed Studio XIAO MG24 Sense: Bluetooth LE 5.3, a 6-axis motion sensor (IMU) and an analog microphone on 21 × 17.8 mm. Decide what your device must sense, how, and get it running.
+
+### From phenomenon to sensor
+
+Which phenomenon of the body or the setting shows your problem? Which signal does it produce? Which sensor measures it? Check every claim in a source you opened yourself.
+
+| Phenomenon                                 | Measurable signal                           | Sensor (XIAO built-in or extra)         | Source (link)                                                                                         |
+|--------------------------------------------|---------------------------------------------|-----------------------------------------|-------------------------------------------------------------------------------------------------------|
+| Position of the Hand / Wrist to the Ground | Relative Position to the Ground (Gravity)   | 6-axis IMU                              | /                                                                                                     |
+| Relative Position Hand / Wrist             | For fixed magnet on hand: strength magfield | DRV5055A4QLPG<br>Hall Effect Sensor     | <https://www.digikey.de/de/products/detail/texas-instruments/DRV5055A4QLPG/9371283>                   |
+|                                            |                                             |                                         |                                                                                                       |
+
+#### Block diagram: XIAO, sensors, actuators (LED, vibration …), power, BLE, phone or PC
+
+<p align="center"><img src="images/step4-block-diagram.png" width="281" alt="Block diagram"></p>
+
+### Firmware status
+
+- [x] Blink and Serial output work on my XIAO.
+- [ ] I read the sensor values my device needs (IMU and/or microphone and/or extra sensor).
+- [ ] My device gives feedback to the user (LED, vibration, BLE message to phone …).
+- [ ] Code is in my repository (link on the cover page).
+
+#### How I checked that the readings are right (test, plot, comparison)
+
+&nbsp;
+
+#### What the AI wrote, what I changed or fixed myself
+
+&nbsp;
+
+---
+
+## Step 5 – Formative study
+
+> **Phase:** Evaluation (early) · Exercise E04 (take-home from 1.12.) · Submission 1 (preliminary): Fri 11.12.2026 · about 2 h
+
+Test the idea before the hardware is finished. A think-aloud session with your cardboard prototype shows misunderstandings early. The ESM questionnaire you write now is used again in Step 9.
+
+### Think-aloud session with one person outside the course
+
+#### Task you gave (2–3 sentences, realistic, e.g. “you sit at your desk and get the reminder …”)
+
+Wear the appliance and:
+
+- Use it in everyday activities (shouldn't interfere)
+- Use it for bench pressing (should work)
+
+#### Protocol: what the person said and did (bullets)
+
+- Vorsicht: beim Grüßen ist die Hand womöglich senkrecht zum Boden
+- Lieber leichtes Feedback für wenn es gut läuft? Könnte motivieren! (nicht zu penetrant!)
+- Leichtes grünes LED-Leuchten
+
+| Two patterns I noticed | One surprising phenomenon |
+|------------------------|---------------------------|
+|                        |                           |
+
+#### One design change based on this session (3–5 sentences: what, which observation, what it should improve)
+
+Only notify the user when the arm is orthogonal to the ground. Here we also noticed that this can happen when for example waving at someone. This generally leads me to double-check (multiple sensor values) when to give feedback at all, and also give softer + also positive feedback
+
+### ESM questionnaire draft (3–5 questions, at least one Likert and one open question)
+
+| Question | Type (Likert, yes/no, open) | When asked (trigger) | What it measures |
+|----------|-----------------------------|----------------------|------------------|
+|          |                             |                      |                  |
+|          |                             |                      |                  |
+|          |                             |                      |                  |
+|          |                             |                      |                  |
+|          |                             |                      |                  |
+
+---
+
+## Step 6 – PCB
+
+> **Phase:** Hardware · Exercise E05 2.12. (with Lecture 08) · Submission 1 (preliminary): Fri 11.12.2026 (with Gerber zip and BOM) · about 3 h
+
+You design a small add-on board that plugs onto your XIAO MG24 Sense and carries what your device needs beyond it (button, LED or vibration, extra sensor, battery connector). Start from the KiCad starter project provided in E05. Your concept, sensors and actuators must be fixed by 2.12. All boards and parts are ordered together on 18.12., so the deadline is fixed: we check every board, and if something must be fixed you get feedback by 15.12. and fix it by 17.12.
+
+| Schematic (screenshot) | Layout, top and bottom (screenshot) |
+|------------------------|-------------------------------------|
+|                        |                                     |
+
+### Parts on my board
+
+| Reference | Part (supplier, order no.) | Package (THT preferred) | Why I need it |
+|-----------|----------------------------|-------------------------|---------------|
+|           |                            |                         |               |
+|           |                            |                         |               |
+|           |                            |                         |               |
+|           |                            |                         |               |
+|           |                            |                         |               |
+
+| Board size (mm) | Mounting holes | Connectors at board edge |
+|-----------------|----------------|--------------------------|
+|                 |                |                          |
+
+### Checklist before upload
+
+- [ ] DRC shows 0 errors.
+- [ ] Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free.
+- [ ] Battery connector polarity checked against the battery datasheet.
+- [ ] Matriculation number in the silkscreen.
+- [ ] Board fits the size limit of the template; outline exported for the enclosure (Step 7).
+- [ ] Gerber files zipped and uploaded as Matrikelnummer_gerber.zip.
+
+> [!NOTE]
+> **AI:** AI may help with the schematic and with reading datasheets. Pin assignments and footprints from an AI must be checked against the datasheet: a wrong pin costs your board.
+
+---
+
+## Step 7 – Enclosure
+
+> **Phase:** Enclosure · Exercise E06 8.12. · Submission 1 (preliminary): Fri 11.12.2026 (with STL) · about 2 h
+
+Model the enclosure around your PCB in Fusion (or another CAD tool). TECO prints all 45 enclosures over the winter break, so the print must be small and simple.
+
+#### Render of the enclosure (with the PCB inside if possible)
+
+*[insert render + caption]*
+
+### Key dimensions
+
+| Item                                 | Dimension (mm) |
+|--------------------------------------|----------------|
+| Outer size (L × W × H)               |                |
+| Inner space for PCB + clearance      |                |
+| USB-C opening                        |                |
+| Openings for button, LED, microphone |                |
+| Strap, clip or mounting              |                |
+| Wall thickness                       |                |
+
+### Checklist before upload
+
+- [ ] Enclosure fits the size and print-time limit given in E06.
+- [ ] Walls at least 1.6 mm; no large overhangs that need support.
+- [ ] USB-C reachable for charging and flashing.
+- [ ] Matriculation number embossed on the inside.
+- [ ] STL exported in mm and uploaded as Matrikelnummer_enclosure.stl.
+
+---
+
+## Step 8 – Assembly
+
+> **Phase:** Implementation · Soldering practice E07 9.12., Assembly E10 12.1.–27.1., Show & Tell 3.2. · Submission 2 (preliminary): Fri 12.2.2027 · in the exercise
+
+Solder your add-on PCB, stack it with the XIAO, put everything into the printed enclosure and flash your firmware. At the end it must work without the laptop.
+
+| Photo: the finished device | Photo: worn or in use |
+|----------------------------|-----------------------|
+|                            |                       |
+
+#### Link to a video of the working device (max. 30 seconds)
+
+&nbsp;
+
+### What works
+
+| Function | Works? | Note |
+|----------|--------|------|
+|          |        |      |
+|          |        |      |
+|          |        |      |
+|          |        |      |
+|          |        |      |
+
+#### Problems during assembly and how I fixed them
+
+&nbsp;
+
+---
+
+## Step 9 – Evaluation and reflection
+
+> **Phase:** Evaluation · Exercise E09 2.2., then take-home (3.2.–11.2.) · Submission 2 (preliminary): Fri 12.2.2027 · about 3 h
+
+Test the finished device with 2–3 people in the real setting and use your ESM questionnaire from Step 5. Then look back.
+
+#### Study setup: who, where, how long, which task
+
+&nbsp;
+
+### Results of the ESM questionnaire
+
+| Question | Person 1 | Person 2 | Person 3 |
+|----------|----------|----------|----------|
+|          |          |          |          |
+|          |          |          |          |
+|          |          |          |          |
+|          |          |          |          |
+|          |          |          |          |
+
+#### Three findings
+
+*[1 … 2 … 3 …]*
+
+#### What I would change in the next version
+
+&nbsp;
+
+#### Reflection: where did AI help most, where did it mislead me?
+
+&nbsp;
+
+---
+
+## AI log
+
+One line per use. Add rows as needed.
+
+| Date | Step | Tool | What I asked for | What I checked or changed |
+|------|------|------|------------------|---------------------------|
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
+|      |      |      |                  |                           |
