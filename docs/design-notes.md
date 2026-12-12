@@ -28,52 +28,81 @@ by the sensor rotates with the joint, so the joint angle can be read.
 
 Total: 8 encoders. Always the lowest flexion joint of each finger is used.
 
-### Sensor choice: 3D Hall (TMAG5273) instead of 1D Hall (DRV5055)
+### Sensor choice: analog 1D Hall in TO-92 (THT), DRV5055A3
 
-The workbook planned the TI DRV5055 (single-axis, analog). It works, but for an angle encoder it has drawbacks:
+Requirements from Laurin: through-hole (THT) package, at most €2.50 per sensor, cheaper is better.
+3D/angle sensors such as the TMAG5273 are SMD only, so the design uses an analog single-axis
+linear Hall sensor in TO-92 instead.
 
-- It measures one field component only. With a rotating magnet the output follows roughly `B·cos(θ)`,
-  so it is nonlinear, ambiguous over a full turn and has poor resolution near the extremes.
-- The output also changes with the magnet distance. On a glove the holders shift a little on every rep,
-  which shows up as a fake angle change.
-- Each sensor needs its own ADC pin and 3 wires (VCC, GND, OUT).
+Recommended: **TI DRV5055A3QLPG (TO-92, 3.0–3.63 V, ratiometric analog output), about $0.64–0.77.**
 
-Recommended: **TI TMAG5273A1 (SOT-23-6, I²C, 1.7–3.6 V)**.
+- Specified for 3.3 V operation, so it runs directly from the XIAO 3V3 rail.
+- Ratiometric: output is VCC/2 at 0 mT, so the ADC (same 3.3 V reference) cancels supply drift.
+- Temperature-compensated, 2 mA typical supply current at 3.3 V (8 sensors: about 16 mA).
+- Sensitivity at 3.3 V: A1 60 mV/mT (about ±24 mT), A2 30 mV/mT (about ±48 mT),
+  A3 15 mV/mT (about ±97 mT), A4 7.5 mV/mT. A3 is the cheapest variant with enough headroom for a
+  magnet that sits close. With the 12-bit ADC (about 0.8 mV/LSB) that is still about 19 LSB per mT.
+- Buy a few A1 as well (same price) in case the magnet ends up further away and the signal is too small.
 
-- Measures X, Y and Z and has a built-in CORDIC angle engine. The angle comes from the ratio of two
-  axes (`atan2`), so it is largely insensitive to distance changes and magnet strength.
-- Runs directly from the 3.3 V rail of the XIAO.
-- Costs about €0.88–1.06 per piece, so not much more than the DRV5055 (about $0.66–0.79).
-- Active current about 2.3 mA, with sleep and wake-up modes (a few µA and below) for duty cycling.
-- Range ±40 / ±80 mT (A1 variant). If the magnet sits very close and saturates the sensor, the
-  A2 variant (±133 / ±266 mT) is pin-compatible.
+Cheaper alternative: **Diodes AH49FZ3-G1 (TO-92S, 3–8 V, ±80 mT), about CAD 0.72 (≈ €0.45).**
+Works at 3.3 V but sits at the bottom of its supply range, sensitivity is only specified at 5 V,
+and temperature behaviour is less well documented. Good enough for a first test, DRV5055 is the safer choice.
 
-The axis pair for the angle is set in a register: X–Y when the magnet rotates above the sensor
-(on-axis), X–Z or Y–Z when the sensor sits beside the joint axis. This means the breakout can be
-mounted flat or on edge, and the firmware is set to match.
+Rejected: Honeywell SS49E (about £6 at DigiKey, too expensive), AH49E (needs at least 4 V),
+Allegro A1308/A1324 (5 V only), TMAG5273 (SMD only, see below).
 
-DRV5055 remains the fallback if an analog design is preferred (see section 6).
+How the angle is measured: a 1D sensor sees one component of the rotating field, roughly `B·sin(θ)`.
+It is close to linear over about ±45° around the zero crossing. So the magnet should be mounted
+such that the **neutral joint position gives 0 mT** (output at VCC/2), and each joint is calibrated
+(e.g. a teach-in of the extreme positions, then a lookup table or `asin` fit).
+Downsides compared to a 3D sensor: the reading also changes if the holder shifts and the magnet
+distance changes, and the usable range is smaller. For bench-press wrist posture (a few clear
+positions, not exact degrees) this is acceptable.
 
-### Multiple TMAG5273 on one bus
+The TO-92 senses flux perpendicular to its flat face (see the DRV5055 datasheet, figure 6-1).
+The legs can be bent 90° so the sensor lies flat on the breakout, or it can stand upright for side-on sensing.
 
-All TMAG5273A1 share the same default I²C address. Instead of reprogramming addresses at every power-up,
-the distribution board carries an **I²C multiplexer TI TCA9548A** (8 channels, 1.65–5.5 V).
-Each finger gets its own channel, so 8 identical sensors can be used, and the long finger wires are
-electrically separated from each other (less bus capacitance per segment).
+Optional upgrade for the wrist (the most important measurement): use two DRV5055 at 90° per
+wrist joint and compute `atan2`. This gives a full, distance-insensitive angle but needs 10
+analog channels, so a 16-channel mux (74HC4067) would replace the 8-channel one.
+
+### SMD option kept for reference: TMAG5273
+
+If SMD becomes acceptable later, the TI TMAG5273A1 (SOT-23-6, I²C, 3D with built-in angle engine,
+about €0.88–1.06) is the better sensor technically: the angle comes from the ratio of two axes and is
+mostly insensitive to distance. It would need an I²C mux (TCA9548A, about €1.24) because all units share one address.
+
+### Reading 8 analog sensors
+
+The distribution board carries an **8:1 analog multiplexer TI CD74HC4051 (2–6 V, about $0.41)**.
+The MCU sets 3 select lines (S0–S2) and reads the one common output with one ADC pin.
+At 3.3 V the switch resistance is a few hundred Ω, which does not matter because the ADC samples
+a low-impedance sensor output. Wait a few µs after switching before sampling.
+
+Alternative without mux: run 8 analog lines straight to the anchor (the XIAO MG24 has enough
+analog-capable pins), but then the anchor-to-distribution cable needs about 12 wires.
+
+Power: all sensors hang on one switched 3V3 line (P-MOSFET on the anchor, controlled by a GPIO), so the
+firmware can turn them off between sessions.
 
 ## 3. Feedback LEDs
 
-Laurin asked for WS2811. Note that the WS2811 is a separate driver IC (SOP-8) for an external
+Laurin asked for WS2811, ideally THT. Note that the WS2811 is a separate driver IC (SOP-8) for an external
 RGB LED, mostly specified for 5 V or 12 V. The same protocol is available as an LED with the
-driver built in (WS2812-type), which saves parts and space. Recommended:
-**Inolux IN-PI20TAT5R5G5B** (2.0 × 2.0 mm, WS2812-style single-wire protocol, 5 mA per colour).
+driver built in (WS2812-type), which saves parts and space.
+
+THT versions are hard to get from DigiKey/Mouser: the only one found, the Adafruit 1938 5 mm
+through-hole NeoPixel, costs about €4.55, is specified for 5 V and is out of stock until about March 2027.
+Recommended instead: **Inolux IN-PI554FCH** (5050 SMD, WS2812-style protocol, about €0.49).
+The 5 × 5 mm package has large pads and is easy to solder by hand, almost like THT.
+(The tiny 2020 version, IN-PI20TAT5R5G5B, is an option if space matters more than easy soldering.)
 
 Power and level:
 
 - There is no 5 V rail when running on the battery, so the LEDs are powered from **VBAT (3.0–4.2 V)**.
 - The data input needs `V_IH = 0.7 × VDD`. At VBAT = 4.2 V that is 2.94 V, so the 3.3 V GPIO of the MG24
   can drive the data line directly. No level shifter is needed.
-- Limitation: the datasheet recommends 4.5–5.5 V (absolute minimum 3.7 V). At low battery
+- Limitation: these LEDs are specified for about 4.5–5.5 V (the Inolux 2020 datasheet gives an absolute minimum of 3.7 V). At low battery
   (below about 3.6 V) blue gets dim and colours may be wrong. This is accepted for the prototype.
   The firmware can use green/red only, or warn when the battery is low (ADC_BAT pin PD4).
 - 100 nF next to each LED and a series resistor (about 330–500 Ω) in the data line.
@@ -87,11 +116,11 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
 
 ```
  forearm / wrist                back of hand                      fingers
-+-----------------+   XH-6   +--------------------+   XH-4 x8   +---------+
++-----------------+   XH-8   +--------------------+   XH-3 x8   +---------+
 |  ANCHOR BOARD   |=========>| DISTRIBUTION BOARD |============>| SENSOR  | x8
-|  XIAO MG24      |          | TCA9548A I2C mux   |             | BREAKOUT|
-|  battery JST    |          | pull-ups per chan. |             | TMAG5273|
-|  2-3 LEDs       |          | (opt. LED)         |             | + 100 nF|
+|  XIAO MG24      |          | CD74HC4051 analog  |             | BREAKOUT|
+|  battery JST    |          | mux 8:1            |             | DRV5055 |
+|  2-3 LEDs       |          | (opt. LED)         |             | TO-92   |
 +-----------------+          +--------------------+             +---------+
 ```
 
@@ -101,33 +130,32 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
   battery pads on the underside (BAT+ away from USB, BAT− towards USB).
 - Battery (3.7 V, 200 mAh) plugs into a 2-pin JST on the anchor board, which routes it to the XIAO battery
   pads (the XIAO charges it over USB-C). VBAT is also tapped for the LEDs.
-- 3.3 V, GND, I²C (D4 = SDA, D5 = SCL) and the LED data line are routed cleanly to the board edge.
-- 4.7 kΩ pull-ups on the main I²C bus.
-- Output connector to the distribution board: **6-pin JST XH**: VBAT, 3V3, GND, SDA, SCL, LED_DATA.
+- 3.3 V, GND, the mux select lines, the analog line and the LED data line are routed cleanly to the board edge.
+- P-MOSFET (e.g. SOT-23) to switch the sensor 3V3 rail from a GPIO.
+- Output connector to the distribution board: **8-pin JST XH**: VBAT, 3V3_SENS (switched), GND, LED_DATA, S0, S1, S2, AOUT.
+- Pin use on the XIAO (proposal): 3 GPIO for S0–S2, 1 ADC pin for AOUT, 1 GPIO for LED data, 1 GPIO for the sensor power switch.
 - 2–3 addressable LEDs.
-- To check: whether the Sense board's own IMU uses the same I²C pins (no address conflict expected:
-  LSM6DS3 = 0x6A/0x6B, TCA9548A = 0x70–0x77, TMAG5273A1 sits behind the mux).
 
 ### 4.2 Distribution board (back of hand)
 
-- 1 × 6-pin XH input from the anchor.
-- TCA9548A (TSSOP-24), A0–A2 to GND (address 0x70), RESET pulled up.
-- 8 downstream channels, each with 2 pull-ups (2.2–4.7 kΩ; lower values for longer wires).
-- 8 × 4-pin XH outputs: 3V3, GND, SDA, SCL. The 2 wrist encoders also connect here with a short cable back towards the wrist.
-- 100 nF + 10 µF on 3V3.
-- Use side-entry headers (S4B-XH-A) to keep the board flat on the glove. Top-entry XH stands about 7 mm tall.
+- 1 × 8-pin XH input from the anchor.
+- CD74HC4051 (TSSOP-16, also available as DIP-16), INH to GND, VEE to GND.
+- 8 × 3-pin XH outputs: 3V3_SENS, GND, OUT. The 2 wrist encoders also connect here with a short cable back towards the wrist.
+- 100 nF on the mux supply, 10 µF bulk on 3V3_SENS.
+- Optional: a 1–10 nF capacitor on AOUT as a small anti-alias / ADC charge reservoir.
+- Use side-entry headers (S3B-XH-A) to keep the board flat on the glove. Top-entry XH stands about 7 mm tall.
 - Optional LED footprint at the end of the LED chain.
 
 ### 4.3 Sensor breakouts (8 identical)
 
-- TMAG5273A1 (SOT-23-6) + 100 nF decoupling. INT is not needed (polling) but should be brought to a test pad.
-- 4 holes for the connector (4-pin XH, 2.5 mm pitch) or for direct wire soldering.
-- Size dominated by the connector: about 14 × 12 mm.
-- Mark the sensor centre and the axis directions on the silkscreen, which helps align the magnet in the TPU holder.
+- DRV5055A3 in TO-92 (THT, 3 holes) + 100 nF decoupling (datasheet: at least 10 nF, close to the sensor).
+- 3 holes for the connector (3-pin XH, 2.5 mm pitch) or for direct wire soldering.
+- Size dominated by the connector: about 12 × 10 mm.
+- Mark the sensor centre and the sensing direction on the silkscreen, which helps align the magnet in the TPU holder.
 
 ### 4.4 Panel
 
-- Rough area: anchor about 30 × 25 mm, distribution about 45 × 35 mm, 8 breakouts at about 14 × 12 mm each.
+- Rough area: anchor about 30 × 25 mm, distribution about 45 × 35 mm, 8 breakouts at about 12 × 10 mm each.
   This fits on 100 × 100 mm with space for rails.
 - Mouse bites (0.5 mm holes) or V-cuts between the boards.
 - To check with the course's group order (PCB feedback 15.12., order 18.12.): whether several
@@ -135,10 +163,10 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
 
 ### Connector notes
 
-- "JST-XHP" is the cable housing (XHP-4, XHP-6). The board headers are B4B-XH-A / B6B-XH-A (top entry)
-  or S4B-XH-A / S6B-XH-A (side entry). Crimp contacts: SXH-001T-P0.6.
+- "JST-XHP" is the cable housing (XHP-3, XHP-8). The board headers are B3B-XH-A / B8B-XH-A (top entry)
+  or S3B-XH-A / S8B-XH-A (side entry). Crimp contacts: SXH-001T-P0.6.
 - XH pitch is 2.50 mm, not 2.54 mm. Use the JST footprint, not a generic 2.54 mm header.
-- A 4-pin XH is about 12.4 mm wide, which is large for a finger. If that is too bulky, JST PH (2.0 mm)
+- A 3-pin XH is about 9.9 mm wide, which is large for a finger. If that is too bulky, JST PH (2.0 mm)
   or SH (1.0 mm) would be smaller.
 
 ## 5. Glove construction
@@ -151,16 +179,8 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
   constant distance (about 2–4 mm).
 - The anchor board with the XIAO sits on the wrist/forearm like a watch.
 
-## 6. Alternative: analog DRV5055
+## 6. Open questions
 
-If I²C turns out to be a problem (e.g. long wires), the DRV5055A4 (SOT-23-3, 3.3 V) can be used on the same
-breakout outline. Then each breakout needs 3 wires, the distribution board has no mux and just passes
-8 analog lines + power, and the anchor needs 8 ADC pins (the XIAO MG24 has enough: D0–D10 are analog capable).
-The angle accuracy is lower, as explained in section 2.
-
-## 7. Open questions
-
-- "TFT package": read as a small SMD package (SOT-23 class) that goes onto the self-made breakout.
-  If through-hole (THT) was meant instead, DRV5055 is also available as TO-92, but TMAG5273 is SMD only.
+- Package: Laurin confirmed THT (the earlier "TFT" was a typo). The sensors are THT. The LEDs are 5050 SMD because no THT option is in stock (see section 3). The mux also exists as DIP-16 (CD74HC4051E) if everything should be THT; passives can be 0805/1206 for easy hand soldering.
 - Number and position of the LEDs.
 - Wire type between boards (flexible silicone wire, 28–30 AWG, recommended).
