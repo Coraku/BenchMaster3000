@@ -1,72 +1,92 @@
 # Workbook – open items
 
-What is still missing in the [Device Workbook](README.md). The dates in the workbook template are preliminary and not current, so this list has no deadlines.
+What is still missing in the [Device Workbook](README.md).
+
+**Legend**
+
+- **[WB]** – required by the original workbook template (a field, table or checklist item the course asks for)
+- **[+]** – suggestion by Claude (not required by the template, but sensible, e.g. from AI feedback or the new design notes)
+
+## Real deadlines
+
+The dates printed in the workbook template are not the ones that apply. These are:
+
+| What | Deadline |
+|------|----------|
+| BOM | 15.12.2026 |
+| PCB (Gerber) | 16.12.2026 |
+| Workbook Steps 1–6 | 27.12.2026 |
+| Step 7 + enclosure STL | 17.1.2027 |
+| Final submission (complete workbook) | 12.2.2027 |
 
 ## Step 1 – Observe and find the problem
 
-- [ ] Add a photo or sketch of the setting (gym, no faces without consent) with a one-line caption
-- [ ] Optional: fill the three empty rows of the observation log (at least 20 minutes of observation)
-- [ ] Optional: add problem 3 to the decision matrix (it is listed as a problem statement but not scored)
-- [ ] Consider the AI feedback: score "Sensing possible" for problem 1 as 4 instead of 5
+- [ ] **[WB]** Photo or sketch of the setting (gym, no faces without consent) with a one-line caption
+- [ ] **[+]** Fill the three empty rows of the observation log (the template only asks for at least 20 minutes of observation, not a fixed number of rows)
+- [ ] **[+]** Score problem 3 in the decision matrix too (it is a problem statement but not scored)
+- [ ] **[+]** Score "Sensing possible" for problem 1 as 4 instead of 5 (AI feedback in Step 2: more honest before anything was tested)
 
 ## Step 2 – Ideate
 
-- [ ] Fill in the bullets the AI flagged as "look at" (scope creep in the final sketch, "Chosen concept and why", check claims yourself) or remove them
-- [ ] "Chosen concept and why" says "Magnetic Encoders"; align it with the current design (Hall sensors + neodymium magnets as a kinematic chain)
-- [ ] Update the final concept sketch to the current design (IMU at the wrist, 2 encoders at the wrist, 1 per finger, 2 at the thumb)
+- [x] **[WB]** First 10 concepts, chosen concept, 10 variations, final sketch and AI check are filled in
+- [ ] **[+]** Fill in or remove the bullets the AI flagged ("Scope creep in the final sketch", "Chosen concept and why", "Check claims yourself" have no text yet)
+- [ ] **[+]** "Chosen concept and why" says "Magnetic Encoders" as a list; the template asks for 3 sentences, so write it as 3 sentences
+- [ ] **[+]** Update the final concept sketch (or add a second one) to the current design: IMU at the wrist, 8 Hall encoders (2 wrist, 1 per finger, 2 thumb), LEDs on the anchor board
 
 ## Step 3 – Prototype and feedback
 
-- [x] Prototype photos and interview are complete
+- [x] **[WB]** Prototype photos, test question, peer interview and three changes are complete
 
 ## Step 4 – Sensing and firmware
 
-- [ ] Add a source for the IMU row (e.g. XIAO MG24 Sense / LSM6DS3 datasheet)
-- [ ] Add a source that backs the Hall sensor claim (DRV5055 datasheet, not only the shop page)
-- [ ] Add rows for the new parts once chosen (neodymium magnets, WS2811 LEDs as feedback)
-- [ ] Update the block diagram: XIAO, 8 Hall sensors, distribution board, WS2811 LEDs, 200 mAh 3.7 V battery, BLE
-- [ ] Firmware: read the sensor values the device needs (IMU + Hall sensors)
-- [ ] Firmware: give feedback to the user (LED)
-- [ ] Firmware: commit the code to the repository and tick the checkbox
-- [ ] Fill in "How I checked that the readings are right" (e.g. the existing IMU plot `IMU_Graph_in_g.png`)
-- [ ] Fill in "What the AI wrote, what I changed or fixed myself"
+- [ ] **[WB]** Source for every claim in the phenomenon table: the IMU row has "/" (e.g. XIAO MG24 Sense wiki / LSM6DS3 datasheet)
+- [ ] **[+]** For the Hall row, link the DRV5055 datasheet instead of only the shop page, and update the part to DRV5055A3 (the table still says A4)
+- [ ] **[+]** Add rows for the feedback (red/green LEDs) and for the joint angle via magnet + Hall sensor per joint
+- [ ] **[WB]** Block diagram: XIAO, sensors, actuators, power, BLE. **[+]** Update it to the current design (8 Hall sensors via 74HC4051 mux, P-MOSFET power switch, 4 LEDs, 200 mAh battery)
+- [x] **[WB]** Blink and Serial output work
+- [ ] **[WB]** Read the sensor values the device needs (software, later)
+- [ ] **[WB]** Give feedback to the user (software, later)
+- [ ] **[WB]** Code in the repository (software, later)
+- [ ] **[WB]** "How I checked that the readings are right" (e.g. the existing IMU plot `IMU_Graph_in_g.png`)
+- [ ] **[WB]** "What the AI wrote, what I changed or fixed myself"
 
 ## Step 5 – Formative study
 
-- [ ] Fill in "Two patterns I noticed" and "One surprising phenomenon" (waving/greeting looks like the press position)
-- [ ] Write the ESM questionnaire draft: 3–5 questions, at least one Likert and one open question, with trigger and what it measures
+- [x] **[WB]** Task, protocol and one design change are filled in
+- [ ] **[WB]** "Two patterns I noticed" and "One surprising phenomenon"
+- [ ] **[WB]** ESM questionnaire draft: 3–5 questions, at least one Likert and one open question, with trigger and what it measures
 
-## Step 6 – PCB
+## Step 6 – PCB (most important, one chance)
 
-- [ ] Choose parts on Mouser/DigiKey: Hall sensors, WS2811 LEDs, neodymium magnets, JST-XH 2.54 mm connectors
-- [ ] Design the panel (10 × 10 cm, break-out): anchor board for the MG24, distribution board for the back of the hand, 8 Hall sensor breakout boards
-- [ ] Add schematic and layout screenshots (top and bottom)
-- [ ] Fill in the parts table (reference, part with supplier and order no., package, reason)
-- [ ] Fill in board size, mounting holes and edge connectors
-- [ ] Work through the checklist (DRC, stacking on the XIAO, battery polarity, matriculation number in silkscreen, size limit, Gerber zip)
+Before the PCB deadline (16.12.):
 
-## Step 7 – Enclosure
+- [ ] **[WB]** Start from the KiCad starter project of E05. **[+]** Check whether the 10 × 10 cm panel with anchor, distribution and 8 breakout boards fits the course's size limit and is allowed in the group order
+- [ ] **[WB]** "Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free". **[+]** The current design solders the XIAO flat onto the anchor board instead of stacking it; clarify with the tutors that this is fine, and check the pad orientation the same way
+- [ ] **[WB]** Battery connector polarity checked against the battery datasheet (and against the XIAO battery pads)
+- [ ] **[WB]** Matriculation number in the silkscreen
+- [ ] **[WB]** DRC shows 0 errors
+- [ ] **[WB]** Board fits the size limit of the template; outline exported for the enclosure (Step 7)
+- [ ] **[WB]** Gerber files zipped and uploaded as Matrikelnummer_gerber.zip
+- [ ] **[+]** XH footprints with 2.50 mm pitch (not 2.54 mm), silkscreen marks for sensor centre and direction on the breakouts
 
-- [ ] Model the enclosure / holders (TPU 95A printed on tulle, glued or sewn onto the nylon bike glove)
-- [ ] Add a render with caption
-- [ ] Fill in the key dimensions table
-- [ ] Work through the checklist (size and print-time limit, wall ≥ 1.6 mm, USB-C reachable, matriculation number, STL export)
+In the workbook (by 27.12.):
 
-## Step 8 – Assembly (submission 2)
+- [ ] **[WB]** Schematic screenshot
+- [ ] **[WB]** Layout screenshots, top and bottom
+- [ ] **[WB]** Parts table: reference, part (supplier, order no.), package (THT preferred), why I need it. Source: `docs/bom-draft.md`
+- [ ] **[WB]** Board size, mounting holes, connectors at board edge
 
-- [ ] Photos of the finished device and of it worn
-- [ ] Link to a video (max. 30 s)
-- [ ] "What works" table
-- [ ] Problems during assembly and fixes
+## Step 7 – Enclosure (by 17.1.)
 
-## Step 9 – Evaluation and reflection (submission 2)
+- [ ] **[WB]** Render of the enclosure with caption
+- [ ] **[WB]** Key dimensions table
+- [ ] **[WB]** Checklist (size and print-time limit, walls ≥ 1.6 mm, USB-C reachable, matriculation number, STL export)
+- [ ] **[+]** Holders in TPU 95A printed on tulle, glued or sewn onto the nylon bike glove
 
-- [ ] Study setup with 2–3 people in the gym
-- [ ] ESM results table
-- [ ] Three findings
-- [ ] What I would change in the next version
-- [ ] Reflection on AI use
+## Step 8 and 9 (by 12.2.)
+
+- [ ] **[WB]** All fields of Step 8 (photos, video, what works, problems) and Step 9 (study, ESM results, findings, next version, reflection)
 
 ## AI log
 
-- [ ] Add the remaining AI uses (e.g. Step 2 Sonnet/Opus check is logged; add others such as firmware, PCB, this Markdown conversion)
+- [ ] **[WB]** One line per AI use. Still missing: the BOM and PCB design work (sensor choice, mux, LEDs, connectors), the Markdown conversion of the workbook, and any other uses
