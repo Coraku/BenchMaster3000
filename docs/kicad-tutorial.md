@@ -175,15 +175,25 @@ ob sie noch "Basic" sind (das ändert sich gelegentlich).
 2. **Board Setup** (*File → Board Setup*): 2 Lagen, 1,6 mm (oder 1,0 mm für weniger Gewicht).
    JLCPCB-Regeln eintragen: min. Leiterbahn 0,15 mm, Abstand 0,15 mm, Via 0,3 mm Bohrung / 0,6 mm Ring.
    Für dich als Anfänger gemütlicher: 0,25 mm Bahnen, 0,2 mm Abstand.
-3. **Umrisse** auf der Lage `Edge.Cuts` zeichnen (Rechteck-Werkzeug). Pro Platine ein Umriss:
-   - Anker ca. 30 × 25 mm (XIAO mittig, Stecker J1 auf der Mittelachse, LEDs grün oben links/rechts, rot unten links/rechts – spiegelsymmetrisch).
-   - Verteiler ca. 45 × 35 mm.
-   - 8 Breakouts ca. 12 × 10 mm.
+3. **Umriss und Schnittlinien** (Entscheidung: eine durchgehende Platine, selbst mit dem Dremel trennen, siehe Abschnitt 8):
+   - Auf `Edge.Cuts` **nur ein** Rechteck 100 × 100 mm zeichnen. Keine weiteren Linien, Schlitze oder Bohrreihen auf `Edge.Cuts`!
+   - Die Teilplatinen als Rechtecke auf `F.Silkscreen` **und** `User.Drawings` zeichnen (= Schnittlinien):
+     - Anker ca. 30 × 25 mm (XIAO mittig, Stecker J1 auf der Mittelachse, LEDs grün oben links/rechts, rot unten links/rechts – spiegelsymmetrisch).
+     - Verteiler ca. 45 × 35 mm.
+     - 8 Breakouts ca. 12 × 10 mm.
+   - Zwischen zwei Teilplatinen **3 mm Abstand** lassen (Schnittgasse). Der Dremel-Trennscheibe frisst ca. 1 mm, der Rest ist Reserve zum Schleifen.
+   - In jede Schnittgasse eine **Rule Area (Keepout)** auf allen Kupferlagen legen (*Place → Rule Area*, Haken bei
+     "Keep out tracks / vias / pads / copper pours"). Dann gibt es dort garantiert kein Kupfer und der DRC meckert, wenn eine Bahn reinläuft.
+   - **Abstände zur späteren Kante** (also zum Rand der Schnittgasse): Leiterbahnen und Kupferflächen ≥ 1 mm,
+     SMD-Bauteile ≥ 2 mm (Keramikkondensatoren reißen sonst durch die Vibration beim Schneiden), Stecker/Lötlöcher ≥ 1,5 mm.
+     Am einfachsten: das Keepout jeweils 1 mm breiter als die Gasse machen (also 5 mm breit, mittig auf der Gasse).
+   - Die JLCPCB-Auftragsnummer landet sonst irgendwo auf dem Silkscreen. Den Text `JLCJLCJLCJLC` an eine Stelle
+     im Abfall setzen, dann druckt JLCPCB die Nummer genau dort (Option "Specify a location" beim Bestellen).
 4. Footprints in die jeweiligen Umrisse schieben (`M` = Move, `R` = Rotate). Die Ratsnest-Linien zeigen dir, was zusammengehört.
    Die 8 Breakouts sind identisch: erst einen fertig layouten, dann mit dem Multichannel-/"Repeat Layout"-Werkzeug
    auf die anderen übertragen, oder einfach händisch kopieren.
 5. **Leiterbahnen** ziehen (`X`). Signale 0,25 mm, `3V3`/`GND` 0,4–0,5 mm.
-6. **GND-Fläche**: *Add Filled Zone* auf `B.Cu`, Netz `GND_x` – pro Platine eine eigene Zone im jeweiligen Umriss.
+6. **GND-Fläche**: *Add Filled Zone* auf `B.Cu`, Netz `GND_x` – pro Teilplatine eine eigene Zone, nur innerhalb ihrer Schnittlinie (die Keepouts schützen die Gassen zusätzlich).
    `B` drückt alle Zonen neu.
 7. **Silkscreen**: Platinenname, Pin-Belegung der Stecker (z. B. "3V3 GND S0 S1 S2 A"), Magnet-Richtung
    auf den Breakouts, "L/R"-Hinweis auf dem Verteiler.
@@ -200,22 +210,29 @@ ob sie noch "Basic" sind (das ändert sich gelegentlich).
    Falsch gedrehte Teile korrigierst du entweder in der Vorschau oder mit dem Feld `FT Rotation Offset` am Symbol.
 5. Schauen, dass alle Teile als "Basic" angezeigt werden – sonst kostet es Rüstgebühr.
 
-## 8. Panel: Ausbrechen vs. JLCPCB-Aufpreis
+## 8. Panel: eine Platine bestellen, selbst trennen
 
-JLCPCB zählt **jede abtrennbare, unterschiedliche Platine als eigenes Design** – egal ob mit V-Cut,
-Fräsung oder Bohrlöchern (Mousebites) getrennt, auch wenn noch Stege dran sind. Unser Panel wären dann
-10 Designs (Anker, Verteiler, 8 Breakouts) mit Aufpreis (laut JLCPCB-Hilfe z. B. $19 für nur 2 Designs in einem Fall).
+**Entscheidung (Laurin, 12.12.2026):** Eine durchgehende 100 × 100 mm Platine ohne Mousebites, Bohrreihen oder Schlitze.
+Die Teilplatinen werden nur per Silkscreen markiert und zu Hause mit dem Dremel getrennt.
+
+Warum nicht Mousebites oder "viele Bohrungen zum Rausbrechen": JLCPCB zählt jede Platine, die durch V-Cut, Fräsung
+**oder Bohrlöcher** abtrennbar ist, als eigenes Design und verlangt Aufpreis (bei uns wären es 10 Designs).
+Ein einziger Umriss ohne Trennhilfen zählt als ein Design.
 Quelle: [JLCPCB – Different design in your PCB files](https://jlcpcb.com/help/article/different-design-in-your-pcb-files).
 
-Optionen:
-1. **Alles in einem Rechteck ohne Schlitze/Mousebites** (JLCPCBs eigener Spartipp): Ein einziger Umriss 100 × 100 mm,
-   die Teilplatinen nur per Silkscreen-Linie markiert. Danach selbst trennen (Puksäge/Dremel, oder tief ritzen
-   und brechen). Günstig, aber Handarbeit, und die Kanten musst du schleifen.
-2. **Mousebites wie geplant** (z. B. mit KiKit: `kikit panelize` oder händisch 0,5-mm-NPTH-Löcher in die Stege)
-   und den Aufpreis akzeptieren.
-3. **Bei der Kurs-Sammelbestellung nachfragen**, wie dort mit mehreren Designs umgegangen wird – evtl. gelten andere Regeln.
+### Trennen mit dem Dremel – Sicherheit
 
-Für die PCBA (Bestückung) ist ein großes zusammenhängendes Rechteck übrigens sowieso angenehmer.
+FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, Augen und Lunge.
+- **Atemschutz**: mindestens FFP2/P2, besser FFP3/P3. Deine A3P2-Maske passt (der P2-Teil filtert den Staub).
+- **Schutzbrille** (Splitter und Staub), lange Ärmel, danach Hände waschen.
+- **Staub binden**: Staubsauger direkt an der Schnittstelle (nicht pusten!) oder **nass schneiden** (Platine anfeuchten / unter
+  langsam tropfendem Wasser, Dremel nicht ins Wasser halten). Draußen oder bei offenem Fenster arbeiten.
+- Platine fest einspannen (Schraubstock mit Schutzbacken oder Zwingen auf einem Brett), niemals in der Hand halten.
+- **Werkzeug**: Diamant-Trennscheibe oder glasfaserverstärkte Trennscheibe, mittlere Drehzahl, wenig Druck,
+  in der Mitte der Schnittgasse schneiden.
+- Kanten danach mit Schleifpapier (nass, ~240er) glätten. Arbeitsplatz feucht abwischen statt kehren.
+- Erst **trennen**, dann die THT-Teile (Sensoren, Mux, Stecker, XIAO) einlöten. Die JLCPCB-bestückten SMD-Teile
+  sind schon drauf – darum der Mindestabstand von 2 mm zur Kante.
 
 ## 9. Checkliste vor dem Hochladen
 
@@ -228,4 +245,4 @@ Für die PCBA (Bestückung) ist ein großes zusammenhängendes Rechteck übrigen
 - [ ] Stecker-Belegung Anker J1 ↔ Verteiler J1 identisch (Pin 1 = Pin 1!)
 - [ ] Silkscreen: Pinbelegung an allen Steckern, Magnetrichtung auf den Breakouts
 - [ ] Nur Basic Parts mit LCSC-Nummer, alles andere ausgeschlossen
-- [ ] Panel-Variante (Abschnitt 8) entschieden
+- [ ] `Edge.Cuts` enthält nur das 100 × 100 mm Rechteck; Schnittgassen 3 mm mit Kupfer-Keepout, Bauteile ≥ 2 mm von der Gasse
