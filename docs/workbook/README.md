@@ -28,6 +28,7 @@ Michael Beigl · TECO / Pervasive Computing Systems · Karlsruhe Institute of Te
 - [Step 8 – Assembly](#step-8--assembly)
 - [Step 9 – Evaluation and reflection](#step-9--evaluation-and-reflection)
 - [AI log](#ai-log)
+- [10. Fact-checking checklist](#10-fact-checking-checklist)
 
 ---
 
@@ -492,9 +493,74 @@ One line per use. Add rows as needed.
 | 12.12.2026 | 6 (component selection, BOM) | Claude Opus 5.5 (Anthropic) | Find suitable Hall sensors, analog mux, LEDs and magnets on Mouser/DigiKey and draft a BOM | Decided myself: THT sensors, max. €2.50 per sensor, hand-solder the mux, plain red/green LEDs instead of WS2811. Datasheet values still to be checked by me during PCB design (open) |
 | 12.12.2026 | 6 (PCB) | Claude Opus 5.5 (Anthropic) | Step-by-step KiCad guide for the PCB (anchor, distribution and sensor boards on one panel) | Will follow it while designing; pinout and footprints still to be checked against the datasheets by me (open) |
 | 12.12.2026 | all (planning) | Claude Opus 5.5 (Anthropic) | To-do list of what is still missing in the workbook, compared with the template | Set the real deadlines myself; list marks template items vs. AI suggestions |
+| 12.12.2026 | 6/7 (sensor placement, holders) | Claude Opus 5.5 (Anthropic) | Realistic magnet-to-sensor distances for the joint encoders | Suggested coupling magnet and DRV5055A3 at each finger joint in a small TPU hinge with a fixed air gap of about 3–4 mm (instead of magnet on the finger segment and sensor on the back of the hand), so the distance stays constant and the angle is measured, not the distance; gap in the A3 sweet spot (min. about 2.5 mm because of saturation, about 1° resolution). Adopted this design decision. Distances are rough estimates; breadboard measurement still open |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
-|      |      |      |                  |                           |
+
+---
+
+## 10. Fact-checking checklist
+
+Every factual claim an AI gave me about the body, sensors or components must be checked in a source I opened myself (see “Working with AI”). Tick a box only after checking, and write down the source I actually used.
+
+### Hall sensor TI DRV5055A3QLPG (TO-92)
+
+- [ ] Pinout of the TO-92 package (VCC, GND, OUT) and which face senses the field — *look in:* DRV5055 datasheet (TI), pin configuration and sensing direction figure — *source found:* ______
+- [ ] Supply range 3.0–3.63 V for the 3.3 V variant — *look in:* DRV5055 datasheet, recommended operating conditions — *source found:* ______
+- [ ] Sensitivity and range at 3.3 V: A1 60 mV/mT (±24 mT) vs. A3 15 mV/mT (±97 mT) — *look in:* DRV5055 datasheet, magnetic characteristics — *source found:* ______
+- [ ] Ratiometric output, VCC/2 at 0 mT — *look in:* DRV5055 datasheet — *source found:* ______
+- [ ] Supply current (AI statements differed: about 2 mA vs. about 6 mA) — *look in:* DRV5055 datasheet, electrical characteristics — *source found:* ______
+- [ ] Power-on time (how long to wait after switching the sensor supply on before reading) — *look in:* DRV5055 datasheet — *source found:* ______
+- [ ] Decoupling capacitor at VCC (at least 10 nF, 100 nF planned) and no capacitor needed / allowed at the output — *look in:* DRV5055 datasheet, application section — *source found:* ______
+
+### P-MOSFET AOS AO3401A (SOT-23)
+
+- [ ] Fully on at 3.3 V gate drive (Vgs(th) about 0.9 V, Rds(on) at Vgs = −2.5 V) — *look in:* AO3401A datasheet (Alpha & Omega) — *source found:* ______
+- [ ] SOT-23 pinout (G, S, D) and matching KiCad footprint — *look in:* AO3401A datasheet, package drawing — *source found:* ______
+
+### Analog mux Nexperia 74HC4051D (SOIC-16)
+
+- [ ] Pinout (S0–S2, Z, Y0–Y7, E, VEE, VCC, GND) — *look in:* 74HC4051 datasheet (Nexperia) — *source found:* ______
+- [ ] E (enable) is active low and goes to GND; VEE to GND for 0–3.3 V signals — *look in:* 74HC4051 datasheet, function table — *source found:* ______
+- [ ] Works at 3.3 V supply (2–6 V) and switch resistance at 3.3 V is acceptable for the ADC — *look in:* 74HC4051 datasheet — *source found:* ______
+
+### Seeed XIAO MG24 Sense
+
+- [ ] Pinout: which pins are ADC-capable, which can be GPIO for S0–S2, LEDs and the MOSFET — *look in:* Seeed wiki / XIAO MG24 schematic — *source found:* ______
+- [ ] Battery pads on the underside (BAT+ / BAT− position and polarity) and that the XIAO charges a LiPo over USB-C — *look in:* Seeed wiki / schematic — *source found:* ______
+- [ ] Other underside pads and the footprint for soldering the XIAO flat onto the anchor board — *look in:* Seeed KiCad footprint / wiki — *source found:* ______
+- [ ] Antenna position (keep copper and ground pour away from it on the anchor board) — *look in:* Seeed wiki / board drawing — *source found:* ______
+- [ ] IMU is an LSM6DS3 (6-axis) — *look in:* Seeed wiki — *source found:* ______
+
+### Connectors and LEDs
+
+- [ ] JST XH pitch is 2.50 mm (not 2.54 mm); header part numbers B3B-XH-A / S3B-XH-A, housings XHP-3 / XHP-6 — *look in:* JST XH datasheet — *source found:* ______
+- [ ] Battery connector polarity matches the battery cable — *look in:* battery datasheet / measure — *source found:* ______
+- [ ] Green LED KT-0805G forward voltage (about 2.6–3.1 V) and red LED KT-0603R (about 1.8–2.4 V), so the series resistors fit — *look in:* LCSC / manufacturer datasheets — *source found:* ______
+
+### JLCPCB / ordering
+
+- [ ] Basic part status and LCSC numbers: AO3401A C15127, KT-0805G C2297, KT-0603R C2286, passives — *look in:* JLCPCB parts library — *source found:* ______
+- [ ] No 74HC4051 variant is a Basic part (extended part fee) — *look in:* JLCPCB parts library / price page — *source found:* ______
+- [ ] Rules for panels / several designs on one board / mouse bites and whether it costs extra (and what the course's group order allows) — *look in:* JLCPCB capabilities / FAQ, tutors — *source found:* ______
+
+### Magnets and distances
+
+- [ ] Minimum magnet–sensor distance about 2.5 mm (the A3 saturates closer) — *look in:* magnet datasheet (Radial Magnets 9098 / 9049) + field calculator, or breadboard measurement — *source found:* ______
+- [ ] Sweet spot about 3–5 mm with about 1° resolution — *look in:* field calculator / breadboard measurement — *source found:* ______
+- [ ] Field drops to about 1 mT at 15 mm (why a sensor on the back of the hand would not work) — *look in:* field calculator / measurement — *source found:* ______
+- [ ] Diametrically magnetized magnet + 1D sensor gives roughly B·sin(θ), close to linear within about ±45° — *look in:* TI application note on angle sensing with linear Hall sensors — *source found:* ______
+
+### Power
+
+- [ ] Battery life estimate with the 200 mAh LiPo (sensors, MCU, BLE, LEDs) — *look in:* own calculation from the checked currents above, later a measurement — *source found:* ______
+
+### Body and exercise (Step 2 AI check and design discussion)
+
+- [ ] Overextension (wrist bent back) is the main posture risk in the bench press, compared to sideways (radial/ulnar) deviation — *look in:* sports medicine / strength training literature — *source found:* ______
+- [ ] The wrist bends back because the bar sits too high in the palm (near the fingers instead of over the heel of the hand) — *look in:* coaching / sports science source — *source found:* ______
+- [ ] In a good bench press the forearm stays roughly vertical under the bar — *look in:* coaching / sports science source — *source found:* ______
+- [ ] The thumbless (“suicide”) grip is the acute danger, a bent wrist mostly causes slow, chronic strain — *look in:* sports medicine / injury source — *source found:* ______
