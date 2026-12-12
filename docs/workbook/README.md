@@ -492,7 +492,7 @@ One line per use. Add rows as needed.
 | 12.12.2026 | 6 (component selection, BOM) | Claude Opus 5.5 (Anthropic) | Find suitable Hall sensors, analog mux, LEDs and magnets on Mouser/DigiKey and draft a BOM | Decided myself: THT sensors, max. €2.50 per sensor, hand-solder the mux, plain red/green LEDs instead of WS2811. Datasheet values still to be checked by me during PCB design (open) |
 | 12.12.2026 | 6 (PCB) | Claude Opus 5.5 (Anthropic) | Step-by-step KiCad guide for the PCB (anchor, distribution and sensor boards on one panel) | Will follow it while designing; pinout and footprints still to be checked against the datasheets by me (open) |
 | 12.12.2026 | all (planning) | Claude Opus 5.5 (Anthropic) | To-do list of what is still missing in the workbook, compared with the template | Set the real deadlines myself; list marks template items vs. AI suggestions |
-|      |      |      |                  |                           |
+| 12.12.2026 | 6/7 (sensor placement, holders) | Claude Opus 5.5 (Anthropic) | Realistic magnet-to-sensor distances for the joint encoders | Suggested coupling magnet and DRV5055A3 at each finger joint in a small TPU hinge with a fixed air gap of about 3–4 mm (instead of magnet on the finger segment and sensor on the back of the hand), so the distance stays constant and the angle is measured, not the distance; gap in the A3 sweet spot (min. about 2.5 mm because of saturation, about 1° resolution). Adopted this design decision. Distances are rough estimates; breadboard measurement still open |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
