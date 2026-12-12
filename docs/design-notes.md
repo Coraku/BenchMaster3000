@@ -74,7 +74,7 @@ mostly insensitive to distance. It would need an I²C mux (TCA9548A, about €1.
 
 ### Reading 8 analog sensors
 
-The distribution board carries an **8:1 analog multiplexer TI CD74HC4051 (2–6 V, about $0.41)**.
+The distribution board carries an **8:1 analog multiplexer 74HC4051 (Nexperia 74HC4051D, SOIC-16, 2–6 V, about $0.34)**.
 The MCU sets 3 select lines (S0–S2) and reads the one common output with one ADC pin.
 At 3.3 V the switch resistance is a few hundred Ω, which does not matter because the ADC samples
 a low-impedance sensor output. Wait a few µs after switching before sampling.
@@ -84,9 +84,9 @@ JLCPCB assembly: no 8:1 analog mux was found as a JLCPCB **Basic** part. All 405
 HGSEMI CD4051BM C507163, 74HC4051BQ C455084) are **Extended** parts. An Extended part does not need a full
 reel; JLCPCB charges a one-time feeder loading fee per extended part type (about $3.07 for Economic PCBA,
 $1.53 for Standard PCBA, per JLCPCB's price page) plus the part price. Options:
-1. Let JLCPCB place **74HC4051D,653 (LCSC C9386, SOIC-16)** and pay the fee once (recommended, simplest).
-2. Leave the mux unpopulated and hand-solder it (SOIC-16 is easy to solder by hand), bought from LCSC
-   together with the order, e.g. C9386 or TI CD4051BM96 (C21379, about $0.14; note: CD4051 has a higher
+1. Let JLCPCB place 74HC4051D,653 (LCSC C9386, SOIC-16) and pay the fee once.
+2. **Chosen (Laurin, 2026-12-12):** leave the mux unpopulated and hand-solder it (SOIC-16 is easy to solder by hand), bought at Mouser
+   (74HC4051D,653), or from LCSC, e.g. C9386 or TI CD4051BM96 (C21379, about $0.14; note: CD4051 has a higher
    on-resistance at 3.3 V, which is fine for the ADC but 74HC4051 is the better choice).
 3. Drop the mux (see below).
 
@@ -120,7 +120,7 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
  forearm / wrist                back of hand                      fingers
 +-----------------+   XH-6   +--------------------+   XH-3 x8   +---------+
 |  ANCHOR BOARD   |=========>| DISTRIBUTION BOARD |============>| SENSOR  | x8
-|  XIAO MG24      |          | CD74HC4051 analog  |             | BREAKOUT|
+|  XIAO MG24      |          | 74HC4051 analog    |             | BREAKOUT|
 |  battery JST    |          | mux 8:1            |             | DRV5055 |
 |  4 LEDs (2G 2R) |          |                    |             | TO-92   |
 +-----------------+          +--------------------+             +---------+
@@ -143,7 +143,7 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
 ### 4.2 Distribution board (back of hand)
 
 - 1 × 6-pin XH input from the anchor.
-- CD74HC4051 (TSSOP-16, also available as DIP-16), INH to GND, VEE to GND.
+- 74HC4051D (SOIC-16, hand-soldered), E (enable, active low) to GND, VEE to GND.
 - 8 × 3-pin XH outputs: 3V3_SENS, GND, OUT. The 2 wrist encoders also connect here with a short cable back towards the wrist.
 - 100 nF on the mux supply, 10 µF bulk on 3V3_SENS.
 - Optional: a 1–10 nF capacitor on AOUT as a small anti-alias / ADC charge reservoir.
@@ -185,5 +185,5 @@ Three kinds of boards, all on **one 10 × 10 cm panel**, separated with mouse bi
 
 ## 6. Open questions
 
-- Package: Laurin confirmed THT (the earlier "TFT" was a typo). The sensors are THT. The LEDs are plain SMD LEDs (see section 3). The mux also exists as DIP-16 (CD74HC4051E) if everything should be THT; passives can be 0805/1206 for easy hand soldering.
+- Package: Laurin confirmed THT (the earlier "TFT" was a typo). The sensors are THT. The LEDs are plain SMD LEDs (see section 3). Assembly: JLCPCB places the free Basic parts (passives, LEDs, MOSFET); the mux and the sensors are hand-soldered.
 - Wire type between boards (flexible silicone wire, 28–30 AWG, recommended).
