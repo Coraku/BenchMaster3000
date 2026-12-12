@@ -28,6 +28,7 @@ Michael Beigl · TECO / Pervasive Computing Systems · Karlsruhe Institute of Te
 - [Step 8 – Assembly](#step-8--assembly)
 - [Step 9 – Evaluation and reflection](#step-9--evaluation-and-reflection)
 - [AI log](#ai-log)
+- [10. Fact-checking checklist](#10-fact-checking-checklist)
 
 ---
 
