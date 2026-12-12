@@ -237,6 +237,13 @@ FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, 
 ## 9. Checkliste vor dem Hochladen
 
 - [ ] ERC und DRC ohne Fehler
+- [ ] **XIAO-Antenne**: kein Kupfer (keine GND-Fläche, keine Bahnen) unter und neben dem Antennenende des MG24 (gegenüber USB) – Keepout auf allen Lagen
+- [ ] **XIAO-Footprint** passt genau zum MG24 (Bottom-Pads!) – oder Bottom-Pads weglassen und Akku direkt an BAT+/BAT− des XIAO löten
+- [ ] **Akku-Polarität** am echten Akku nachgemessen, bevor der Akku-Stecker festgelegt wird (JST-PH-Akkus sind je nach Hersteller vertauscht)
+- [ ] **DRV5055-Symbol**: Pin-Nummern 1 = VCC, 2 = GND, 3 = OUT passen zum TO-92-Footprint; echten Sensor neben den 3D-Viewer gehalten
+- [ ] **Stecker Pin 1** überall gleich (Anker ↔ Verteiler ↔ Breakouts), inkl. Crimp-Richtung der Kabel; Belegung auf dem Silkscreen
+- [ ] **Grüne LEDs**: Vorwiderstände als 0603 so platziert, dass sie sich von Hand tauschen lassen (z. B. 100 Ω → 68 Ω, falls zu dunkel)
+- [ ] **JLCPCB-Vorschau**: LED-Polarität und MOSFET-Ausrichtung vor dem Bestellen geprüft
 - [ ] TO-92-Pinbelegung des DRV5055 (1 VCC, 2 GND, 3 OUT) mit dem Footprint verglichen
 - [ ] 74HC4051: VEE und E̅ an GND, 100 nF an Pin 16
 - [ ] P-MOSFET richtig herum (Source an 3V3, Drain an 3V3_SENS), Gate-Pull-up nach 3V3
