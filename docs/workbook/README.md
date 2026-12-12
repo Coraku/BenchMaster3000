@@ -487,7 +487,7 @@ One line per use. Add rows as needed.
 | Date | Step | Tool | What I asked for | What I checked or changed |
 |------|------|------|------------------|---------------------------|
 | 24.11.2026 | 2 (AI check) | Claude Sonnet 5.5 and Opus 5.5 (Anthropic) | Read the workbook and complement the current step | Changed nothing, noted the thumb check for the suicide grip |
-|      |      |      |                  |                           |
+| 12.12.2026 | 6 (PCB / component selection) | Claude Opus 5.5 (Anthropic) | Which MOSFET is in the BOM and what it is for | Suggested P-channel MOSFET AO3401A (SOT-23, JLCPCB basic part C15127) as a high-side switch that cuts the 3.3 V supply of all 8 Hall sensors when not measuring, so the 200 mAh battery is not drained; switches at 3.3 V gate voltage, driven directly by a GPIO of the MG24. Adopted this design decision |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
