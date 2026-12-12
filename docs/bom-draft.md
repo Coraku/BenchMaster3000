@@ -16,38 +16,41 @@ Concept and reasoning: [design-notes.md](design-notes.md).
 
 ## Recommended parts
 
-| Function | Qty (+spare) | Manufacturer part | Package | Supply | Price (qty 10) | Link |
-|----------|-----|-------------------|---------|--------|----------------|------|
-| Hall sensor, linear analog, ±97 mT @ 3.3 V | 8 (+4) | TI **DRV5055A3QLPG** | TO-92 (THT) | 3.0–3.63 V | about $0.64–0.77 | [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A3QLPG/9371282) |
-| Hall sensor, more sensitive (±24 mT), for testing | 4 | TI DRV5055A1QLPG | TO-92 (THT) | 3.0–3.63 V | about $0.77 | [DigiKey](https://www.digikey.com.br/en/products/detail/texas-instruments/DRV5055A1QLPG/9371280) |
-| Analog mux 8:1 | 1 (+1) | TI **CD74HC4051PWR** (or CD74HC4051E, DIP-16) | TSSOP-16 | 2–6 V | $0.41 ($0.59 at qty 1) | [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/CD74HC4051PWR/480147) |
-| Addressable RGB LED (WS2812-type) | 3 (+3) | Inolux **IN-PI554FCH** | 5050 SMD (hand-solderable) | about 4.5–5.5 V nominal, see note | €0.49 (€0.71 at qty 1) | [DigiKey](https://www.digikey.at/en/products/detail/inolux/IN-PI554FCH/7604874) |
-| P-MOSFET for sensor power switch | 1 (+1) | any logic-level P-FET in SOT-23 (e.g. DMG2305UX) | SOT-23 | – | about €0.20 | not picked yet |
+JLCPCB column: **Basic** = no extra fee for JLCPCB assembly. **Extended** = one-time feeder loading fee
+per part type (about $3.07 for Economic PCBA), no full reel needed. THT parts (sensors) are hand-soldered.
+
+| Function | Qty (+spare) | Part | Package | JLCPCB / LCSC | Price | Link |
+|----------|-----|------|---------|---------------|-------|------|
+| Hall sensor, linear analog, ±97 mT @ 3.3 V | 8 (+4) | TI **DRV5055A3QLPG** | TO-92 (THT) | hand-soldered | about $0.64–0.77 (DigiKey) | [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A3QLPG/9371282) |
+| Hall sensor, more sensitive (±24 mT), for testing | 4 | TI DRV5055A1QLPG | TO-92 (THT) | hand-soldered | about $0.77 (DigiKey) | [DigiKey](https://www.digikey.com.br/en/products/detail/texas-instruments/DRV5055A1QLPG/9371280) |
+| Analog mux 8:1 | 1 | Nexperia **74HC4051D,653** | SOIC-16 | **Extended**, C9386 | price not checked (similar 4051 parts at LCSC from about $0.14) + fee | [JLCPCB](https://jlcpcb.com/partdetail/C9386) |
+| LED green | 2 | Hubei KENTO **KT-0805G** | 0805 | **Basic**, C2297 | about $0.016 | [JLCPCB](https://jlcpcb.com/partdetail/C2297) |
+| LED red | 2 | Hubei KENTO **KT-0603R** | 0603 | **Basic**, C2286 | about $0.007 | [JLCPCB](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286) |
+| P-MOSFET, sensor power switch | 1 | AOS **AO3401A** | SOT-23 | **Basic**, C15127 | a few cents | [JLCPCB](https://jlcpcb.com/partdetail/AO3401A/C15127) |
 | Magnet, finger joints, diametric | 6 (+4) | Radial Magnets **9098** | Ø3 × 2.5 mm, N35SH | – | CAD 0.53 (≈ €0.35) | [DigiKey](https://www.digikey.ca/en/products/detail/radial-magnets-inc/9098/22935757) |
 | Magnet, wrist joints, diametric | 2 (+2) | Radial Magnets **9049** | Ø6 × 2.5 mm, N35SH | – | $0.78 at qty 1 | [DigiKey](https://www.digikey.com/en/products/detail/radial-magnets-inc/9049/6030786) |
 
-### Connectors (JST XH, 2.5 mm pitch)
+Mux alternatives: DigiKey TI CD74HC4051PWR (TSSOP-16, $0.41 at qty 10) or CD74HC4051E (DIP-16) for hand soldering.
+No 4051-type mux is a JLCPCB Basic part (see design-notes.md, section 2).
 
-| Function | Qty | Part | Notes |
-|----------|-----|------|-------|
-| Anchor → distribution, board side | 2 | S8B-XH-A (side entry) or B8B-XH-A (top entry) | One on each board |
-| Distribution → sensor, board side | 16 | S3B-XH-A or B3B-XH-A | 8 on the distribution board, 8 on the breakouts |
-| Battery, board side | 1 | Match the battery plug (often JST PH 2.0 mm, S2B-PH-K) | Check the plug on the battery |
-| Cable housings | 1 × XHP-8, 16 × XHP-3 | XHP-8, XHP-3 | |
-| Crimp contacts | about 70 | SXH-001T-P0.6 | For 26–30 AWG; get spares |
+### Connectors
 
-Connector prices are a few cents each (about €0.05–0.30). Not checked line by line yet.
+Laurin already has the JST XH parts, so they are not in this BOM. Needed: 1 × 6-pin pair (anchor ↔ distribution),
+8 × 3-pin pairs (distribution ↔ sensors), plus the battery connector.
 
-### Passives (0805 suggested for hand soldering)
+### Passives
+
+Common 0603 values are JLCPCB Basic parts (pick the exact LCSC numbers in the KiCad JLC library when laying out).
 
 | Value | Qty | Where |
 |-------|-----|-------|
 | 100 nF | 8 | 1 per sensor breakout |
-| 100 nF | about 5 | Mux, LEDs, anchor |
+| 100 nF | 2 | Mux, anchor |
 | 10 µF | 2 | 3V3 bulk on anchor and distribution |
 | 1–10 nF | 1 | Optional, on the mux output (AOUT) |
-| 10 kΩ | 1 | Gate pull-up of the sensor power P-FET |
-| 330–500 Ω | 1–2 | LED data series resistor |
+| 10 kΩ | 1 | Gate pull-up of AO3401A |
+| 330 Ω | 2 | Red LED resistors |
+| 68–100 Ω | 2 | Green LED resistors |
 
 ## Sensor options compared (THT, ≤ €2.50)
 
@@ -62,14 +65,8 @@ Connector prices are a few cents each (about €0.05–0.30). Not checked line b
 | Verdict | Best value, specified at 3.3 V | OK for tests, less well specified | Fine, but pricier than A3 | Too expensive | Better angle, but not THT |
 | Link | [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A3QLPG/9371282) | [DigiKey](https://www.digikey.ca/en/products/detail/diodes-incorporated/AH49FZ3-G1/4570484) | [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A2QLPG/9371281) | [DigiKey](https://www.digikey.co.uk/en/products/detail/honeywell-sensing-and-productivity-solutions/SS49E/701361) | [DigiKey](https://www.digikey.de/en/products/detail/texas-instruments/TMAG5273A1QDBVR/15666887) |
 
-## Rough cost (without PCB)
+## Rough cost (without PCB and connectors)
 
-Sensors (12) about €8, mux (2) about €1, LEDs (6) about €3.50, magnets (14) about €6,
-connectors, MOSFET and passives about €8. **Total about €27** plus shipping (check the free-shipping threshold, or combine with the course group order).
-
-## LED note
-
-The WS2811 itself is a driver IC (SOP-8) for an external RGB LED and is mostly specified for 5 V or 12 V.
-WS2812-type LEDs have the driver built in. No through-hole version is in stock at DigiKey right now,
-so the 5050 SMD part is used (large pads, easy to hand-solder). On the battery (3.0–4.2 V) it runs below its
-nominal 5 V. Data from the 3.3 V GPIO is fine, but blue can get dim when the battery is low. Details in design-notes.md, section 3.
+Sensors (12) about €8, magnets (14) about €6, mux well under €1 plus about €3 JLCPCB loading fee,
+LEDs, MOSFET and passives well under €1. **Total about €17–18** plus shipping
+(about €14–15 if the mux is hand-soldered instead of placed by JLCPCB).
