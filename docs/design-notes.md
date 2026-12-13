@@ -42,7 +42,7 @@ Recommended: **TI DRV5055A3QLPG (TO-92, 3.0–3.63 V, ratiometric analog output)
 - Sensitivity at 3.3 V: A1 60 mV/mT (about ±24 mT), A2 30 mV/mT (about ±48 mT),
   A3 15 mV/mT (about ±97 mT), A4 7.5 mV/mT. A3 is the cheapest variant with enough headroom for a
   magnet that sits close. With the 12-bit ADC (about 0.8 mV/LSB) that is still about 19 LSB per mT.
-- Buy a few A1 as well (same price) in case the magnet ends up further away and the signal is too small.
+- Only the A3 is ordered (7 + 3 spare; Laurin, 2026-12-13). If the signal turns out too small at the final air gap, the A1 (same pinout, ±24 mT) would be the drop-in replacement.
 
 Cheaper alternative: **Diodes AH49FZ3-G1 (TO-92S, 3–8 V, ±80 mT), about CAD 0.72 (≈ €0.45).**
 Works at 3.3 V but sits at the bottom of its supply range, sensitivity is only specified at 5 V,
@@ -66,12 +66,14 @@ The legs can be bent 90° so the sensor lies flat on the breakout, or it can sta
 
 Laurin's concern: if the glove twists slightly on the wrist, a single magnet may no longer sit in front of the sensor,
 and the sensor becomes useless. Suggestion (from Claude, not yet tested, see AI log):
-- Instead of one magnet for the wrist sensor, a **row of 2–3 Ø6 mm magnets across the back of the hand**
-  (perpendicular to the forearm), all with **the same pole facing the sensor** (axially magnetized discs).
+- Instead of one magnet for the wrist sensor, a **row of 3 magnets across the back of the hand**
+  (perpendicular to the forearm), all oriented with **the same pole facing the sensor**.
+  Laurin's choice (2026-12-13): the same small diametric Radial Magnets 9098 (Ø3 × 2.5 mm) as at the other joints,
+  so only one magnet type is needed (the earlier Ø6 mm axial/diametric options were dropped).
   A small sideways shift then still leaves a magnet in front of the sensor, and the field changes mainly with the
   flexion angle, not with the twist.
 - Plus a guide in the TPU holder so the sensor slides along the row instead of slipping off it.
-- Start with a larger air gap (about 5 mm) and test on the breadboard: strong axial magnets close to the A3 can saturate it (±97 mT).
+- Test the gap on the breadboard: the small magnets give a weaker field, so the row may need to sit closer than a single large magnet would.
 - Not chosen: a 3D Hall sensor (TMAG5273, SMD only), which would be more robust against twisting.
 
 Optional upgrade (not planned): two DRV5055 at 90° per wrist joint and `atan2` for a distance-insensitive angle.

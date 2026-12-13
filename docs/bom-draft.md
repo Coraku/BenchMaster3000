@@ -22,14 +22,11 @@ per part type (about $3.07 for Economic PCBA), no full reel needed. THT parts (s
 | Function | Qty (+spare) | Part | Package | JLCPCB / LCSC | Price | Link |
 |----------|-----|------|---------|---------------|-------|------|
 | Hall sensor, linear analog, ±97 mT @ 3.3 V | 7 (+3) | TI **DRV5055A3QLPG** | TO-92 (THT) | hand-soldered | about $0.64–0.77 (DigiKey) | [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/DRV5055A3QLPG/9371282) |
-| Hall sensor, more sensitive (±24 mT), for testing | 4 | TI DRV5055A1QLPG | TO-92 (THT) | hand-soldered | about $0.77 (DigiKey) | [DigiKey](https://www.digikey.com.br/en/products/detail/texas-instruments/DRV5055A1QLPG/9371280) |
 | **Ceramic capacitor 100 nF, THT** (sensor decoupling) | 7 (+3) | TDK **FG18X7R1H104KNT06** (X7R, 50 V, ±10 %) | radial, 2.5 mm lead spacing, 4.0 × 2.5 mm | hand-soldered | £0.12 at qty 10 (£0.21 at qty 1) | [DigiKey](https://www.digikey.co.uk/en/products/detail/tdk/FG18X7R1H104KNT06/5802879) |
 | LED green (LED board) | 1 (+1) | Hubei KENTO **KT-0805G** | 0805 | **Basic**, C2297 | about $0.016 | [JLCPCB](https://jlcpcb.com/partdetail/C2297) |
 | LED red (LED board) | 1 (+1) | Hubei KENTO **KT-0603R** | 0603 | **Basic**, C2286 | about $0.007 | [JLCPCB](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286) |
 | P-MOSFET, sensor power switch | 1 | AOS **AO3401A** | SOT-23 | **Basic**, C15127 | a few cents | [JLCPCB](https://jlcpcb.com/partdetail/AO3401A/C15127) |
-| Magnet, finger joints, diametric | 6 (+4) | Radial Magnets **9098** | Ø3 × 2.5 mm, N35SH | – | CAD 0.53 (≈ €0.35) | [DigiKey](https://www.digikey.ca/en/products/detail/radial-magnets-inc/9098/22935757) |
-| Magnet, wrist, axial (magnet row of 3) | 3 (+2) | Radial Magnets **8004** | Ø6.35 × 5 mm, N35, axial | – | $0.76 at qty 10 ($0.91 at qty 1) | [DigiKey](https://www.digikey.com/en/products/detail/radial-magnets-inc/8004/5400469) |
-| Magnet, wrist, diametric (fallback, single magnet) | 1 (+2) | Radial Magnets **9049** | Ø6 × 2.5 mm, N35SH | – | $0.78 at qty 1 | [DigiKey](https://www.digikey.com/en/products/detail/radial-magnets-inc/9049/6030786) |
+| Magnet, diametric, for all joints (6 finger/thumb joints + 3 in the wrist row) | 9 (+6) | Radial Magnets **9098** | Ø3 × 2.5 mm, N35SH | – | CAD 0.53 (≈ €0.35) | [DigiKey](https://www.digikey.ca/en/products/detail/radial-magnets-inc/9098/22935757) |
 
 Assembly split: JLCPCB places only the free Basic parts (SMD resistors and capacitors, LEDs, MOSFET).
 The THT sensors and their THT capacitors are hand-soldered. The 74HC4051 mux from the 12.12. draft is **dropped**
@@ -39,8 +36,8 @@ Alternative THT 100 nF capacitor with 2.54 mm spacing: KEMET C320C104K5R5TA (X7R
 [DigiKey](https://www.digikey.ca/en/products/detail/kemet/C320C104K5R5TA/818040)). The TDK part is cheaper and smaller;
 use a 2.5 mm footprint for it (a KiCad `Capacitor_THT:C_Disc_…_P2.50mm` footprint; check body size against the TDK drawing).
 
-Wrist magnets: the axial magnet row is an untested AI suggestion (see design-notes.md, "Wrist: tolerance against slight twisting").
-The 8004 is 5 mm tall and fairly strong; start with a larger air gap. The diametric 9049 stays as a fallback for the single-magnet setup.
+Magnets (Laurin, 2026-12-13): only one magnet type, Radial Magnets 9098, for all joints including the wrist row of 3.
+The Ø6 mm magnets (8004 axial, 9049 diametric) and the DRV5055A1 test sensors were removed from the BOM.
 
 ### Connectors
 
@@ -81,6 +78,6 @@ Wiring details per part: [kicad-tutorial.md](kicad-tutorial.md), section 4.
 
 ## Rough cost (without PCB and connectors)
 
-Sensors (10 A3 + 4 A1 for testing) about €9, magnets (10 finger + 5 axial + 3 diametric wrist) about €9, THT capacitors (10) about €1.50,
-JLCPCB Basic parts (LEDs, MOSFET, passives) well under €1 plus the assembly base fee. **Total about €20** plus shipping
+Sensors (10 × DRV5055A3) about €6.50, magnets (15 × 9098) about €5.50, THT capacitors (10) about €1.50,
+JLCPCB Basic parts (LEDs, MOSFET, passives) well under €1 plus the assembly base fee. **Total about €14** plus shipping
 and the PCB/assembly order. The mux is no longer needed.
