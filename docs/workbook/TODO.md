@@ -67,7 +67,7 @@ Before the PCB deadline (16.12.):
 - [ ] **[WB]** DRC shows 0 errors
 - [ ] **[WB]** Board fits the size limit of the template; outline exported for the enclosure (Step 7)
 - [ ] **[WB]** Gerber files zipped and uploaded as Matrikelnummer_gerber.zip
-- [ ] **[+]** Confirm the sensor split for the 7 Hall sensors (1 wrist + 4 fingers + 2 thumb?)
+- [x] **[+]** Sensor split for the 7 Hall sensors confirmed: 1 wrist + 4 fingers + 2 thumb
 - [ ] **[+]** Decide MOSFET (pulsed sensors) vs. always-on; the PCB keeps both options via jumper JP1
 - [ ] **[+]** XH footprints with 2.50 mm pitch (not 2.54 mm), silkscreen marks for sensor centre and direction on the breakouts
 

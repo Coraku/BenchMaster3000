@@ -26,7 +26,7 @@ by the sensor rotates with the joint, so the joint angle can be read.
 | 7 | Thumb | Adduction / abduction |
 
 Total: **7 encoders** (Laurin, 2026-12-13; previously 8 with 2 wrist sensors). The split 1 wrist + 4 fingers + 2 thumb
-is an assumption from the chat, to be confirmed. Always the lowest flexion joint of each finger is used.
+is confirmed by Laurin (2026-12-13). Always the lowest flexion joint of each finger is used.
 
 ### Sensor choice: analog 1D Hall in TO-92 (THT), DRV5055A3
 
@@ -218,7 +218,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 - Laurin already has the JST XH connectors, so they are not in the BOM.
 - "JST-XHP" is the cable housing (XHP-3, XHP-4, XHP-5). The board headers are B3B/B4B/B5B-XH-A (top entry)
-  or S3B/S4B/S5B-XH-A (side entry). All are among the connectors Laurin already has (up to 5-pin). Crimp contacts: SXH-001T-P0.6.
+  or S3B/S4B/S5B-XH-A (side entry). All are among the connectors Laurin already has (3-, 4- and 5-pin confirmed). Crimp contacts: SXH-001T-P0.6.
 - XH pitch is 2.50 mm, not 2.54 mm. Use the JST footprint, not a generic 2.54 mm header.
 - A 3-pin XH is about 9.9 mm wide, which is large for a finger. If that is too bulky, JST PH (2.0 mm)
   or SH (1.0 mm) would be smaller.
@@ -239,7 +239,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 ## 6. Open questions
 
-- **Number of sensors**: decided 7 (Laurin, 2026-12-13). To confirm: 1 wrist + 4 fingers + 2 thumb.
+- **Number of sensors**: decided 7 (Laurin, 2026-12-13): 1 wrist + 4 fingers + 2 thumb (confirmed).
 - Whether the MOSFET is populated (pulsed sensors) or the jumper is closed (always on).
 - Package: THT for the sensors and their capacitors (hand-soldered); JLCPCB places only the free Basic parts (passives, LEDs, MOSFET).
 - Wire type between boards (flexible silicone wire, 28–30 AWG, recommended).
