@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/workbook/README.md",
+                "file": "docs/bom-draft.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "bom-draft"
             }
           }
         ]
@@ -188,11 +188,11 @@
       "bases:Neue Base erstellen": false
     }
   },
-  "active": "cacae87537f543c5",
+  "active": "e1569e352e00b0a0",
   "lastOpenFiles": [
+    "docs/workbook/README.md",
     "docs/workbook/TODO.md",
     "docs/bom-draft.md",
-    "docs/workbook/README.md",
     "docs/design-notes.md",
     "docs/workbook/images/IMU_Graph_in_g.png",
     "README.md",
