@@ -232,6 +232,10 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
   The magnet should sit as close to the joint axis as possible, with the sensor facing it at a
   constant distance (about 2–4 mm).
 - The anchor board with the XIAO sits on the wrist/forearm like a watch.
+- **Calibration screws (Laurin, 2026-12-13, note for the housing / Step 7):** the sensor holders get adjustment
+  screws so each sensor position can be shifted by about 5 mm ("delta 5 mm") relative to its magnet.
+  This allows fine-tuning the air gap / alignment after assembly. To design in Step 7: slot or thread in the TPU holder,
+  screw size and how the screw is held in the flexible TPU (e.g. a printed-in nut or heat-set insert in a stiffer part).
 
 ## 6. Open questions
 

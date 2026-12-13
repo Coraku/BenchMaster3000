@@ -84,6 +84,7 @@ In the workbook (by 27.12.):
 - [ ] **[WB]** Key dimensions table
 - [ ] **[WB]** Checklist (size and print-time limit, walls ≥ 1.6 mm, USB-C reachable, matriculation number, STL export)
 - [ ] **[+]** Holders in TPU 95A printed on tulle, glued or sewn onto the nylon bike glove
+- [ ] **[+]** Calibration screws in the sensor holders to shift each sensor by about 5 mm (Laurin's own design decision, 13.12.; see design-notes.md, section 5)
 
 ## Step 8 and 9 (by 12.2.)
 
