@@ -17,16 +17,16 @@ by the sensor rotates with the joint, so the joint angle can be read.
 
 | # | Joint | Measured motion |
 |---|-------|-----------------|
-| 1 | Wrist | Flexion / extension |
-| 2 | Wrist | Radial / ulnar deviation |
-| 3 | Index finger | Flexion of the lowest joint (MCP) |
-| 4 | Middle finger | Flexion of the lowest joint (MCP) |
-| 5 | Ring finger | Flexion of the lowest joint (MCP) |
-| 6 | Little finger | Flexion of the lowest joint (MCP) |
-| 7 | Thumb | Flexion (lowest flexion joint) |
-| 8 | Thumb | Adduction / abduction |
+| 1 | Wrist | Flexion / extension (one sensor with a magnet row, see "Wrist" below) |
+| 2 | Index finger | Flexion of the lowest joint (MCP) |
+| 3 | Middle finger | Flexion of the lowest joint (MCP) |
+| 4 | Ring finger | Flexion of the lowest joint (MCP) |
+| 5 | Little finger | Flexion of the lowest joint (MCP) |
+| 6 | Thumb | Flexion (lowest flexion joint) |
+| 7 | Thumb | Adduction / abduction |
 
-Total: 8 encoders. Always the lowest flexion joint of each finger is used.
+Total: **7 encoders** (Laurin, 2026-12-13; previously 8 with 2 wrist sensors). The split 1 wrist + 4 fingers + 2 thumb
+is an assumption from the chat, to be confirmed. Always the lowest flexion joint of each finger is used.
 
 ### Sensor choice: analog 1D Hall in TO-92 (THT), DRV5055A3
 
@@ -38,7 +38,7 @@ Recommended: **TI DRV5055A3QLPG (TO-92, 3.0–3.63 V, ratiometric analog output)
 
 - Specified for 3.3 V operation, so it runs directly from the XIAO 3V3 rail.
 - Ratiometric: output is VCC/2 at 0 mT, so the ADC (same 3.3 V reference) cancels supply drift.
-- Temperature-compensated, 2 mA typical supply current at 3.3 V (8 sensors: about 16 mA).
+- Temperature-compensated, 2 mA typical supply current at 3.3 V (7 sensors: about 14 mA).
 - Sensitivity at 3.3 V: A1 60 mV/mT (about ±24 mT), A2 30 mV/mT (about ±48 mT),
   A3 15 mV/mT (about ±97 mT), A4 7.5 mV/mT. A3 is the cheapest variant with enough headroom for a
   magnet that sits close. With the 12-bit ADC (about 0.8 mV/LSB) that is still about 19 LSB per mT.
@@ -66,7 +66,7 @@ The legs can be bent 90° so the sensor lies flat on the breakout, or it can sta
 
 Laurin's concern: if the glove twists slightly on the wrist, a single magnet may no longer sit in front of the sensor,
 and the sensor becomes useless. Suggestion (from Claude, not yet tested, see AI log):
-- Instead of one magnet per wrist sensor, a **row of 2–3 Ø6 mm magnets across the back of the hand**
+- Instead of one magnet for the wrist sensor, a **row of 2–3 Ø6 mm magnets across the back of the hand**
   (perpendicular to the forearm), all with **the same pole facing the sensor** (axially magnetized discs).
   A small sideways shift then still leaves a magnet in front of the sensor, and the field changes mainly with the
   flexion angle, not with the twist.
@@ -83,7 +83,7 @@ If SMD becomes acceptable later, the TI TMAG5273A1 (SOT-23-6, I²C, 3D with buil
 about €0.88–1.06) is the better sensor technically: the angle comes from the ratio of two axes and is
 mostly insensitive to distance. It would need an I²C mux (TCA9548A, about €1.24) because all units share one address.
 
-### Reading 8 analog sensors: directly on the XIAO ADC pins (decision 2026-12-13)
+### Reading 7 analog sensors: directly on the XIAO ADC pins (decision 2026-12-13)
 
 **Decision (Laurin, 2026-12-13):** no multiplexer. Each DRV5055A3 output goes **directly to its own ADC pin** of the
 XIAO MG24 Sense. Each sensor gets a 100 nF ceramic capacitor between VCC and GND right at the sensor
@@ -93,20 +93,21 @@ Pin budget (all D0–D10 of the XIAO are analog-capable; the Sense board's IMU a
 
 | Use | Pins |
 |-----|------|
-| 8 sensor outputs (ADC) | 8 |
+| 7 sensor outputs (ADC) | 7 |
 | LED green, LED red | 2 |
 | Gate of the sensor power MOSFET | 1 |
-| **Total** | **11 = all of D0–D10** |
+| Free (proposed: teach-in button) | 1 |
+| **Total** | **11 = D0–D10** |
 
-No pin is left for e.g. a teach-in button. Options if one is needed later: use a pad on the underside of the XIAO,
-or drop the MOSFET (sensors always on) to free one pin.
+With 7 sensors one pin is free. Proposal: route it to a small push button (to GND, internal pull-up) for the
+teach-in idea from the workbook, or at least to a solder pad so a button can be added later.
 
 The earlier 74HC4051 mux design (12.12.) is dropped. Consequences: simpler board, no hand-soldered SOIC,
-no select lines, but a 10-wire cable from the anchor to the distribution board.
+no select lines, but 9 wires (on a 5-pin + a 4-pin XH) from the anchor to the distribution board.
 
 ### Power: pulsed sensors with a MOSFET (still open)
 
-Rough estimate (not measured): without pulsing about 55–60 mA in total (8 × about 2 mA sensors + MCU/BLE + LEDs),
+Rough estimate (not measured): without pulsing about 55–60 mA in total (7 × about 2 mA sensors + MCU/BLE + LEDs),
 i.e. about 2.5–3 h on the 200 mAh battery. With the sensors pulsed via the P-MOSFET (about 10 % on-time) 10 h and more.
 
 Laurin has **not decided** yet whether the MOSFET stays. Recommendation for the single PCB attempt: keep the
@@ -145,10 +146,10 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 ```
  forearm / wrist                back of hand                      fingers
-+-----------------+  XH-10   +--------------------+   XH-3 x8   +---------+
-|  ANCHOR BOARD   |=========>| DISTRIBUTION BOARD |============>| SENSOR  | x8
++-----------------+ XH-5+XH-4+--------------------+   XH-3 x7   +---------+
+|  ANCHOR BOARD   |=========>| DISTRIBUTION BOARD |============>| SENSOR  | x7
 |  XIAO MG24      |          | passive: power +   |             | BREAKOUT|
-|  battery JST    |          | 8 signal lines     |             | DRV5055 |
+|  battery JST    |          | 7 signal lines     |             | DRV5055 |
 |  AO3401A + JP1  |          +--------------------+             | + 100 nF|
 +-----------------+                                             +---------+
         |  XH-3
@@ -168,21 +169,26 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 - P-MOSFET **AO3401A** (SOT-23, LCSC C15127, JLCPCB Basic part) switches `3V3_SENS` from a GPIO; 10 kΩ gate pull-up to 3V3 (sensors off by default).
   **Solder jumper JP1 across source–drain** so the sensors can also run without the MOSFET (see section 2, power).
 - 10 µF + 100 nF on 3V3.
-- Connector to the distribution board: **10-pin JST XH**: 3V3_SENS, GND, OUT1–OUT8 → 8 ADC pins.
+- Connection to the distribution board: **two JST XH connectors** (Laurin has XH up to 5-pin, 2026-12-13), 9 wires in total:
+  - **J1, 5-pin**: GND, 3V3_SENS, OUT1, OUT2, OUT3
+  - **J4, 4-pin**: OUT4, OUT5, OUT6, OUT7
+  Different pin counts on purpose, so the two plugs cannot be swapped (a swapped 5-pin pair could short 3V3_SENS to GND).
+  One GND return is enough at about 15 mA.
 - Connector to the LED board: **3-pin JST XH**: LED_G, LED_R, GND.
-- Pin use: 8 × ADC (sensors), 2 × GPIO (LEDs), 1 × GPIO (MOSFET gate) = D0–D10. The order of OUT1–OUT8 is mirrored
+- Optional push button (teach-in) on the free pin, to GND, with a solder-pad alternative.
+- Pin use: 7 × ADC (sensors), 2 × GPIO (LEDs), 1 × GPIO (MOSFET gate), 1 × button = D0–D10. The order of OUT1–OUT7 is mirrored
   between left and right hand; the firmware remaps it with a left/right setting.
 
 ### 4.2 Distribution board (back of hand, passive)
 
-- 1 × 10-pin XH input from the anchor.
-- 8 × 3-pin XH outputs: 3V3_SENS, GND, OUTn. The 2 wrist sensors also connect here with a short cable back towards the wrist
+- 2 XH inputs from the anchor: 5-pin (GND, 3V3_SENS, OUT1–3) and 4-pin (OUT4–7), matching the anchor.
+- 7 × 3-pin XH outputs: 3V3_SENS, GND, OUTn. The wrist sensor also connects here with a short cable back towards the wrist
   (or, alternatively, directly to the anchor if that is easier to route).
 - 10 µF bulk capacitor on 3V3_SENS (JLCPCB Basic, optional).
-- Only connectors and copper; use side-entry headers (S3B-XH-A / S10B-XH-A) to keep it flat on the glove.
-- A 10-pin XH is about 27 mm wide.
+- Only connectors and copper; use side-entry headers (S3B-XH-A, S4B-XH-A, S5B-XH-A) to keep it flat on the glove.
+- The 5-pin XH is about 14.9 mm and the 4-pin about 12.4 mm wide.
 
-### 4.3 Sensor breakouts (8 identical, fully hand-soldered)
+### 4.3 Sensor breakouts (7 identical, fully hand-soldered)
 
 - DRV5055A3 in TO-92 (THT): pin 1 VCC, pin 2 GND, pin 3 OUT.
 - **100 nF THT ceramic capacitor** between VCC and GND, directly at the sensor (2.5 mm lead spacing, see BOM).
@@ -197,7 +203,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 ### 4.5 Panel
 
-- Rough area: anchor about 30 × 25 mm, distribution about 40 × 30 mm, LED board about 15 × 10 mm, 8 breakouts at about 12 × 10 mm each.
+- Rough area: anchor about 30 × 25 mm, distribution about 40 × 30 mm, LED board about 15 × 10 mm, 7 breakouts at about 12 × 10 mm each.
   This fits on 100 × 100 mm with space for rails.
 - Decision (Laurin, 2026-12-12): **one continuous 100 × 100 mm outline** on Edge.Cuts, no mouse bites, drill rows,
   V-cuts or slots. JLCPCB counts every board that is separable by V-cut, milling or drill holes as a separate design
@@ -211,8 +217,8 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 ### Connector notes
 
 - Laurin already has the JST XH connectors, so they are not in the BOM.
-- "JST-XHP" is the cable housing (XHP-3, XHP-10). The board headers are B3B-XH-A / B10B-XH-A (top entry)
-  or S3B-XH-A / S10B-XH-A (side entry). Check that a 10-pin XH is among the connectors already at hand. Crimp contacts: SXH-001T-P0.6.
+- "JST-XHP" is the cable housing (XHP-3, XHP-4, XHP-5). The board headers are B3B/B4B/B5B-XH-A (top entry)
+  or S3B/S4B/S5B-XH-A (side entry). All are among the connectors Laurin already has (up to 5-pin). Crimp contacts: SXH-001T-P0.6.
 - XH pitch is 2.50 mm, not 2.54 mm. Use the JST footprint, not a generic 2.54 mm header.
 - A 3-pin XH is about 9.9 mm wide, which is large for a finger. If that is too bulky, JST PH (2.0 mm)
   or SH (1.0 mm) would be smaller.
@@ -229,8 +235,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 ## 6. Open questions
 
-- **Number of sensors** (open, 2026-12-13): stay with 8, or reduce to wrist + thumb (2–3 sensors) as suggested in the
-  project chat. Laurin has not decided yet; this document still assumes 8.
+- **Number of sensors**: decided 7 (Laurin, 2026-12-13). To confirm: 1 wrist + 4 fingers + 2 thumb.
 - Whether the MOSFET is populated (pulsed sensors) or the jumper is closed (always on).
 - Package: THT for the sensors and their capacitors (hand-soldered); JLCPCB places only the free Basic parts (passives, LEDs, MOSFET).
 - Wire type between boards (flexible silicone wire, 28–30 AWG, recommended).

@@ -3,7 +3,7 @@
 Für Einsteiger, die KiCad noch nie benutzt haben. Zugeschnitten auf genau unser Design aus
 [design-notes.md](design-notes.md) und [bom-draft.md](bom-draft.md). Stand 12.12.2026, KiCad 10.
 
-Ziel: ein Projekt mit vier Platinentypen (Anker-Platine, Verteiler-Platine, LED-Platine, 8× Sensor-Breakout) auf einer
+Ziel: ein Projekt mit vier Platinentypen (Anker-Platine, Verteiler-Platine, LED-Platine, 7× Sensor-Breakout) auf einer
 10 × 10 cm Platine. JLCPCB bestückt nur die kostenlosen Basic Parts; Hall-Sensoren und ihre THT-Kondensatoren lötest du selbst.
 
 > ⚠️ **Bevor du das Panel zeichnest, Abschnitt 8 lesen.** JLCPCB berechnet Aufpreis, wenn mehrere
@@ -45,11 +45,11 @@ Root
 ├── anchor.kicad_sch        (Anker-Platine, 1×)
 ├── distribution.kicad_sch  (Verteiler-Platine, 1×, nur Stecker)
 ├── led.kicad_sch           (LED-Platine, 1×)
-└── sensor.kicad_sch        (Sensor-Breakout, 8× als Instanz desselben Blatts)
+└── sensor.kicad_sch        (Sensor-Breakout, 7× als Instanz desselben Blatts)
 ```
 
 - Im Root-Blatt: *Place → Hierarchical Sheet* (Taste `S`), Rechteck ziehen, Dateiname angeben.
-- Für die Breakouts **dasselbe** `sensor.kicad_sch` 8× als Sheet platzieren (Namen `SENS_WRIST1` … `SENS_THUMB2`).
+- Für die Breakouts **dasselbe** `sensor.kicad_sch` 7× als Sheet platzieren (Namen `SENS_WRIST`, `SENS_INDEX` … `SENS_THUMB2`).
   KiCad nummeriert die Bauteile automatisch eindeutig (U101, U201, …). Ändern musst du die Schaltung dann nur einmal.
 
 **Wichtig – die Platinen sind elektrisch getrennt.** Verbunden werden sie später nur durch Kabel.
@@ -69,7 +69,7 @@ Jedes Symbol bekommt diese Felder (Doppelklick → *Fields*):
 - bei Teilen, die du selbst lötest: Haken bei **"Exclude from position files"** und **"Exclude from BOM"**
   (bzw. `DNP`), damit JLCPCB sie nicht bestückt. Der Footprint bleibt trotzdem auf der Platine.
 
-> **Stand 13.12.2026:** kein Mux mehr – die 8 Sensoren gehen direkt auf ADC-Pins des XIAO.
+> **Stand 13.12.2026:** kein Mux mehr – die 7 Sensoren gehen direkt auf ADC-Pins des XIAO (1 Handgelenk, 4 Finger, 2 Daumen).
 > Die LEDs sitzen auf einer eigenen kleinen LED-Platine (1× grün, 1× rot).
 
 ### 4.1 Anker-Platine (anchor.kicad_sch)
@@ -83,36 +83,42 @@ Jedes Symbol bekommt diese Felder (Doppelklick → *Fields*):
 | R2 | `Device:R` | 100 Ω (Gate-Serienwiderstand, optional) | R_0603 | JLC Basic **C22775** |
 | C1 | `Device:C` | 10 µF (3V3 bulk) | `Capacitor_SMD:C_0603_1608Metric` | JLC Basic **C19702** |
 | C2 | `Device:C` | 100 nF (3V3) | C_0603 | JLC Basic **C14663** |
-| J1 | `Connector_Generic:Conn_01x10` | Verteiler-Kabel | `Connector_JST:JST_XH_S10B-XH-A_1x10_P2.50mm_Horizontal` (oder `B10B-XH-A…Vertical`) | selbst löten |
+| J1 | `Connector_Generic:Conn_01x05` | Verteiler-Kabel A: GND, 3V3_SENS, OUT1–3 | `Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal` (oder `B5B-XH-A…Vertical`) | selbst löten |
+| J4 | `Connector_Generic:Conn_01x04` | Verteiler-Kabel B: OUT4–7 | `Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal` | selbst löten |
+| SW1 | `Switch:SW_Push` | Teach-in-Knopf (optional) | z. B. `Button_Switch_THT:SW_PUSH_6mm` (oder nur 2 Lötpads) | selbst löten |
 | J2 | `Connector_Generic:Conn_01x03` | LED-Platine | `Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal` | selbst löten |
 | J3 | `Connector_Generic:Conn_01x02` | Akku | passend zum Akku-Stecker (z. B. JST PH 2-pol.), Polarität am Akku nachmessen | selbst löten |
 
 Verdrahtung Anker:
-- XIAO `3V3` → C1, C2 → **Source** von Q1. Q1 **Drain** → Netz `3V3_SENS` → J1 Pin 1.
+- XIAO `3V3` → C1, C2 → **Source** von Q1. Q1 **Drain** → Netz `3V3_SENS` → J1 Pin 2.
 - JP1 parallel zu Q1 (Source ↔ Drain). Offen = Sensoren werden über Q1 geschaltet. Zugelötet = Sensoren immer an
   (dann Q1 nicht nötig, der Gate-Pin ist frei).
 - Q1 **Gate** → R2 → GPIO `SENS_EN`. R1 (10 k) von Gate nach `3V3` → Sensoren sind **aus**, solange der GPIO nicht LOW zieht.
   (P-MOSFET: GPIO LOW = Sensoren an, GPIO HIGH = aus.)
-- J1 Pin 2 = `GND`, J1 Pins 3–10 = `OUT1` … `OUT8` → je ein ADC-Pin des XIAO, **ohne** Kondensator dazwischen.
+- J1: Pin 1 = `GND`, Pin 2 = `3V3_SENS`, Pins 3–5 = `OUT1`–`OUT3`. J4: Pins 1–4 = `OUT4`–`OUT7`.
+  Jeder OUT → ein ADC-Pin des XIAO, **ohne** Kondensator dazwischen.
+  5-polig + 4-polig absichtlich, damit man die Stecker nicht vertauschen kann (sonst könnte `3V3_SENS` auf GND landen).
+- SW1 zwischen GPIO `BUTTON` und GND (in der Firmware `INPUT_PULLUP`, kein externer Widerstand nötig).
 - J2: Pin 1 `LED_G` (GPIO), Pin 2 `LED_R` (GPIO), Pin 3 `GND`.
 - Akku J3 → `BAT+`/`BAT−` des XIAO (BAT− ist die Seite zum USB-Port).
 
-Pin-Vorschlag (alle 11 Header-Pins belegt, frei änderbar): D0–D3 = OUT1–OUT4, D7–D10 = OUT5–OUT8,
-D4 = LED_G, D5 = LED_R, D6 = SENS_EN. Für einen späteren Teach-in-Knopf ist **kein Pin frei**
-(Optionen: Pad an der XIAO-Unterseite, oder JP1 schließen und D6 freigeben).
+Pin-Vorschlag (frei änderbar): D0–D3 = OUT1–OUT4, D7–D9 = OUT5–OUT7,
+D4 = LED_G, D5 = LED_R, D6 = SENS_EN, **D10 = BUTTON** (Teach-in-Knopf, frei geworden durch 7 statt 8 Sensoren).
 
 ### 4.2 Verteiler-Platine (distribution.kicad_sch) – nur Stecker
 
 | Ref | Symbol | Wert | Footprint | Bestückung |
 |-----|--------|------|-----------|------------|
-| J1 | `Conn_01x10` | vom Anker | `JST_XH_S10B-XH-A…Horizontal` | selbst löten |
-| J2–J9 | `Conn_01x03` | zu den 8 Sensoren | `Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal` | selbst löten |
+| J1 | `Conn_01x05` | vom Anker (GND, 3V3_SENS, OUT1–3) | `JST_XH_S5B-XH-A…Horizontal` | selbst löten |
+| J9 | `Conn_01x04` | vom Anker (OUT4–7) | `JST_XH_S4B-XH-A…Horizontal` | selbst löten |
+| J2–J8 | `Conn_01x03` | zu den 7 Sensoren | `Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal` | selbst löten |
 | C1 | `Device:C` | 10 µF (3V3_SENS bulk, optional) | C_0603 | JLC Basic **C19702** |
 
-Verdrahtung: J1 Pin 1 `3V3_SENS` und Pin 2 `GND` an alle J2–J9 (Pin 1 und 2). J1 Pin 3+n (`OUTn`) → J(n+1) Pin 3.
+Verdrahtung: `3V3_SENS` (J1 Pin 2) und `GND` (J1 Pin 1) an alle J2–J8 (dort Pin 1 = 3V3_SENS, Pin 2 = GND, Pin 3 = OUT).
+OUT1–OUT3 von J1 Pins 3–5, OUT4–OUT7 von J9 Pins 1–4 → jeweils Pin 3 von J2 … J8.
 `3V3_SENS` und `GND` als etwas breitere Bahnen (0,4–0,5 mm) sternförmig oder als Fläche verteilen.
 
-### 4.3 Sensor-Breakout (sensor.kicad_sch, 8 Instanzen, komplett selbst gelötet)
+### 4.3 Sensor-Breakout (sensor.kicad_sch, 7 Instanzen, komplett selbst gelötet)
 
 | Ref | Symbol | Wert | Footprint | Bestückung |
 |-----|--------|------|-----------|------------|
@@ -126,7 +132,7 @@ Verdrahtung: J1 Pin 1 `3V3_SENS` und Pin 2 `GND` an alle J2–J9 (Pin 1 und 2). 
 - **Kein** Kondensator am Ausgang (das Datenblatt warnt davor ohne Widerstand dazwischen) – OUT geht direkt über das Kabel zum ADC-Pin.
 - Kein Pull-up/Pull-down nötig, der Ausgang ist analog (bei 0 mT ≈ VCC/2 = 1,65 V).
 - Gepulst: nach dem Einschalten von `3V3_SENS` die Einschaltzeit t_ON abwarten (Datenblatt, Abschnitt 6.3.7);
-  in der Firmware einfach ~1 ms warten, dann alle 8 ADC-Pins lesen.
+  in der Firmware einfach ~1 ms warten, dann alle 7 ADC-Pins lesen.
 - Falls es kein fertiges Symbol gibt: *Tools → Symbol Editor* → neues Symbol, 3 Pins (1 VCC, 2 GND, 3 OUT).
 - Die Messrichtung ist senkrecht zur flachen, beschrifteten Seite des TO-92. Markiere sie im Silkscreen
   (Pfeil "B"), damit die Ausrichtung zum Magneten in der TPU-Halterung stimmt.
@@ -174,9 +180,9 @@ ob sie noch "Basic" sind (das ändert sich gelegentlich).
    - Auf `Edge.Cuts` **nur ein** Rechteck 100 × 100 mm zeichnen. Keine weiteren Linien, Schlitze oder Bohrreihen auf `Edge.Cuts`!
    - Die Teilplatinen als Rechtecke auf `F.Silkscreen` **und** `User.Drawings` zeichnen (= Schnittlinien):
      - Anker ca. 30 × 25 mm (XIAO mittig, Stecker J1 auf der Mittelachse, Antennenbereich des XIAO frei von Kupfer).
-     - Verteiler ca. 40 × 30 mm (der 10-polige XH ist ca. 27 mm breit).
+     - Verteiler ca. 40 × 30 mm (5-poliger + 4-poliger XH, ca. 15 + 12 mm breit).
    - LED-Platine ca. 15 × 10 mm (Stecker an zwei gegenüberliegenden Kanten).
-     - 8 Breakouts ca. 12 × 10 mm.
+     - 7 Breakouts ca. 12 × 10 mm.
    - Zwischen zwei Teilplatinen **3 mm Abstand** lassen (Schnittgasse). Der Dremel-Trennscheibe frisst ca. 1 mm, der Rest ist Reserve zum Schleifen.
    - In jede Schnittgasse eine **Rule Area (Keepout)** auf allen Kupferlagen legen (*Place → Rule Area*, Haken bei
      "Keep out tracks / vias / pads / copper pours"). Dann gibt es dort garantiert kein Kupfer und der DRC meckert, wenn eine Bahn reinläuft.
@@ -186,12 +192,12 @@ ob sie noch "Basic" sind (das ändert sich gelegentlich).
    - Die JLCPCB-Auftragsnummer landet sonst irgendwo auf dem Silkscreen. Den Text `JLCJLCJLCJLC` an eine Stelle
      im Abfall setzen, dann druckt JLCPCB die Nummer genau dort (Option "Specify a location" beim Bestellen).
 4. Footprints in die jeweiligen Umrisse schieben (`M` = Move, `R` = Rotate). Die Ratsnest-Linien zeigen dir, was zusammengehört.
-   Die 8 Breakouts sind identisch: erst einen fertig layouten, dann mit dem Multichannel-/"Repeat Layout"-Werkzeug
+   Die 7 Breakouts sind identisch: erst einen fertig layouten, dann mit dem Multichannel-/"Repeat Layout"-Werkzeug
    auf die anderen übertragen, oder einfach händisch kopieren.
 5. **Leiterbahnen** ziehen (`X`). Signale 0,25 mm, `3V3`/`GND` 0,4–0,5 mm.
 6. **GND-Fläche**: *Add Filled Zone* auf `B.Cu`, Netz `GND_x` – pro Teilplatine eine eigene Zone, nur innerhalb ihrer Schnittlinie (die Keepouts schützen die Gassen zusätzlich).
    `B` drückt alle Zonen neu.
-7. **Silkscreen**: Platinenname, Pin-Belegung der Stecker (z. B. "3V3 GND 1 2 3 4 5 6 7 8"), Magnet-Richtung
+7. **Silkscreen**: Platinenname, Pin-Belegung der Stecker (z. B. "GND 3V3 1 2 3" und "4 5 6 7"), Magnet-Richtung
    auf den Breakouts, "L/R"-Hinweis auf dem Verteiler.
 8. *Inspect → Design Rules Checker* bis 0 Fehler. *View → 3D Viewer* (`Alt+3`) zum Anschauen.
 
@@ -241,12 +247,12 @@ FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, 
 - [ ] **Grüne LEDs**: Vorwiderstände als 0603 so platziert, dass sie sich von Hand tauschen lassen (z. B. 100 Ω → 68 Ω, falls zu dunkel)
 - [ ] **JLCPCB-Vorschau**: LED-Polarität und MOSFET-Ausrichtung vor dem Bestellen geprüft
 - [ ] TO-92-Pinbelegung des DRV5055 (1 VCC, 2 GND, 3 OUT) mit dem Footprint verglichen
-- [ ] Alle 8 OUT-Leitungen landen auf ADC-fähigen Pins; kein Kondensator direkt am Sensorausgang
+- [ ] Alle 7 OUT-Leitungen landen auf ADC-fähigen Pins; kein Kondensator direkt am Sensorausgang
 - [ ] JP1 (Brücke über den MOSFET) vorhanden
 - [ ] P-MOSFET richtig herum (Source an 3V3, Drain an 3V3_SENS), Gate-Pull-up nach 3V3
 - [ ] LED-Polarität in der JLCPCB-Vorschau
 - [ ] XIAO-Bottom-Pads (BAT±) im Footprint vorhanden
-- [ ] Stecker-Belegung Anker J1 ↔ Verteiler J1 und Anker J2 ↔ LED-Platine identisch (Pin 1 = Pin 1!)
+- [ ] Stecker-Belegung Anker J1/J4 ↔ Verteiler J1/J9 und Anker J2 ↔ LED-Platine identisch (Pin 1 = Pin 1!)
 - [ ] Silkscreen: Pinbelegung an allen Steckern, Magnetrichtung auf den Breakouts
 - [ ] Nur Basic Parts mit LCSC-Nummer, alles andere ausgeschlossen
 - [ ] `Edge.Cuts` enthält nur das 100 × 100 mm Rechteck; Schnittgassen 3 mm mit Kupfer-Keepout, Bauteile ≥ 2 mm von der Gasse
