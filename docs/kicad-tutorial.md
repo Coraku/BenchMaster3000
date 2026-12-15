@@ -36,19 +36,22 @@ Widerstände aus deinem SMD-Sample-Book.
 2. Es entstehen `.kicad_pro`, `.kicad_sch` (Schaltplan) und `.kicad_pcb` (Layout).
 3. **Seeed-Library einbinden.** Aus dem ZIP brauchst du nur den Ordner **`Seeed Studio XIAO Series Library`**,
    alle anderen Ordner (`XIAO Family`, Grove, Wio, …) nicht.
-   1. Im Projektordner einen Ordner `lib/` anlegen und darin:
+   1. Ordner `hardware/libs/` im Repo (so liegt es bei dir schon, das Projekt liegt in `hardware/benchmaster-glove/PCB-Design/`):
       - die Datei `Seeed_Studio_XIAO_Series.kicad_sym` hineinkopieren (Symbole),
       - einen Ordner **`Seeed_Studio_XIAO_Series.pretty`** anlegen und `XIAO-MG24-SMD.kicad_mod` hineinkopieren
         (gern auch `XIAO-MG24-DIP.kicad_mod`). KiCad erkennt Footprint-Bibliotheken nur als Ordner mit der Endung `.pretty`.
    2. *Preferences → Manage Symbol Libraries* → Tab **Project Specific Libraries** → `+` →
-      Nickname `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/lib/Seeed_Studio_XIAO_Series.kicad_sym`.
+      Nickname `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/../../libs/Seeed_Studio_XIAO_Series.kicad_sym`.
    3. *Preferences → Manage Footprint Libraries* → Tab **Project Specific Libraries** → `+` →
-      Nickname **genau** `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/lib/Seeed_Studio_XIAO_Series.pretty`.
+      Nickname **genau** `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/../../libs/Seeed_Studio_XIAO_Series.pretty`.
       Der Nickname muss so heißen, weil das Symbol seinen Footprint als `Seeed_Studio_XIAO_Series:XIAO-MG24-SMD` sucht.
    4. Im Schaltplan das Symbol **`XIAO-MG24-SMD`** nehmen. Der Footprint hat 32 Pads (14 Randpads + Pads auf der Unterseite).
    - 3D-Modell: Der Footprint verweist auf ein Modell, das nicht im ZIP ist. Im 3D-Viewer fehlt der XIAO dann einfach;
      für Gerber und Bestellung spielt das keine Rolle.
-   - Mit `${KIPRJMOD}` liegt alles im Projekt und funktioniert auf jedem Rechner (und für meine Prüfung).
+   - `${KIPRJMOD}` ist der Ordner der `.kicad_pro`; `../../libs` zeigt von dort auf `hardware/libs/`. Als **Project**-Bibliothek
+     landen die Einträge in `sym-lib-table`/`fp-lib-table` im Projektordner: diese beiden Dateien mit committen, dann
+     funktioniert das Projekt auf jedem Rechner (und für meine Prüfung).
+   - Die Datei `~PCB-Design.kicad_pro.lck` ist nur eine Sperrdatei, solange KiCad offen ist; sie gehört nicht ins Repo.
 
 ## 3. Schaltplan-Struktur: drei Blätter
 
