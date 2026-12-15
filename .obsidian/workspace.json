@@ -190,12 +190,12 @@
   },
   "active": "e1569e352e00b0a0",
   "lastOpenFiles": [
+    "docs/design-notes.md",
+    "docs/kicad-tutorial.md",
+    "docs/bom-draft.md",
     "docs/workbook/README.md",
     "docs/workbook/TODO.md",
-    "docs/bom-draft.md",
-    "docs/design-notes.md",
     "docs/workbook/images/IMU_Graph_in_g.png",
-    "README.md",
-    "docs/kicad-tutorial.md"
+    "README.md"
   ]
 }

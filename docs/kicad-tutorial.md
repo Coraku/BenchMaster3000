@@ -239,6 +239,7 @@ FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, 
 
 ## 9. Checkliste vor dem Hochladen
 
+- [ ] Name und Matrikelnummer auf PCB
 - [ ] ERC und DRC ohne Fehler
 - [ ] **XIAO-Antenne**: kein Kupfer (keine GND-Fläche, keine Bahnen) unter und neben dem Antennenende des MG24 (gegenüber USB) – Keepout auf allen Lagen
 - [ ] **XIAO-Footprint** passt genau zum MG24 (Bottom-Pads!) – oder Bottom-Pads weglassen und Akku direkt an BAT+/BAT− des XIAO löten
