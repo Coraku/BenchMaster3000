@@ -34,9 +34,21 @@ Widerstände aus deinem SMD-Sample-Book.
 
 1. KiCad starten → *File → New Project* → Ordner `hardware/benchmaster-glove` im Repo.
 2. Es entstehen `.kicad_pro`, `.kicad_sch` (Schaltplan) und `.kicad_pcb` (Layout).
-3. Bibliothek einbinden: *Preferences → Manage Symbol Libraries* und *Manage Footprint Libraries* →
-   Ordner der Seeed-Library hinzufügen (am besten als **Project**-Bibliothek, dann liegt der Pfad im Projekt).
-   Tipp: Library als Unterordner `hardware/lib/` ins Repo kopieren, dann funktioniert das Projekt überall.
+3. **Seeed-Library einbinden.** Aus dem ZIP brauchst du nur den Ordner **`Seeed Studio XIAO Series Library`**,
+   alle anderen Ordner (`XIAO Family`, Grove, Wio, …) nicht.
+   1. Im Projektordner einen Ordner `lib/` anlegen und darin:
+      - die Datei `Seeed_Studio_XIAO_Series.kicad_sym` hineinkopieren (Symbole),
+      - einen Ordner **`Seeed_Studio_XIAO_Series.pretty`** anlegen und `XIAO-MG24-SMD.kicad_mod` hineinkopieren
+        (gern auch `XIAO-MG24-DIP.kicad_mod`). KiCad erkennt Footprint-Bibliotheken nur als Ordner mit der Endung `.pretty`.
+   2. *Preferences → Manage Symbol Libraries* → Tab **Project Specific Libraries** → `+` →
+      Nickname `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/lib/Seeed_Studio_XIAO_Series.kicad_sym`.
+   3. *Preferences → Manage Footprint Libraries* → Tab **Project Specific Libraries** → `+` →
+      Nickname **genau** `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/lib/Seeed_Studio_XIAO_Series.pretty`.
+      Der Nickname muss so heißen, weil das Symbol seinen Footprint als `Seeed_Studio_XIAO_Series:XIAO-MG24-SMD` sucht.
+   4. Im Schaltplan das Symbol **`XIAO-MG24-SMD`** nehmen. Der Footprint hat 32 Pads (14 Randpads + Pads auf der Unterseite).
+   - 3D-Modell: Der Footprint verweist auf ein Modell, das nicht im ZIP ist. Im 3D-Viewer fehlt der XIAO dann einfach;
+     für Gerber und Bestellung spielt das keine Rolle.
+   - Mit `${KIPRJMOD}` liegt alles im Projekt und funktioniert auf jedem Rechner (und für meine Prüfung).
 
 ## 3. Schaltplan-Struktur: drei Blätter
 
