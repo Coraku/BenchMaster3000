@@ -60,7 +60,7 @@ distance changes, and the usable range is smaller. For bench-press wrist posture
 positions, not exact degrees) this is acceptable.
 
 The TO-92 senses flux perpendicular to its flat face (see the DRV5055 datasheet, figure 6-1).
-The legs can be bent 90° so the sensor lies flat on the breakout, or it can stand upright for side-on sensing.
+The legs can be bent 90° so the sensor lies flat in its holder, or it can stand upright for side-on sensing.
 
 ### Wrist: tolerance against slight twisting (AI suggestion, 2026-12-13)
 
@@ -150,11 +150,11 @@ Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-
 
 ```
  forearm / wrist                back of hand                      fingers
-+-----------------+ XH-5+XH-4+--------------------+   XH-3 x7   +---------+
++-----------------+ XH-5+XH-4+--------------------+ XH-3 + cable +---------+
 |  ANCHOR BOARD   |=========>| DISTRIBUTION BOARD |============>| SENSOR  | x7
-|  XIAO MG24      |          | passive: power +   |             | BREAKOUT|
-|  battery JST    |          | 7 signal lines     |             | DRV5055 |
-|  DMG2301L + JP1 |          +--------------------+             | + 100 nF|
+|  XIAO MG24      |          | passive: power +   |             | DRV5055 |
+|  battery JST    |          | 7 signal lines     |             | + 100 nF|
+|  DMG2301L + JP1 |          +--------------------+             | no PCB  |
 +-----------------+                                             +---------+
         |  XH-3
         v
@@ -192,12 +192,12 @@ Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-
 - Only connectors and copper; use side-entry headers (S3B-XH-A, S4B-XH-A, S5B-XH-A) to keep it flat on the glove.
 - The 5-pin XH is about 14.9 mm and the 4-pin about 12.4 mm wide.
 
-### 4.3 Sensor breakouts (7 identical, fully hand-soldered)
+### 4.3 Sensors: free-wired, no breakout boards (Laurin, 2026-12-15)
 
-- DRV5055A3 in TO-92 (THT): pin 1 VCC, pin 2 GND, pin 3 OUT.
-- **100 nF THT ceramic capacitor** between VCC and GND, directly at the sensor (2.5 mm lead spacing, see BOM).
-- 3 holes for the connector (3-pin XH) or for direct wire soldering.
-- About 12 × 10 mm. Mark the sensor centre and the sensing direction on the silkscreen.
+- **Decision (Laurin):** no sensor breakout boards. Each DRV5055A3 (TO-92: pin 1 VCC, pin 2 GND, pin 3 OUT) gets its
+  **100 nF THT capacitor soldered directly to the legs** (between VCC and GND) and is mounted directly in the housing/holder.
+- 3-wire cable from each sensor to a 3-pin XH on the distribution board (pin 1 3V3_SENS, pin 2 GND, pin 3 OUT).
+- Insulate the legs with heat-shrink; nothing on the output pin.
 
 ### 4.4 LED board
 
@@ -207,9 +207,8 @@ Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-
 
 ### 4.5 Panel
 
-- Rough area: anchor about 30 × 25 mm, distribution about 40 × 30 mm, LED board about 15 × 10 mm, 7 breakouts at about 12 × 10 mm each.
-  Together about 3,400 mm², i.e. less than half of 90 × 90 mm (8,100 mm²), so it fits with 3 mm cut lanes and leaves
-  room for larger breakouts (e.g. for calibration screw slots), name/matriculation number and the JLCPCB order number.
+- Rough area: anchor about 30 × 25 mm, distribution about 40 × 30 mm, LED board about 15 × 10 mm (no sensor breakouts since 2026-12-15).
+  This uses about a third of 90 × 90 mm, so it fits easily with 3 mm cut lanes, name/matriculation number and the JLCPCB order number.
 - Decision (Laurin, 2026-12-12): **one continuous outline**, now **90 × 90 mm** (course limit 2026-12-15), on Edge.Cuts, no mouse bites, drill rows,
   V-cuts or slots. JLCPCB counts every board that is separable by V-cut, milling or drill holes as a separate design
   and charges extra; one outline without separation features counts as one design
@@ -233,7 +232,7 @@ Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-
 - Base: nylon cycling glove.
 - Holders for the boards and magnets are printed in **TPU 95A directly onto tulle**. This gives a flexible
   mesh that is then glued and/or sewn onto the glove.
-- Each encoder needs a magnet holder on one segment and a breakout holder on the next segment.
+- Each encoder needs a magnet holder on one segment and a sensor holder (free-wired sensor) on the next segment.
   The magnet should sit as close to the joint axis as possible, with the sensor facing it at a
   constant distance (about 2–4 mm).
 - The anchor board with the XIAO sits on the wrist/forearm like a watch.
