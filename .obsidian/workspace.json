@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/bom-draft.md",
+                "file": "docs/kicad-tutorial.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "bom-draft"
+              "title": "kicad-tutorial"
             }
           }
         ]
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "4d1a96d6eeb40fb7",
@@ -190,12 +191,20 @@
   },
   "active": "e1569e352e00b0a0",
   "lastOpenFiles": [
+    "hardware/benchmaster-glove/PCB-Design/~PCB-Design.kicad_pro.lck",
+    "hardware/benchmaster-glove/PCB-Design/PCB-Design.kicad_sch",
+    "hardware/benchmaster-glove/PCB-Design/PCB-Design.kicad_pro",
+    "hardware/benchmaster-glove/PCB-Design/PCB-Design.kicad_pcb",
+    "hardware/benchmaster-glove/PCB-Design",
+    "hardware/benchmaster-glove",
+    "hardware/Neuer Ordner",
+    "hardware",
+    "Neuer Ordner",
+    "docs/bom-draft.md",
+    "docs/parts-list/44AF4900",
     "docs/parts-list/~$2702126_parts.xlsx",
-    "docs/parts-list/2702126_parts.xlsx",
-    "docs/parts-list",
     "docs/design-notes.md",
     "docs/kicad-tutorial.md",
-    "docs/bom-draft.md",
     "docs/workbook/README.md",
     "docs/workbook/TODO.md",
     "docs/workbook/images/IMU_Graph_in_g.png",
