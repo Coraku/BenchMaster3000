@@ -60,7 +60,7 @@ The dates printed in the workbook template are not the ones that apply. These ar
 
 Before the PCB deadline (16.12.):
 
-- [ ] **[WB]** Start from the KiCad starter project of E05. **[+]** Check whether the 10 × 10 cm board with anchor, distribution, LED board and 8 breakout boards fits the course's size limit and is allowed in the group order
+- [ ] **[WB]** Start from the KiCad starter project of E05. **[+]** Check that the board (now limited to 90 × 90 mm) with anchor, distribution, LED board and 7 breakout boards fits the course's size limit and is allowed in the group order
 - [ ] **[WB]** "Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free". **[+]** The current design solders the XIAO flat onto the anchor board instead of stacking it; clarify with the tutors that this is fine, and check the pad orientation the same way
 - [ ] **[WB]** Battery connector polarity checked against the battery datasheet (and against the XIAO battery pads)
 - [ ] **[WB]** Matriculation number in the silkscreen

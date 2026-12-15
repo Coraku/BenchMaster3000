@@ -4,7 +4,7 @@ Für Einsteiger, die KiCad noch nie benutzt haben. Zugeschnitten auf genau unser
 [design-notes.md](design-notes.md) und [bom-draft.md](bom-draft.md). Stand 15.12.2026, KiCad 10.
 
 Ziel: ein Projekt mit vier Platinentypen (Anker-Platine, Verteiler-Platine, LED-Platine, 7× Sensor-Breakout) auf einer
-10 × 10 cm Platine. **Keine Bestückung durch JLCPCB** (im Kurs nicht erlaubt, 15.12.): JLCPCB liefert nur die nackte Platine,
+90 × 90 mm Platine (Kurs-Limit seit 15.12., vorher 100 × 100). **Keine Bestückung durch JLCPCB** (im Kurs nicht erlaubt, 15.12.): JLCPCB liefert nur die nackte Platine,
 alle Bauteile (auch SMD-LEDs, MOSFET, 0603-Teile) lötest du selbst. Bauteile: DigiKey/Mouser laut [bom-draft.md](bom-draft.md),
 Widerstände aus deinem SMD-Sample-Book.
 
@@ -34,9 +34,24 @@ Widerstände aus deinem SMD-Sample-Book.
 
 1. KiCad starten → *File → New Project* → Ordner `hardware/benchmaster-glove` im Repo.
 2. Es entstehen `.kicad_pro`, `.kicad_sch` (Schaltplan) und `.kicad_pcb` (Layout).
-3. Bibliothek einbinden: *Preferences → Manage Symbol Libraries* und *Manage Footprint Libraries* →
-   Ordner der Seeed-Library hinzufügen (am besten als **Project**-Bibliothek, dann liegt der Pfad im Projekt).
-   Tipp: Library als Unterordner `hardware/lib/` ins Repo kopieren, dann funktioniert das Projekt überall.
+3. **Seeed-Library einbinden.** Aus dem ZIP brauchst du nur den Ordner **`Seeed Studio XIAO Series Library`**,
+   alle anderen Ordner (`XIAO Family`, Grove, Wio, …) nicht.
+   1. Ordner `hardware/libs/` im Repo (so liegt es bei dir schon, das Projekt liegt in `hardware/benchmaster-glove/PCB-Design/`):
+      - die Datei `Seeed_Studio_XIAO_Series.kicad_sym` hineinkopieren (Symbole),
+      - einen Ordner **`Seeed_Studio_XIAO_Series.pretty`** anlegen und `XIAO-MG24-SMD.kicad_mod` hineinkopieren
+        (gern auch `XIAO-MG24-DIP.kicad_mod`). KiCad erkennt Footprint-Bibliotheken nur als Ordner mit der Endung `.pretty`.
+   2. *Preferences → Manage Symbol Libraries* → Tab **Project Specific Libraries** → `+` →
+      Nickname `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/../../libs/Seeed_Studio_XIAO_Series.kicad_sym`.
+   3. *Preferences → Manage Footprint Libraries* → Tab **Project Specific Libraries** → `+` →
+      Nickname **genau** `Seeed_Studio_XIAO_Series`, Pfad `${KIPRJMOD}/../../libs/Seeed_Studio_XIAO_Series.pretty`.
+      Der Nickname muss so heißen, weil das Symbol seinen Footprint als `Seeed_Studio_XIAO_Series:XIAO-MG24-SMD` sucht.
+   4. Im Schaltplan das Symbol **`XIAO-MG24-SMD`** nehmen. Der Footprint hat 32 Pads (14 Randpads + Pads auf der Unterseite).
+   - 3D-Modell: Der Footprint verweist auf ein Modell, das nicht im ZIP ist. Im 3D-Viewer fehlt der XIAO dann einfach;
+     für Gerber und Bestellung spielt das keine Rolle.
+   - `${KIPRJMOD}` ist der Ordner der `.kicad_pro`; `../../libs` zeigt von dort auf `hardware/libs/`. Als **Project**-Bibliothek
+     landen die Einträge in `sym-lib-table`/`fp-lib-table` im Projektordner: diese beiden Dateien mit committen, dann
+     funktioniert das Projekt auf jedem Rechner (und für meine Prüfung).
+   - Die Datei `~PCB-Design.kicad_pro.lck` ist nur eine Sperrdatei, solange KiCad offen ist; sie gehört nicht ins Repo.
 
 ## 3. Schaltplan-Struktur: drei Blätter
 
@@ -181,12 +196,20 @@ Silkscreen die Kathodenseite deutlich markieren.
    JLCPCB-Regeln eintragen: min. Leiterbahn 0,15 mm, Abstand 0,15 mm, Via 0,3 mm Bohrung / 0,6 mm Ring.
    Für dich als Anfänger gemütlicher: 0,25 mm Bahnen, 0,2 mm Abstand.
 3. **Umriss und Schnittlinien** (Entscheidung: eine durchgehende Platine, selbst mit dem Dremel trennen, siehe Abschnitt 8):
-   - Auf `Edge.Cuts` **nur ein** Rechteck 100 × 100 mm zeichnen. Keine weiteren Linien, Schlitze oder Bohrreihen auf `Edge.Cuts`!
+   - Auf `Edge.Cuts` **nur ein** Rechteck **90 × 90 mm** zeichnen (Kurs-Limit; nicht größer, lieber 89,5 mm wegen Fertigungstoleranz, falls das Limit streng ist). Keine weiteren Linien, Schlitze oder Bohrreihen auf `Edge.Cuts`!
    - Die Teilplatinen als Rechtecke auf `F.Silkscreen` **und** `User.Drawings` zeichnen (= Schnittlinien):
      - Anker ca. 30 × 25 mm (XIAO mittig, Stecker J1 auf der Mittelachse, Antennenbereich des XIAO frei von Kupfer).
      - Verteiler ca. 40 × 30 mm (5-poliger + 4-poliger XH, ca. 15 + 12 mm breit).
    - LED-Platine ca. 15 × 10 mm (Stecker an zwei gegenüberliegenden Kanten).
      - 7 Breakouts ca. 12 × 10 mm.
+   - Vorschlag für die Aufteilung auf 90 × 90 mm (Maße in mm, Ursprung oben links, 3 mm Gassen):
+     ```
+     y 0–30   | Verteiler 40×30 (x 0–40) | Anker 30×25 (x 43–73) | LED 10×15 hochkant (x 76–86)
+     y 33–43  | 6 Breakouts 12×10 nebeneinander (x 0–87)
+     y 46–56  | Breakout Nr. 7 (x 0–12) | Name, Matrikelnummer, JLCJLCJLCJLC
+     y 56–90  | frei (Reserve, z. B. für größere Breakouts mit Schraubenschlitzen)
+     ```
+     Zum Außenrand brauchst du keine Gasse, nur ≥ 1 mm Abstand für Kupfer.
    - Zwischen zwei Teilplatinen **3 mm Abstand** lassen (Schnittgasse). Der Dremel-Trennscheibe frisst ca. 1 mm, der Rest ist Reserve zum Schleifen.
    - In jede Schnittgasse eine **Rule Area (Keepout)** auf allen Kupferlagen legen (*Place → Rule Area*, Haken bei
      "Keep out tracks / vias / pads / copper pours"). Dann gibt es dort garantiert kein Kupfer und der DRC meckert, wenn eine Bahn reinläuft.
@@ -210,12 +233,12 @@ Silkscreen die Kathodenseite deutlich markieren.
 1. Im PCB Editor: Fabrication-Toolkit-Button in der Toolbar → erzeugt in `production/` u. a. `gerber.zip`.
    (Ohne Plugin: *File → Fabrication Outputs → Gerbers* + *Drill Files*, dann alles zippen.)
 2. Bei JLCPCB nur `gerber.zip` hochladen. **PCB Assembly nicht aktivieren.**
-3. Im Online-Gerber-Viewer prüfen: Umriss 100 × 100 mm, alle Bohrungen da, Silkscreen lesbar, Schnittgassen frei.
+3. Im Online-Gerber-Viewer prüfen: Umriss 90 × 90 mm, alle Bohrungen da, Silkscreen lesbar, Schnittgassen frei.
 4. `bom.csv`/`positions.csv` brauchst du nicht; deine Bestellliste ist [bom-draft.md](bom-draft.md).
 
 ## 8. Panel: eine Platine bestellen, selbst trennen
 
-**Entscheidung (Laurin, 12.12.2026):** Eine durchgehende 100 × 100 mm Platine ohne Mousebites, Bohrreihen oder Schlitze.
+**Entscheidung (Laurin, 12.12.2026):** Eine durchgehende Platine (seit 15.12. **90 × 90 mm**, vorher 100 × 100) ohne Mousebites, Bohrreihen oder Schlitze.
 Die Teilplatinen werden nur per Silkscreen markiert und zu Hause mit dem Dremel getrennt.
 
 Warum nicht Mousebites oder "viele Bohrungen zum Rausbrechen": JLCPCB zählt jede Platine, die durch V-Cut, Fräsung
@@ -257,4 +280,4 @@ FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, 
 - [ ] Stecker-Belegung Anker J1/J4 ↔ Verteiler J1/J9 und Anker J2 ↔ LED-Platine identisch (Pin 1 = Pin 1!)
 - [ ] Silkscreen: Pinbelegung an allen Steckern, Magnetrichtung auf den Breakouts
 - [ ] Bei JLCPCB nur Gerber hochgeladen, **PCB Assembly aus**
-- [ ] `Edge.Cuts` enthält nur das 100 × 100 mm Rechteck; Schnittgassen 3 mm mit Kupfer-Keepout, Bauteile ≥ 2 mm von der Gasse
+- [ ] `Edge.Cuts` enthält nur das 90 × 90 mm Rechteck; Schnittgassen 3 mm mit Kupfer-Keepout, Bauteile ≥ 2 mm von der Gasse
