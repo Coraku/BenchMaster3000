@@ -498,6 +498,7 @@ One line per use. Add rows as needed.
 | 12.12.2026 | 6/7 (sensor placement, holders) | Claude Opus 5.5 (Anthropic) | Realistic magnet-to-sensor distances for the joint encoders | Suggested coupling magnet and DRV5055A3 at each finger joint in a small TPU hinge with a fixed air gap of about 3–4 mm (instead of magnet on the finger segment and sensor on the back of the hand), so the distance stays constant and the angle is measured, not the distance; gap in the A3 sweet spot (min. about 2.5 mm because of saturation, about 1° resolution). Adopted this design decision. Distances are rough estimates; breadboard measurement still open |
 | 13.12.2026 | 6/7 (sensor placement, wrist) | Claude Opus 5.5 (Anthropic) | How to keep the wrist Hall sensor usable when the glove twists slightly | Suggested a row of 2–3 axially magnetized Ø6 mm magnets across the back of the hand, same pole facing the sensor, plus a guide in the TPU holder; 3D Hall sensor (TMAG5273) mentioned as alternative, not chosen. Adopted the row idea, but decided myself to use 3 of the small Ø3 mm 9098 magnets instead of Ø6 mm ones (one magnet type for all joints). Not tested yet (open) |
 | 13.12.2026 | 6 (PCB, power) | Claude Opus 5.5 (Anthropic) | Can the 8 Hall sensors go directly to the MG24 ADC pins; pin budget and battery life | Decided myself: no mux, sensors directly on ADC pins with a 100 nF capacitor at each sensor; separate LED board with 2 LEDs. Pin budget (then 8 ADC + 2 LED + MOSFET gate = all of D0–D10; later reduced to 7 sensors by me, which frees one pin) and current estimate (about 55–60 mA always-on vs. 10 h+ pulsed) are AI estimates, still to be checked (open) |
+| 15.12.2026 | 6 (component selection, BOM) | Claude Opus 5.5 (Anthropic) | Update the BOM after I found out that PCB assembly is not allowed: LEDs and MOSFET from DigiKey/Mouser, with links | My decision: no assembly, resistors from my own SMD sample book. AI suggested Lite-On LTST-C171KGKT (green) / LTST-C191KRKT (red) and Diodes DMG2301L-7 instead of the JLCPCB-only parts, with the same footprints, plus KEMET 0603 capacitors. Stock and prices checked on 15.12.; datasheet values still to be checked by me (fact-check list) |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
 |      |      |      |                  |                           |
@@ -520,10 +521,10 @@ Every factual claim an AI gave me about the body, sensors or components must be 
 - [ ] Power-on time (how long to wait after switching the sensor supply on before reading) — *look in:* DRV5055 datasheet — *source found:* ______
 - [ ] Decoupling capacitor at VCC (at least 10 nF, 100 nF planned) and no capacitor needed / allowed at the output — *look in:* DRV5055 datasheet, application section — *source found:* ______
 
-### P-MOSFET AOS AO3401A (SOT-23)
+### P-MOSFET Diodes DMG2301L-7 (SOT-23, replaces the AO3401A since 15.12.)
 
-- [ ] Fully on at 3.3 V gate drive (Vgs(th) about 0.9 V, Rds(on) at Vgs = −2.5 V) — *look in:* AO3401A datasheet (Alpha & Omega) — *source found:* ______
-- [ ] SOT-23 pinout (G, S, D) and matching KiCad footprint — *look in:* AO3401A datasheet, package drawing — *source found:* ______
+- [ ] Fully on at 3.3 V gate drive (Vgs(th) −0.4 to −1.2 V, Rds(on) ≤ 150 mΩ at Vgs = −2.5 V) — *look in:* DMG2301L datasheet (Diodes Inc.) — *source found:* ______
+- [ ] SOT-23 pinout (1 = G, 2 = S, 3 = D) and matching KiCad symbol/footprint — *look in:* DMG2301L datasheet, package drawing — *source found:* ______
 
 ### Analog mux Nexperia 74HC4051D (SOIC-16)
 
@@ -543,12 +544,12 @@ Every factual claim an AI gave me about the body, sensors or components must be 
 
 - [ ] JST XH pitch is 2.50 mm (not 2.54 mm); header part numbers B3B-XH-A / S3B-XH-A, housings XHP-3 / XHP-6 — *look in:* JST XH datasheet — *source found:* ______
 - [ ] Battery connector polarity matches the battery cable — *look in:* battery datasheet / measure — *source found:* ______
-- [ ] Green LED KT-0805G forward voltage (about 2.6–3.1 V) and red LED KT-0603R (about 1.8–2.4 V), so the series resistors fit — *look in:* LCSC / manufacturer datasheets — *source found:* ______
+- [ ] Green LED Lite-On LTST-C171KGKT and red LED LTST-C191KRKT forward voltage (both about 2.0 V), so the series resistors (150 Ω / 330 Ω) fit; cathode marking for hand-soldering — *look in:* Lite-On datasheets — *source found:* ______
 
 ### JLCPCB / ordering
 
-- [ ] Basic part status and LCSC numbers: AO3401A C15127, KT-0805G C2297, KT-0603R C2286, passives — *look in:* JLCPCB parts library — *source found:* ______
-- [ ] No 74HC4051 variant is a Basic part (extended part fee) — *look in:* JLCPCB parts library / price page — *source found:* ______
+- [ ] No PCB assembly allowed in the course (bare boards only, all parts hand-soldered) — *look in:* course rules / tutors — *source found:* ______
+- [ ] Stock of all parts at DigiKey or Mouser on the order day (BOM links) — *look in:* bom-draft.md links — *source found:* ______
 - [ ] Rules for panels / several designs on one board / mouse bites and whether it costs extra (and what the course's group order allows) — *look in:* JLCPCB capabilities / FAQ, tutors — *source found:* ______
 
 ### Magnets and distances

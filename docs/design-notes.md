@@ -113,7 +113,7 @@ Rough estimate (not measured): without pulsing about 55–60 mA in total (7 × a
 i.e. about 2.5–3 h on the 200 mAh battery. With the sensors pulsed via the P-MOSFET (about 10 % on-time) 10 h and more.
 
 Laurin has **not decided** yet whether the MOSFET stays. Recommendation for the single PCB attempt: keep the
-AO3401A footprint (JLCPCB Basic part, free) **and add a solder jumper that bridges source and drain**.
+P-MOSFET footprint (SOT-23, DMG2301L-7, see BOM) **and add a solder jumper that bridges source and drain**.
 Then both options are possible on the same board: MOSFET populated = pulsed; jumper closed = always on (gate pin free).
 
 ### Design decision: MCU/IMU stays on the wrist, not on the back of the hand
@@ -136,10 +136,12 @@ Added rationale (not from Laurin, for the workbook):
 anchor board. The LED board has connector pads **on both sides**; depending on the hand, only the matching one is used.
 (Replaces the 12.12. plan of 4 LEDs on the anchor board.)
 
-- Red: Hubei KENTO **KT-0603R** (LCSC C2286, JLCPCB Basic part), Vf about 1.8–2.4 V.
-- Green: Hubei KENTO **KT-0805G** (LCSC C2297, JLCPCB Basic part), emerald green, Vf about 2.6–3.1 V.
-- Driven directly from 3.3 V GPIOs, active high, each LED with its own series resistor on the LED board:
-  red 330 Ω, green 100 Ω (green Vf is close to 3.3 V, so it may be dim; the 0603 resistor can be swapped by hand, e.g. to 68 Ω).
+- Red: Lite-On **LTST-C191KRKT** (0603, 631 nm), Vf about 2.0 V.
+- Green: Lite-On **LTST-C171KGKT** (0805, 571 nm), Vf about 2.0 V.
+- Both from DigiKey/Mouser and hand-soldered (2026-12-15: no PCB assembly allowed; they replace the JLCPCB Basic parts
+  KT-0603R/KT-0805G with the same footprints).
+- Driven directly from 3.3 V GPIOs, active high, each LED with its own series resistor on the LED board (from Laurin's sample book):
+  red 330 Ω (about 4 mA), green 150 Ω (about 8 mA). Swap the resistor by hand if the brightness is off.
 - Connection: 3 wires (LED_G, LED_R, GND) from the anchor board. Both connector positions on the LED board carry the same 3 nets.
 
 ## 4. PCB concept
@@ -152,7 +154,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 |  ANCHOR BOARD   |=========>| DISTRIBUTION BOARD |============>| SENSOR  | x7
 |  XIAO MG24      |          | passive: power +   |             | BREAKOUT|
 |  battery JST    |          | 7 signal lines     |             | DRV5055 |
-|  AO3401A + JP1  |          +--------------------+             | + 100 nF|
+|  DMG2301L + JP1 |          +--------------------+             | + 100 nF|
 +-----------------+                                             +---------+
         |  XH-3
         v
@@ -168,7 +170,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
   or leave out the bottom pads and solder the battery wires directly to BAT+/BAT− of the XIAO.
 - Keep the XIAO's on-board antenna area free of copper (keepout on all layers).
 - Battery (3.7 V, 200 mAh) on a 2-pin connector; check the battery's polarity before fixing the footprint.
-- P-MOSFET **AO3401A** (SOT-23, LCSC C15127, JLCPCB Basic part) switches `3V3_SENS` from a GPIO; 10 kΩ gate pull-up to 3V3 (sensors off by default).
+- P-MOSFET **DMG2301L-7** (SOT-23, Diodes; replaces the AO3401A, which is not sold at Mouser) switches `3V3_SENS` from a GPIO; 10 kΩ gate pull-up to 3V3 (sensors off by default).
   **Solder jumper JP1 across source–drain** so the sensors can also run without the MOSFET (see section 2, power).
 - 10 µF + 100 nF on 3V3.
 - Connection to the distribution board: **two JST XH connectors** (Laurin has XH up to 5-pin, 2026-12-13), 9 wires in total:
@@ -186,7 +188,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 - 2 XH inputs from the anchor: 5-pin (GND, 3V3_SENS, OUT1–3) and 4-pin (OUT4–7), matching the anchor.
 - 7 × 3-pin XH outputs: 3V3_SENS, GND, OUTn. The wrist sensor also connects here with a short cable back towards the wrist
   (or, alternatively, directly to the anchor if that is easier to route).
-- 10 µF bulk capacitor on 3V3_SENS (JLCPCB Basic, optional).
+- 10 µF bulk capacitor on 3V3_SENS (0603, optional).
 - Only connectors and copper; use side-entry headers (S3B-XH-A, S4B-XH-A, S5B-XH-A) to keep it flat on the glove.
 - The 5-pin XH is about 14.9 mm and the 4-pin about 12.4 mm wide.
 
@@ -199,7 +201,7 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 ### 4.4 LED board
 
-- 1 × KT-0805G (green) + 100 Ω, 1 × KT-0603R (red) + 330 Ω (all JLCPCB Basic).
+- 1 × LTST-C171KGKT (green, 0805) + 150 Ω, 1 × LTST-C191KRKT (red, 0603) + 330 Ω, all hand-soldered.
 - Two 3-pin connector footprints (LED_G, LED_R, GND), one on each side; only one is used per hand.
 - About 15 × 10 mm.
 
@@ -243,5 +245,5 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 
 - **Number of sensors**: decided 7 (Laurin, 2026-12-13): 1 wrist + 4 fingers + 2 thumb (confirmed).
 - Whether the MOSFET is populated (pulsed sensors) or the jumper is closed (always on).
-- Package: THT for the sensors and their capacitors (hand-soldered); JLCPCB places only the free Basic parts (passives, LEDs, MOSFET).
+- Package: THT for the sensors and their capacitors. **No PCB assembly** (course rule, 2026-12-15): JLCPCB only makes the bare board, all parts are hand-soldered (SMD 0603/0805 and SOT-23 included).
 - Wire type between boards (flexible silicone wire, 28–30 AWG, recommended).
