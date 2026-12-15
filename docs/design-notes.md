@@ -146,7 +146,7 @@ anchor board. The LED board has connector pads **on both sides**; depending on t
 
 ## 4. PCB concept
 
-Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bites; the boards are separated by hand with a Dremel (see 4.5).
+Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-12-15, was 100 × 100 mm) without tabs or mouse bites; the boards are separated by hand with a Dremel (see 4.5).
 
 ```
  forearm / wrist                back of hand                      fingers
@@ -208,8 +208,9 @@ Four kinds of boards, all on **one 10 × 10 cm board** without tabs or mouse bit
 ### 4.5 Panel
 
 - Rough area: anchor about 30 × 25 mm, distribution about 40 × 30 mm, LED board about 15 × 10 mm, 7 breakouts at about 12 × 10 mm each.
-  This fits on 100 × 100 mm with space for rails.
-- Decision (Laurin, 2026-12-12): **one continuous 100 × 100 mm outline** on Edge.Cuts, no mouse bites, drill rows,
+  Together about 3,400 mm², i.e. less than half of 90 × 90 mm (8,100 mm²), so it fits with 3 mm cut lanes and leaves
+  room for larger breakouts (e.g. for calibration screw slots), name/matriculation number and the JLCPCB order number.
+- Decision (Laurin, 2026-12-12): **one continuous outline**, now **90 × 90 mm** (course limit 2026-12-15), on Edge.Cuts, no mouse bites, drill rows,
   V-cuts or slots. JLCPCB counts every board that is separable by V-cut, milling or drill holes as a separate design
   and charges extra; one outline without separation features counts as one design
   ([JLCPCB help](https://jlcpcb.com/help/article/different-design-in-your-pcb-files)).
