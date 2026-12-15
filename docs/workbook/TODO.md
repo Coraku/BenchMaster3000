@@ -60,7 +60,7 @@ The dates printed in the workbook template are not the ones that apply. These ar
 
 Before the PCB deadline (16.12.):
 
-- [ ] **[WB]** Start from the KiCad starter project of E05. **[+]** Check that the board (now limited to 90 × 90 mm) with anchor, distribution, LED board and 7 breakout boards fits the course's size limit and is allowed in the group order
+- [ ] **[WB]** Start from the KiCad starter project of E05. **[+]** Check that the board (now limited to 90 × 90 mm) with anchor, distribution and LED board (no sensor breakouts, sensors are free-wired) fits the course's size limit and is allowed in the group order
 - [ ] **[WB]** "Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free". **[+]** The current design solders the XIAO flat onto the anchor board instead of stacking it; clarify with the tutors that this is fine, and check the pad orientation the same way
 - [ ] **[WB]** Battery connector polarity checked against the battery datasheet (and against the XIAO battery pads)
 - [ ] **[WB]** Matriculation number in the silkscreen
@@ -69,7 +69,7 @@ Before the PCB deadline (16.12.):
 - [ ] **[WB]** Gerber files zipped and uploaded as Matrikelnummer_gerber.zip
 - [x] **[+]** Sensor split for the 7 Hall sensors confirmed: 1 wrist + 4 fingers + 2 thumb
 - [ ] **[+]** Decide MOSFET (pulsed sensors) vs. always-on; the PCB keeps both options via jumper JP1
-- [ ] **[+]** XH footprints with 2.50 mm pitch (not 2.54 mm), silkscreen marks for sensor centre and direction on the breakouts
+- [ ] **[+]** XH footprints with 2.50 mm pitch (not 2.54 mm), sensor names at the distribution connectors J2–J8
 
 In the workbook (by 27.12.):
 

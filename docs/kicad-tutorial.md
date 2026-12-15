@@ -3,10 +3,15 @@
 Für Einsteiger, die KiCad noch nie benutzt haben. Zugeschnitten auf genau unser Design aus
 [design-notes.md](design-notes.md) und [bom-draft.md](bom-draft.md). Stand 15.12.2026, KiCad 10.
 
-Ziel: ein Projekt mit vier Platinentypen (Anker-Platine, Verteiler-Platine, LED-Platine, 7× Sensor-Breakout) auf einer
+Ziel: ein Projekt mit drei Platinen (Anker-/Mount-Platine am Handgelenk, Verteiler-Platine auf dem Handrücken, LED-Platine
+neben der Anker-Platine) auf einer
 90 × 90 mm Platine (Kurs-Limit seit 15.12., vorher 100 × 100). **Keine Bestückung durch JLCPCB** (im Kurs nicht erlaubt, 15.12.): JLCPCB liefert nur die nackte Platine,
 alle Bauteile (auch SMD-LEDs, MOSFET, 0603-Teile) lötest du selbst. Bauteile: DigiKey/Mouser laut [bom-draft.md](bom-draft.md),
 Widerstände aus deinem SMD-Sample-Book.
+
+> **Stand 15.12.2026 (Laurins Design):** Es gibt **keine Sensor-Breakouts** mehr. Die 7 Hall-Sensoren werden mit ihrem
+> 100-nF-Kondensator frei verdrahtet (direkt an die Beinchen gelötet) und direkt im Housing befestigt, siehe Abschnitt 4.3.
+> Auf der Platine sind nur Anker, Verteiler und LED-Platine.
 
 > ⚠️ **Bevor du das Panel zeichnest, Abschnitt 8 lesen.** JLCPCB berechnet Aufpreis, wenn mehrere
 > verschiedene Platinen mit Ausbrech-Stegen/Mousebites in einer Gerber-Datei liegen.
@@ -55,19 +60,16 @@ Widerstände aus deinem SMD-Sample-Book.
 
 ## 3. Schaltplan-Struktur: drei Blätter
 
-Wir nutzen **hierarchische Blätter** (Sheets), eins pro Platinentyp:
+Wir nutzen **hierarchische Blätter** (Sheets), eins pro Platine:
 
 ```
 Root
 ├── anchor.kicad_sch        (Anker-Platine, 1×)
 ├── distribution.kicad_sch  (Verteiler-Platine, 1×, nur Stecker)
-├── led.kicad_sch           (LED-Platine, 1×)
-└── sensor.kicad_sch        (Sensor-Breakout, 7× als Instanz desselben Blatts)
+└── led.kicad_sch           (LED-Platine, 1×)
 ```
 
 - Im Root-Blatt: *Place → Hierarchical Sheet* (Taste `S`), Rechteck ziehen, Dateiname angeben.
-- Für die Breakouts **dasselbe** `sensor.kicad_sch` 7× als Sheet platzieren (Namen `SENS_WRIST`, `SENS_INDEX` … `SENS_THUMB2`).
-  KiCad nummeriert die Bauteile automatisch eindeutig (U101, U201, …). Ändern musst du die Schaltung dann nur einmal.
 
 **Wichtig – die Platinen sind elektrisch getrennt.** Verbunden werden sie später nur durch Kabel.
 Darum:
@@ -75,7 +77,6 @@ Darum:
 - Die normalen Power-Symbole (`GND`, `+3V3`) sind in KiCad **global** – würdest du sie auf allen Blättern benutzen,
   zieht KiCad Ratsnest-Linien quer über das Panel. Nutze auf jedem Blatt **lokale Power-Symbole**
   (neu in KiCad 10) oder **lokale Net-Labels** (`L`), z. B. `GND_A`, `3V3_A` (Anker), `GND_D` … (Verteiler), `GND_L` … (LED-Platine).
-  Im Sensor-Blatt einfach `GND`/`VCC` als lokale Labels – jede Instanz bekommt dann ihr eigenes Netz.
 - Den Stecker zeichnest du auf **jeder** Platine einzeln (z. B. J1 auf dem Anker, J2 auf dem Verteiler).
 
 ## 4. Bauteile platzieren (`A` = Add Symbol)
@@ -134,24 +135,28 @@ Verdrahtung: `3V3_SENS` (J1 Pin 2) und `GND` (J1 Pin 1) an alle J2–J8 (dort Pi
 OUT1–OUT3 von J1 Pins 3–5, OUT4–OUT7 von J9 Pins 1–4 → jeweils Pin 3 von J2 … J8.
 `3V3_SENS` und `GND` als etwas breitere Bahnen (0,4–0,5 mm) sternförmig oder als Fläche verteilen.
 
-### 4.3 Sensor-Breakout (sensor.kicad_sch, 7 Instanzen, komplett selbst gelötet)
+### 4.3 Hall-Sensoren (frei verdrahtet, **nicht** auf der Platine)
 
-| Ref | Symbol | Wert | Footprint | Woher |
-|-----|--------|------|-----------|------------|
-| U1 | eigenes 3-Pin-Symbol oder `Sensor_Magnetic:` (falls DRV5055 vorhanden) | DRV5055A3QLPG | `Package_TO_SOT_THT:TO-92_Inline` | **selbst löten** (DigiKey/Mouser) |
-| C1 | `Device:C` | 100 nF THT, TDK FG18X7R1H104KNT06 | `Capacitor_THT:C_Disc_…_P2.50mm` (Rastermaß 2,5 mm; Körper 4,0 × 2,5 mm laut TDK) | **selbst löten** (DigiKey) |
-| J1 | `Conn_01x03` | zum Verteiler | `JST_XH_S3B-XH-A…` oder nur 3 Lötlöcher | selbst löten |
+Die Sensoren kommen nicht in den Schaltplan; auf der Platine endet ihr Weg an den 3-poligen Steckern J2–J8 des Verteilers.
+Pro Sensor ein 3-adriges Kabel (flexible Silikonlitze, 28–30 AWG) vom XH-Stecker zum Sensor im Housing.
 
-**DRV5055 – was der Hall-Sensor braucht:**
-- TO-92-Pinbelegung: **Pin 1 = VCC, Pin 2 = GND, Pin 3 = OUT** (TI-Datenblatt, Tabelle 4-1).
-- 100 nF zwischen VCC und GND direkt am Sensor (mindestens 10 nF) – so nah wie möglich an Pin 1/2.
-- **Kein** Kondensator am Ausgang (das Datenblatt warnt davor ohne Widerstand dazwischen) – OUT geht direkt über das Kabel zum ADC-Pin.
+| Teil | Wert | Woher |
+|------|------|-------|
+| DRV5055A3QLPG | TO-92, Hall-Sensor | DigiKey/Mouser |
+| Kondensator | 100 nF THT, TDK FG18X7R1H104KNT06 | DigiKey/Mouser |
+
+**So lötest du einen Sensor:**
+- TO-92-Pinbelegung: **Pin 1 = VCC, Pin 2 = GND, Pin 3 = OUT** (TI-Datenblatt, Tabelle 4-1; Blick auf die flache, beschriftete Seite, Beinchen nach unten, Pin 1 links).
+- 100 nF zwischen **Pin 1 (VCC) und Pin 2 (GND)**, so kurz wie möglich direkt an den Beinchen (mindestens 10 nF).
+- **Kein** Kondensator am Ausgang (Pin 3) – das Datenblatt warnt davor ohne Widerstand dazwischen. OUT geht direkt über das Kabel zum ADC-Pin.
+- Jede Lötstelle mit Schrumpfschlauch isolieren (die Beinchen liegen eng beieinander, VCC/GND/OUT dürfen sich nicht berühren),
+  am besten noch ein Stück Schrumpfschlauch über das ganze Paket als Zugentlastung.
+- Kabel am Verteiler-Ende: XH-Crimp, Belegung wie J2–J8: **Pin 1 = 3V3_SENS (→ Sensor Pin 1), Pin 2 = GND (→ Pin 2), Pin 3 = OUT (→ Pin 3)**.
+  Pin 1 des Steckers vor dem Crimpen markieren und jeden Sensor nach dem Löten mit dem Multimeter durchmessen (kein Kurzschluss VCC–GND).
+- Die Messrichtung ist senkrecht zur flachen, beschrifteten Seite des TO-92. Im Housing so ausrichten, dass diese Seite zum Magneten zeigt.
 - Kein Pull-up/Pull-down nötig, der Ausgang ist analog (bei 0 mT ≈ VCC/2 = 1,65 V).
 - Gepulst: nach dem Einschalten von `3V3_SENS` die Einschaltzeit t_ON abwarten (Datenblatt, Abschnitt 6.3.7);
   in der Firmware einfach ~1 ms warten, dann alle 7 ADC-Pins lesen.
-- Falls es kein fertiges Symbol gibt: *Tools → Symbol Editor* → neues Symbol, 3 Pins (1 VCC, 2 GND, 3 OUT).
-- Die Messrichtung ist senkrecht zur flachen, beschrifteten Seite des TO-92. Markiere sie im Silkscreen
-  (Pfeil "B"), damit die Ausrichtung zum Magneten in der TPU-Halterung stimmt.
 
 ### 4.4 LED-Platine (led.kicad_sch)
 
@@ -171,7 +176,7 @@ damit die Platine an beiden Händen passt.
 
 | Teil | Begleitbauteile | Woher |
 |------|-----------------|-------|
-| **DRV5055A3** (je Sensor) | 1× 100 nF THT an VCC, direkt am Sensor; nichts am Ausgang | TDK FG18X7R1H104KNT06 (DigiKey) |
+| **DRV5055A3** (je Sensor, frei verdrahtet) | 1× 100 nF THT zwischen Pin 1 und 2, direkt an den Beinchen; nichts am Ausgang | TDK FG18X7R1H104KNT06 (DigiKey) |
 | DMG2301L-7 (Sensor-Schalter) | 10 kΩ Gate→3V3 (Pull-up = aus), optional 100 Ω Gate-Serienwiderstand, JP1 parallel | Widerstände: Sample-Book |
 | LEDs | grün 150 Ω, rot 330 Ω | Sample-Book |
 | XIAO | 10 µF + 100 nF auf 3V3 | KEMET-Kondensatoren (DigiKey/Mouser) |
@@ -200,15 +205,15 @@ Silkscreen die Kathodenseite deutlich markieren.
    - Die Teilplatinen als Rechtecke auf `F.Silkscreen` **und** `User.Drawings` zeichnen (= Schnittlinien):
      - Anker ca. 30 × 25 mm (XIAO mittig, Stecker J1 auf der Mittelachse, Antennenbereich des XIAO frei von Kupfer).
      - Verteiler ca. 40 × 30 mm (5-poliger + 4-poliger XH, ca. 15 + 12 mm breit).
-   - LED-Platine ca. 15 × 10 mm (Stecker an zwei gegenüberliegenden Kanten).
-     - 7 Breakouts ca. 12 × 10 mm.
+     - LED-Platine ca. 15 × 10 mm (Stecker an zwei gegenüberliegenden Kanten).
    - Vorschlag für die Aufteilung auf 90 × 90 mm (Maße in mm, Ursprung oben links, 3 mm Gassen):
      ```
      y 0–30   | Verteiler 40×30 (x 0–40) | Anker 30×25 (x 43–73) | LED 10×15 hochkant (x 76–86)
-     y 33–43  | 6 Breakouts 12×10 nebeneinander (x 0–87)
-     y 46–56  | Breakout Nr. 7 (x 0–12) | Name, Matrikelnummer, JLCJLCJLCJLC
-     y 56–90  | frei (Reserve, z. B. für größere Breakouts mit Schraubenschlitzen)
+     y 33–40  | Name, Matrikelnummer, JLCJLCJLCJLC
+     y 40–90  | frei
      ```
+     Die drei Platinen brauchen nur ein Drittel der Fläche. Du kannst sie also auch großzügiger anlegen (mehr Platz zum
+     Löten, Befestigungslöcher für das Housing).
      Zum Außenrand brauchst du keine Gasse, nur ≥ 1 mm Abstand für Kupfer.
    - Zwischen zwei Teilplatinen **3 mm Abstand** lassen (Schnittgasse). Der Dremel-Trennscheibe frisst ca. 1 mm, der Rest ist Reserve zum Schleifen.
    - In jede Schnittgasse eine **Rule Area (Keepout)** auf allen Kupferlagen legen (*Place → Rule Area*, Haken bei
@@ -219,13 +224,11 @@ Silkscreen die Kathodenseite deutlich markieren.
    - Die JLCPCB-Auftragsnummer landet sonst irgendwo auf dem Silkscreen. Den Text `JLCJLCJLCJLC` an eine Stelle
      im Abfall setzen, dann druckt JLCPCB die Nummer genau dort (Option "Specify a location" beim Bestellen).
 4. Footprints in die jeweiligen Umrisse schieben (`M` = Move, `R` = Rotate). Die Ratsnest-Linien zeigen dir, was zusammengehört.
-   Die 7 Breakouts sind identisch: erst einen fertig layouten, dann mit dem Multichannel-/"Repeat Layout"-Werkzeug
-   auf die anderen übertragen, oder einfach händisch kopieren.
 5. **Leiterbahnen** ziehen (`X`). Signale 0,25 mm, `3V3`/`GND` 0,4–0,5 mm.
 6. **GND-Fläche**: *Add Filled Zone* auf `B.Cu`, Netz `GND_x` – pro Teilplatine eine eigene Zone, nur innerhalb ihrer Schnittlinie (die Keepouts schützen die Gassen zusätzlich).
    `B` drückt alle Zonen neu.
-7. **Silkscreen**: Platinenname, Pin-Belegung der Stecker (z. B. "GND 3V3 1 2 3" und "4 5 6 7"), Magnet-Richtung
-   auf den Breakouts, "L/R"-Hinweis auf dem Verteiler.
+7. **Silkscreen**: Platinenname, Pin-Belegung der Stecker (z. B. "GND 3V3 1 2 3" und "4 5 6 7"), an J2–J8 welcher
+   Sensor (z. B. "WR", "I", "M", "R", "P", "T1", "T2"), "L/R"-Hinweis auf dem Verteiler.
 8. *Inspect → Design Rules Checker* bis 0 Fehler. *View → 3D Viewer* (`Alt+3`) zum Anschauen.
 
 ## 7. Gerber für JLCPCB erzeugen (ohne Bestückung)
@@ -242,7 +245,7 @@ Silkscreen die Kathodenseite deutlich markieren.
 Die Teilplatinen werden nur per Silkscreen markiert und zu Hause mit dem Dremel getrennt.
 
 Warum nicht Mousebites oder "viele Bohrungen zum Rausbrechen": JLCPCB zählt jede Platine, die durch V-Cut, Fräsung
-**oder Bohrlöcher** abtrennbar ist, als eigenes Design und verlangt Aufpreis (bei uns wären es 10 Designs).
+**oder Bohrlöcher** abtrennbar ist, als eigenes Design und verlangt Aufpreis (bei uns wären es 3 Designs).
 Ein einziger Umriss ohne Trennhilfen zählt als ein Design.
 Quelle: [JLCPCB – Different design in your PCB files](https://jlcpcb.com/help/article/different-design-in-your-pcb-files).
 
@@ -258,7 +261,7 @@ FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, 
   in der Mitte der Schnittgasse schneiden.
 - Kanten danach mit Schleifpapier (nass, ~240er) glätten. Arbeitsplatz feucht abwischen statt kehren.
 - Erst **trennen und Staub abwaschen**, dann löten: zuerst die SMD-Teile (MOSFET, 0603, LEDs), danach die THT-Teile
-  (Sensoren, Kondensatoren, Stecker, XIAO). Alle Bauteile bleiben ≥ 2 mm von der Schnittkante weg.
+  (Stecker, XIAO). Die Sensoren mit ihren Kondensatoren werden separat frei verdrahtet (Abschnitt 4.3). Alle Bauteile bleiben ≥ 2 mm von der Schnittkante weg.
 
 ## 9. Checkliste vor dem Hochladen
 
@@ -267,17 +270,16 @@ FR4 ist Glasfaser + Epoxid. Der Staub enthält feine Glasfasern und reizt Haut, 
 - [ ] **XIAO-Antenne**: kein Kupfer (keine GND-Fläche, keine Bahnen) unter und neben dem Antennenende des MG24 (gegenüber USB) – Keepout auf allen Lagen
 - [ ] **XIAO-Footprint** passt genau zum MG24 (Bottom-Pads!) – oder Bottom-Pads weglassen und Akku direkt an BAT+/BAT− des XIAO löten
 - [ ] **Akku-Polarität** am echten Akku nachgemessen, bevor der Akku-Stecker festgelegt wird (JST-PH-Akkus sind je nach Hersteller vertauscht)
-- [ ] **DRV5055-Symbol**: Pin-Nummern 1 = VCC, 2 = GND, 3 = OUT passen zum TO-92-Footprint; echten Sensor neben den 3D-Viewer gehalten
-- [ ] **Stecker Pin 1** überall gleich (Anker ↔ Verteiler ↔ Breakouts), inkl. Crimp-Richtung der Kabel; Belegung auf dem Silkscreen
+- [ ] **Sensor-Stecker J2–J8**: Pin 1 = 3V3_SENS, Pin 2 = GND, Pin 3 = OUT (passt zur TO-92-Pinbelegung 1 VCC, 2 GND, 3 OUT der frei verdrahteten Sensoren)
+- [ ] **Stecker Pin 1** überall gleich (Anker ↔ Verteiler ↔ Sensorkabel), inkl. Crimp-Richtung der Kabel; Belegung auf dem Silkscreen
 - [ ] **LEDs**: Vorwiderstände so platziert, dass sie sich von Hand tauschen lassen (Helligkeit anpassen); Footprint-Bauform passt zum Sample-Book (0603 oder 0805?)
 - [ ] **Polarität im Silkscreen**: Kathode beider LEDs und Pin 1 des MOSFETs deutlich markiert (du lötest selbst)
-- [ ] TO-92-Pinbelegung des DRV5055 (1 VCC, 2 GND, 3 OUT) mit dem Footprint verglichen
 - [ ] Alle 7 OUT-Leitungen landen auf ADC-fähigen Pins; kein Kondensator direkt am Sensorausgang
 - [ ] JP1 (Brücke über den MOSFET) vorhanden
 - [ ] P-MOSFET richtig herum (Source an 3V3, Drain an 3V3_SENS), Gate-Pull-up nach 3V3
 - [ ] MOSFET-Pinbelegung DMG2301L im Datenblatt geprüft (SOT-23: 1 = G, 2 = S, 3 = D) und mit dem Symbol verglichen
 - [ ] XIAO-Bottom-Pads (BAT±) im Footprint vorhanden
 - [ ] Stecker-Belegung Anker J1/J4 ↔ Verteiler J1/J9 und Anker J2 ↔ LED-Platine identisch (Pin 1 = Pin 1!)
-- [ ] Silkscreen: Pinbelegung an allen Steckern, Magnetrichtung auf den Breakouts
+- [ ] Silkscreen: Pinbelegung an allen Steckern, Sensorname an J2–J8
 - [ ] Bei JLCPCB nur Gerber hochgeladen, **PCB Assembly aus**
 - [ ] `Edge.Cuts` enthält nur das 90 × 90 mm Rechteck; Schnittgassen 3 mm mit Kupfer-Keepout, Bauteile ≥ 2 mm von der Gasse
