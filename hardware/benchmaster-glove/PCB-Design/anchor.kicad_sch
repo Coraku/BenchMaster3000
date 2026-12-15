@@ -2470,145 +2470,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3V3"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+3V3"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+3V3_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+3V3_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -2750,7 +2611,7 @@
 		(uuid "45e993ce-ce6a-4fca-99e0-8fe6d4bff18d")
 	)
 	(junction
-		(at 104.14 104.14)
+		(at 88.9 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7521871b-bb7b-4eb9-9eeb-3e6fab44c853")
@@ -2779,7 +2640,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 115.57) (xy 99.06 115.57)
+			(xy 83.82 115.57) (xy 99.06 115.57)
 		)
 		(stroke
 			(width 0)
@@ -2789,7 +2650,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 104.14) (xy 104.14 104.14)
+			(xy 85.09 96.52) (xy 88.9 96.52)
 		)
 		(stroke
 			(width 0)
@@ -2869,6 +2730,16 @@
 	)
 	(wire
 		(pts
+			(xy 104.14 104.14) (xy 111.76 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b59fed1-63dd-4b1d-a18b-13cadbef0b79")
+	)
+	(wire
+		(pts
 			(xy 173.99 93.98) (xy 190.5 93.98)
 		)
 		(stroke
@@ -2939,7 +2810,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 113.03) (xy 90.17 113.03)
+			(xy 96.52 113.03) (xy 83.82 113.03)
 		)
 		(stroke
 			(width 0)
@@ -3059,13 +2930,33 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 104.14) (xy 111.76 104.14)
+			(xy 104.14 96.52) (xy 104.14 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afc88645-9326-4e8e-86f2-8d613cbccf24")
+	)
+	(wire
+		(pts
+			(xy 88.9 96.52) (xy 104.14 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "b2f062fd-9d4e-463d-b6f9-6b330e871a6f")
+	)
+	(wire
+		(pts
+			(xy 83.82 118.11) (xy 90.17 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b521d3e5-ec03-4f78-a6d3-ad9c9c9a8329")
 	)
 	(wire
 		(pts
@@ -3210,7 +3101,7 @@
 				)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "GND1"
 			(at 186.69 99.0599 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3278,7 +3169,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0728ce8c-dcf2-4b19-be26-07c22ad4b70e")
-		(property "Reference" "J2"
+		(property "Reference" "L2RfF_D4_D5_D6_D7"
 			(at 198.12 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3348,7 +3239,7 @@
 		(instances
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
-					(reference "J2")
+					(reference "L2RfF_D4_D5_D6_D7")
 					(unit 1)
 				)
 			)
@@ -3438,7 +3329,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 96.52 104.14 90)
+		(at 81.28 96.52 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3449,7 +3340,7 @@
 		(fields_autoplaced yes)
 		(uuid "0dc71c75-0202-4b36-b294-48fdda24c94c")
 		(property "Reference" "R3"
-			(at 96.52 97.79 90)
+			(at 81.28 90.17 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3459,7 +3350,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 96.52 100.33 90)
+			(at 81.28 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3469,7 +3360,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 96.52 105.918 90)
+			(at 81.28 98.298 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3480,7 +3371,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 104.14 0)
+			(at 81.28 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3491,7 +3382,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 96.52 104.14 0)
+			(at 81.28 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3539,7 +3430,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "30k"
+		(property "Value" "10k"
 			(at 185.42 128.2699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3600,7 +3491,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 104.14 99.06 90)
+		(at 88.9 91.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3611,7 +3502,7 @@
 		(fields_autoplaced yes)
 		(uuid "3d76b517-e5df-4641-bdff-63bd65fa0316")
 		(property "Reference" "SW1"
-			(at 105.41 97.7899 90)
+			(at 90.17 90.1699 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3622,7 +3513,7 @@
 			)
 		)
 		(property "Value" "SW_Push"
-			(at 105.41 100.3299 90)
+			(at 90.17 92.7099 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3633,7 +3524,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
-			(at 99.06 99.06 0)
+			(at 83.82 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3644,7 +3535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 99.06 0)
+			(at 83.82 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3655,7 +3546,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 104.14 99.06 0)
+			(at 88.9 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3703,7 +3594,7 @@
 				)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "GND1"
 			(at 209.55 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3781,7 +3672,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "501C"
+		(property "Value" "10u"
 			(at 200.66 135.8899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3863,7 +3754,7 @@
 				)
 			)
 		)
-		(property "Value" "+3.3V"
+		(property "Value" "+3.3V1"
 			(at 107.95 115.5699 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3942,7 +3833,7 @@
 				)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "GND1"
 			(at 196.85 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4020,7 +3911,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "701C"
+		(property "Value" "100n"
 			(at 213.36 135.8899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4031,7 +3922,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 210.5152 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -4080,86 +3971,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 104.14 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9cafc352-4b88-414f-b24f-dd4bbe921f7a")
-		(property "Reference" "#PWR08"
-			(at 104.14 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 104.14 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 104.14 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "969018c1-d337-4a0f-be8f-e81124bbecfa")
-		)
-		(instances
-			(project "PCB-Design"
-				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
-					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 92.71 104.14 270)
+		(at 77.47 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4170,7 +3983,7 @@
 		(fields_autoplaced yes)
 		(uuid "a7ab2878-9e18-465e-b94f-f5c0697325ef")
 		(property "Reference" "#PWR07"
-			(at 86.36 104.14 0)
+			(at 71.12 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4180,8 +3993,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 88.9 104.1399 90)
+		(property "Value" "GND1"
+			(at 73.66 96.5199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4192,7 +4005,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 92.71 104.14 0)
+			(at 77.47 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4203,7 +4016,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 92.71 104.14 0)
+			(at 77.47 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4214,7 +4027,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 92.71 104.14 0)
+			(at 77.47 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4259,7 +4072,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q_PMOS_GSD"
+		(property "Value" "DMG2301L-7"
 			(at 194.31 114.2999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4333,7 +4146,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b739c749-e5af-4fa4-b061-5786edc003d7")
-		(property "Reference" "J1"
+		(property "Reference" "L2RfF_3V3_GND_D1_D2_D3"
 			(at 198.12 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4355,7 +4168,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal (oder B5B-XH-A…Vertical"
+		(property "Footprint" "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal"
 			(at 195.58 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -4406,7 +4219,7 @@
 		(instances
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
-					(reference "J1")
+					(reference "L2RfF_3V3_GND_D1_D2_D3")
 					(unit 1)
 				)
 			)
@@ -4515,7 +4328,7 @@
 				)
 			)
 		)
-		(property "Value" "+3.3V"
+		(property "Value" "+3.3V1"
 			(at 186.69 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4565,6 +4378,84 @@
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
 					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 88.9 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "df63c5a5-8c74-4959-be48-e799e61a18df")
+		(property "Reference" "#PWR08"
+			(at 88.9 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V1"
+			(at 88.9 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 88.9 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ac70824-07f9-4439-8e67-70852874c551")
+		)
+		(instances
+			(project "PCB-Design"
+				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -4744,7 +4635,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 85.09 115.57 180)
+		(at 78.74 115.57 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4754,8 +4645,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e8055258-8004-40a1-93af-9bceddd626e3")
-		(property "Reference" "J3"
-			(at 85.09 106.68 0)
+		(property "Reference" "L2RfF_D9_D10_GND"
+			(at 78.74 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4765,7 +4656,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 85.09 109.22 0)
+			(at 78.74 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4775,7 +4666,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
-			(at 85.09 115.57 0)
+			(at 78.74 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4786,7 +4677,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 115.57 0)
+			(at 78.74 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4797,7 +4688,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 85.09 115.57 0)
+			(at 78.74 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4819,7 +4710,7 @@
 		(instances
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
-					(reference "J3")
+					(reference "L2RfF_D9_D10_GND")
 					(unit 1)
 				)
 			)
@@ -4848,7 +4739,7 @@
 				)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "GND1"
 			(at 93.98 118.1099 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4927,7 +4818,7 @@
 				)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "GND1"
 			(at 107.95 119.3799 90)
 			(show_name no)
 			(do_not_autoplace no)
