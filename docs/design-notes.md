@@ -101,6 +101,9 @@ Pin budget (all D0–D10 of the XIAO are analog-capable; the Sense board's IMU a
 | Free (proposed: teach-in button) | 1 |
 | **Total** | **11 = D0–D10** |
 
+Final assignment in Laurin's anchor schematic (2026-12-15): **D0** = MOSFET gate (SENS_EN, via 100 Ω), **D1–D7** = OUT1–OUT7,
+**D8** = teach-in button (to 3V3, 10 kΩ pull-down, pressed = HIGH), **D9** = green LED, **D10** = red LED.
+
 With 7 sensors one pin is free. Proposal: route it to a small push button (to GND, internal pull-up) for the
 teach-in idea from the workbook, or at least to a solder pad so a button can be added later.
 
@@ -166,27 +169,29 @@ Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-
 
 ### 4.1 Anchor board (XIAO MG24 carrier)
 
-- XIAO MG24 soldered flat onto the carrier using its castellated edge pads. Use a footprint that matches the MG24 exactly,
-  or leave out the bottom pads and solder the battery wires directly to BAT+/BAT− of the XIAO.
+- XIAO MG24 on pin headers (Laurin, 2026-12-15: SMD symbol with the `XIAO-MG24-DIP` footprint). The battery wires are
+  soldered directly to the BAT pads under the XIAO; BAT is not routed on the PCB.
 - Keep the XIAO's on-board antenna area free of copper (keepout on all layers).
-- Battery (3.7 V, 200 mAh) on a 2-pin connector; check the battery's polarity before fixing the footprint.
+- Battery (3.7 V, 200 mAh) soldered directly to the XIAO (see above), no connector on the PCB.
 - P-MOSFET **DMG2301L-7** (SOT-23, Diodes; replaces the AO3401A, which is not sold at Mouser) switches `3V3_SENS` from a GPIO; 10 kΩ gate pull-up to 3V3 (sensors off by default).
   **Solder jumper JP1 across source–drain** so the sensors can also run without the MOSFET (see section 2, power).
 - 10 µF + 100 nF on 3V3.
 - Connection to the distribution board: **two JST XH connectors** (Laurin has XH up to 5-pin, 2026-12-13), 9 wires in total:
-  - **J1, 5-pin**: GND, 3V3_SENS, OUT1, OUT2, OUT3
-  - **J4, 4-pin**: OUT4, OUT5, OUT6, OUT7
+  - **5-pin `L2RfF_3V3_GND1_D1_D2_D3`**: pin 1 OUT3, 2 OUT2, 3 OUT1, 4 GND, 5 3V3_SENS
+  - **4-pin `L2RfF_D4_D5_D6_D7`**: pin 1 OUT7, 2 OUT6, 3 OUT5, 4 OUT4
+  - Naming "L2RfF" = left to right from the front (pin n … pin 1). Cables are 1:1 (pin n = pin n).
   Different pin counts on purpose, so the two plugs cannot be swapped (a swapped 5-pin pair could short 3V3_SENS to GND).
   One GND return is enough at about 15 mA.
-- Connector to the LED board: **3-pin JST XH**: LED_G, LED_R, GND.
-- Optional push button (teach-in) on the free pin, to GND, with a solder-pad alternative.
+- Connector to the LED board: **3-pin JST XH `L2RfF_D9_D10_GND1`**: pin 1 GND, 2 LED_R (D10), 3 LED_G (D9).
+- Teach-in push button on D8 (to 3V3, 10 kΩ pull-down).
 - Pin use: 7 × ADC (sensors), 2 × GPIO (LEDs), 1 × GPIO (MOSFET gate), 1 × button = D0–D10. The order of OUT1–OUT7 is mirrored
   between left and right hand; the firmware remaps it with a left/right setting.
 
 ### 4.2 Distribution board (back of hand, passive)
 
-- 2 XH inputs from the anchor: 5-pin (GND, 3V3_SENS, OUT1–3) and 4-pin (OUT4–7), matching the anchor.
-- 7 × 3-pin XH outputs: 3V3_SENS, GND, OUTn. The wrist sensor also connects here with a short cable back towards the wrist
+- Schematic: `hardware/benchmaster-glove/PCB-Design/distribution.kicad_sch` (J201–J209, C201).
+- 2 XH inputs from the anchor: J201 5-pin and J202 4-pin, same pin numbering as the anchor connectors.
+- 7 × 3-pin XH outputs J203–J209: pin 1 3V3_SENS, 2 GND, 3 OUTn (OUT1 … OUT7). The wrist sensor also connects here with a short cable back towards the wrist
   (or, alternatively, directly to the anchor if that is easier to route).
 - 10 µF bulk capacitor on 3V3_SENS (0603, optional).
 - Only connectors and copper; use side-entry headers (S3B-XH-A, S4B-XH-A, S5B-XH-A) to keep it flat on the glove.
@@ -201,8 +206,9 @@ Four kinds of boards, all on **one 90 × 90 mm board** (course limit since 2026-
 
 ### 4.4 LED board
 
+- Schematic: `hardware/benchmaster-glove/PCB-Design/led.kicad_sch` (J301, J302, R301, R302, D301, D302).
 - 1 × LTST-C171KGKT (green, 0805) + 150 Ω, 1 × LTST-C191KRKT (red, 0603) + 330 Ω, all hand-soldered.
-- Two 3-pin connector footprints (LED_G, LED_R, GND), one on each side; only one is used per hand.
+- Two 3-pin connector footprints J301/J302 (pin 1 GND, 2 LED_R, 3 LED_G), one on each side; only one is used per hand.
 - About 15 × 10 mm.
 
 ### 4.5 Panel
