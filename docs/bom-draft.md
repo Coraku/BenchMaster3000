@@ -7,6 +7,8 @@ Prices and stock were checked on 2026-12-15 (DigiKey/Mouser product pages, curre
 check stock again on the order day.
 
 Concept and reasoning: [design-notes.md](design-notes.md).
+Course parts list (Exercise 5b, with Mouser and DigiKey order numbers): [parts-list/2702126_parts.xlsx](parts-list/2702126_parts.xlsx).
+Quantities there (Laurin, 15.12.): 15 Hall sensors, 15 THT capacitors, 20 magnets.
 
 ## Already available
 
@@ -97,6 +99,6 @@ Wiring details per part: [kicad-tutorial.md](kicad-tutorial.md), section 4.
 
 ## Rough cost (without PCB and connectors)
 
-Sensors (10 × DRV5055A3) about €6.50, magnets (15 × 9098) about €5.50, THT capacitors (10) about €1.50,
-LEDs (2 × 3), MOSFET (3) and SMD capacitors (5 + 5) about €3–4 at qty-10 prices. **Total about €17–18** plus shipping
+Sensors (15 × DRV5055A3) about €8, magnets (20 × 9098) about €6.60, THT capacitors (15) about €1.50,
+LEDs (2 × 3), MOSFET (3) and SMD capacitors (5 + 5) about €3–4 at qty-10 prices. **Total about €21** (see the parts list) plus shipping
 (DigiKey and Mouser ship free to Germany above a minimum order value, check the current threshold) and the bare PCB order.
