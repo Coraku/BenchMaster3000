@@ -91,20 +91,20 @@ Jedes Symbol bekommt diese Felder (Doppelklick → *Fields*):
 
 ### 4.1 Anker-Platine (anchor.kicad_sch)
 
-| Ref | Symbol (KiCad-Lib) | Wert | Footprint | Woher |
-|-----|-------------------|------|-----------|------------|
-| U1 | Seeed-Lib: XIAO (SMD) | XIAO MG24 Sense | Seeed XIAO SMD-Footprint, passend zum MG24 (oder ohne Bottom-Pads, Akku dann direkt an den XIAO) | selbst löten |
-| Q1 | `Transistor_FET:DMG2301L` (falls nicht vorhanden: `Transistor_FET:AO3401A`, gleiche Pinbelegung) | DMG2301L-7 | `Package_TO_SOT_SMD:SOT-23` | DigiKey/Mouser |
-| JP1 | `Jumper:SolderJumper_2_Open` | Brücke Source–Drain von Q1 | `Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm` | Footprint, nicht bestückt |
-| R1 | `Device:R` | 10 kΩ (Gate-Pull-up) | `Resistor_SMD:R_0603_1608Metric` (Bauform deines Sample-Books!) | Sample-Book |
-| R2 | `Device:R` | 100 Ω (Gate-Serienwiderstand, optional) | R_0603 | Sample-Book |
-| C1 | `Device:C` | 10 µF (3V3 bulk) | `Capacitor_SMD:C_0603_1608Metric` | DigiKey/Mouser (KEMET C0603C106M9PACTU) |
-| C2 | `Device:C` | 100 nF (3V3) | C_0603 | DigiKey/Mouser (KEMET C0603C104K5RACTU) |
-| J1 | `Connector_Generic:Conn_01x05` | Verteiler-Kabel A: GND, 3V3_SENS, OUT1–3 | `Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal` (oder `B5B-XH-A…Vertical`) | selbst löten |
-| J4 | `Connector_Generic:Conn_01x04` | Verteiler-Kabel B: OUT4–7 | `Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal` | selbst löten |
-| SW1 | `Switch:SW_Push` | Teach-in-Knopf (optional) | z. B. `Button_Switch_THT:SW_PUSH_6mm` (oder nur 2 Lötpads) | selbst löten |
-| J2 | `Connector_Generic:Conn_01x03` | LED-Platine | `Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal` | selbst löten |
-| J3 | `Connector_Generic:Conn_01x02` | Akku | passend zum Akku-Stecker (z. B. JST PH 2-pol.), Polarität am Akku nachmessen | selbst löten |
+| Ref | Symbol (KiCad-Lib)                                                                               | Wert                                     | Footprint                                                                                        | Woher                                   |
+| --- | ------------------------------------------------------------------------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| U1  | Seeed-Lib: XIAO (SMD)                                                                            | XIAO MG24 Sense                          | Seeed XIAO SMD-Footprint, passend zum MG24 (oder ohne Bottom-Pads, Akku dann direkt an den XIAO) | selbst löten                            |
+| Q1  | `Transistor_FET:DMG2301L` (falls nicht vorhanden: `Transistor_FET:AO3401A`, gleiche Pinbelegung) | DMG2301L-7                               | `Package_TO_SOT_SMD:SOT-23`                                                                      | DigiKey/Mouser                          |
+| JP1 | `Jumper:SolderJumper_2_Open`                                                                     | Brücke Source–Drain von Q1               | `Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm`                                          | Footprint, nicht bestückt               |
+| R1  | `Device:R`                                                                                       | 10 kΩ (Gate-Pull-up)                     | `Resistor_SMD:R_0603_1608Metric` (Bauform deines Sample-Books!)                                  | Sample-Book                             |
+| R2  | `Device:R`                                                                                       | 100 Ω (Gate-Serienwiderstand, optional)  | R_0603                                                                                           | Sample-Book                             |
+| C1  | `Device:C`                                                                                       | 10 µF (3V3 bulk)                         | `Capacitor_SMD:C_0603_1608Metric`                                                                | DigiKey/Mouser (KEMET C0603C106M9PACTU) |
+| C2  | `Device:C`                                                                                       | 100 nF (3V3)                             | C_0603                                                                                           | DigiKey/Mouser (KEMET C0603C104K5RACTU) |
+| J1  | `Connector_Generic:Conn_01x05`                                                                   | Verteiler-Kabel A: GND, 3V3_SENS, OUT1–3 | `Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal` (oder `B5B-XH-A…Vertical`)               | selbst löten                            |
+| J4  | `Connector_Generic:Conn_01x04`                                                                   | Verteiler-Kabel B: OUT4–7                | `Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal`                                          | selbst löten                            |
+| SW1 | `Switch:SW_Push`                                                                                 | Teach-in-Knopf (optional)                | z. B. `Button_Switch_THT:SW_PUSH_6mm` (oder nur 2 Lötpads)                                       | selbst löten                            |
+| J2  | `Connector_Generic:Conn_01x03`                                                                   | LED-Platine                              | `Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal`                                          | selbst löten                            |
+| J3  | `Connector_Generic:Conn_01x02`                                                                   | Akku                                     | passend zum Akku-Stecker (z. B. JST PH 2-pol.), Polarität am Akku nachmessen                     | selbst löten                            |
 
 Verdrahtung Anker:
 - XIAO `3V3` → C1, C2 → **Source** von Q1. Q1 **Drain** → Netz `3V3_SENS` → J1 Pin 2.
