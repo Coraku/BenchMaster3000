@@ -2843,16 +2843,6 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 115.57) (xy 99.06 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08309d2b-2f6b-49f3-a1c8-218d8419ed30")
-	)
-	(wire
-		(pts
 			(xy 85.09 96.52) (xy 88.9 96.52)
 		)
 		(stroke
@@ -2943,6 +2933,16 @@
 	)
 	(wire
 		(pts
+			(xy 83.82 133.35) (xy 90.17 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45c07e08-710c-4647-ac41-abdf95860ddd")
+	)
+	(wire
+		(pts
 			(xy 182.88 113.03) (xy 182.88 121.92)
 		)
 		(stroke
@@ -2990,26 +2990,6 @@
 			(type default)
 		)
 		(uuid "66886a02-307e-4a2f-a5d6-3ebb5095fe16")
-	)
-	(wire
-		(pts
-			(xy 96.52 113.03) (xy 83.82 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67055d1f-ec45-4c8e-813f-69cb54c2fdde")
-	)
-	(wire
-		(pts
-			(xy 99.06 111.76) (xy 99.06 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74931c75-0721-404e-aba3-189244d52015")
 	)
 	(wire
 		(pts
@@ -3080,16 +3060,6 @@
 			(type default)
 		)
 		(uuid "9c459e67-e639-40be-a2fd-bc4a25bd8a6f")
-	)
-	(wire
-		(pts
-			(xy 111.76 107.95) (xy 96.52 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e1b02ca-b0ca-4089-8a2d-6ce029ef2b16")
 	)
 	(wire
 		(pts
@@ -3203,16 +3173,6 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 111.76) (xy 99.06 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d90a9424-0c53-43b5-90fb-6d6852f83956")
-	)
-	(wire
-		(pts
 			(xy 208.28 120.65) (xy 208.28 118.11)
 		)
 		(stroke
@@ -3220,16 +3180,6 @@
 			(type default)
 		)
 		(uuid "e25413d7-38e4-46e5-b829-9a96bc07ebc6")
-	)
-	(wire
-		(pts
-			(xy 96.52 107.95) (xy 96.52 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e797ae89-7aa1-47d3-9e51-43a6bddfbfe9")
 	)
 	(wire
 		(pts
@@ -3261,6 +3211,26 @@
 		)
 		(uuid "fdc3af5c-62d3-4fc5-93a4-d7e2fbc8bc04")
 	)
+	(label "OUT9"
+		(at 83.82 128.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "01c6c4c7-6c37-4c8a-a4c7-de41ef30de9c")
+	)
+	(label "OUT10"
+		(at 111.76 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "29a97122-7154-4279-bc80-722918e6e9c8")
+	)
 	(label "OUT7"
 		(at 190.5 78.74 0)
 		(effects
@@ -3271,6 +3241,26 @@
 		)
 		(uuid "320be5bd-83b4-4a6c-b133-2ee651567e70")
 	)
+	(label "OUT10"
+		(at 83.82 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "49d01ac1-18ff-4350-a445-91ae5c7a2a8f")
+	)
+	(label "OUT10"
+		(at 83.82 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d335251-a840-4987-a9df-fc513108772d")
+	)
 	(label "OUT7"
 		(at 111.76 100.33 0)
 		(effects
@@ -3280,6 +3270,26 @@
 			(justify left bottom)
 		)
 		(uuid "af8396af-cd1c-4f95-9d8b-fa3eeea42f1b")
+	)
+	(label "OUT9"
+		(at 83.82 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc6ce8e1-1cc4-4b1e-8228-540c76653135")
+	)
+	(label "OUT9"
+		(at 111.76 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddc809bf-f943-480c-bf7c-521dad5cf9da")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3847,6 +3857,89 @@
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
 					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 78.74 130.81 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "423d5931-49cc-4a50-bf62-dfec3eaf2bb3")
+		(property "Reference" "L2RfF_D9_D10_GND12"
+			(at 78.74 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x03"
+			(at 78.74 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal"
+			(at 78.74 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 78.74 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "5d2c900a-0086-4a0a-a7de-f84cabe0cf5a")
+		)
+		(pin "1"
+			(uuid "abd3e925-a8a1-4dbe-9a44-7e8182c4faf0")
+		)
+		(pin "2"
+			(uuid "a4ca39f4-0c9a-4d6a-aaec-1a43375335a7")
+		)
+		(instances
+			(project "PCB-Design"
+				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
+					(reference "L2RfF_D9_D10_GND12")
 					(unit 1)
 				)
 			)
@@ -4844,7 +4937,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "XIAO-MG24-SMD"
+		(property "Value" "XIAO-MG24-DIP"
 			(at 141.5481 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5005,7 +5098,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e8055258-8004-40a1-93af-9bceddd626e3")
-		(property "Reference" "L2RfF_D9_D10_GND1"
+		(property "Reference" "L2RfF_D9_D10_GND11"
 			(at 78.74 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5070,7 +5163,7 @@
 		(instances
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
-					(reference "L2RfF_D9_D10_GND1")
+					(reference "L2RfF_D9_D10_GND11")
 					(unit 1)
 				)
 			)
@@ -5229,6 +5322,85 @@
 			(project "PCB-Design"
 				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
 					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 90.17 133.35 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f2e0eea1-dca0-4619-916a-564d68a6ff87")
+		(property "Reference" "#PWR010"
+			(at 96.52 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND1"
+			(at 93.98 133.3499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.17 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.17 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 90.17 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "520d711a-67a1-4c49-9fa7-07f6ca46223a")
+		)
+		(instances
+			(project "PCB-Design"
+				(path "/91cf6ea9-c37e-41f7-a05c-ffcfd3bbd711/55df0242-7c45-4eb6-acca-fc9013b1870c"
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
