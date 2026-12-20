@@ -6,7 +6,7 @@ Name: Laurin Lack, matriculation number 2702126 (also on the silkscreen of both 
 |---|---|
 | `PCB-Design/` | Laurin's original working project, unchanged. |
 | `PCB_own_routing/` | Laurin's placement and routing, prepared for submission: name + matriculation number on the silkscreen, two dangling track stubs removed, U1 reference text 0.8 mm, library paths relative (`${KIPRJMOD}/../../libs`). Gerbers: `gerber/` and `2702126_PCB_own_routing_gerber.zip`. |
-| `PCB_opus_routing/` | Alternative layout by Claude from the same schematics, autorouted with Freerouting 2.4.1. Gerbers: `gerber/` and `2702126_PCB_opus_routing_gerber.zip`. |
+| `PCB_opus_routing/` | Alternative layout by Claude from the same schematics, autorouted with Freerouting 2.4.1. Gerbers: `gerber/` and `2702126_PCB_opus_routing_gerber.zip` (Gerbers only, for the manufacturer). Course submission: `2702126_PCB_opus_routing_submission.zip` (Gerbers + KiCad project with libs + schematic PDF). |
 
 Both use the same schematics (anchor, distribution, LED board) and the same footprints.
 
