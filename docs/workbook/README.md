@@ -371,15 +371,26 @@ You design a small add-on board that plugs onto your XIAO MG24 Sense and carries
 
 | Reference | Part (supplier, order no.) | Package (THT preferred) | Why I need it |
 |-----------|----------------------------|-------------------------|---------------|
-|           |                            |                         |               |
-|           |                            |                         |               |
-|           |                            |                         |               |
-|           |                            |                         |               |
-|           |                            |                         |               |
+| U1 | Seeed Studio XIAO MG24 Sense (already available) | Module, through-hole pin rows (DIP footprint) | MCU with BLE, built-in IMU and LiPo charging; reads the 7 Hall sensors on D1–D7 |
+| Q1 | P-channel MOSFET Diodes DMG2301L-7 (Mouser 621-DMG2301L-7, DigiKey DMG2301L-7DICT-ND) | SOT-23 | Switches the 3.3 V supply of the Hall sensors (D0 = SENS_EN), so they only draw current while measuring |
+| R1 | 10 kΩ, Yageo RC0603FR-0710KL (Mouser 603-RC0603FR-0710KL, DigiKey 311-10.0KHRCT-ND) | 0603 | Gate pull-up of Q1: sensors stay off while the pin is not driven |
+| R2 | 100 Ω, Yageo RC0603FR-07100RL (Mouser 603-RC0603FR-07100RL, DigiKey 311-100HRCT-ND) | 0603 | Series resistor between D0 and the gate of Q1 |
+| JP1 | Solder jumper (on the PCB, no part) | – | Bypasses Q1 if the sensors should stay on permanently |
+| SW1 | Tactile push button 6 × 6 mm (standard part) | THT | Teach-in button on D8: save the current grip as "good" |
+| R3 | 10 kΩ, Yageo RC0603FR-0710KL (Mouser 603-RC0603FR-0710KL, DigiKey 311-10.0KHRCT-ND) | 0603 | Pull-down for SW1 |
+| C1, C201 | 10 µF X5R, KEMET C0603C106M9PACTU (Mouser 80-C0603C106M9P, DigiKey 399-C0603C106M9PACTUCT-ND) | 0603 | Bulk capacitor on the switched sensor supply (anchor and distribution board) |
+| C2 | 100 nF X7R, KEMET C0603C104K5RACTU (Mouser 80-C0603C104K5R, DigiKey 399-C0603C104K5RACTUCT-ND) | 0603 | Decoupling on the anchor board |
+| D301 | LED green, Lite-On LTST-C171KGKT (Mouser 859-LTST-C171KGKT, DigiKey 160-1426-1-ND) | 0805 | Positive feedback: grip is good (D9) |
+| D302 | LED red, Lite-On LTST-C191KRKT (Mouser 859-LTST-C191KRKT, DigiKey 160-1447-1-ND) | 0603 | Warning: wrist overextended (D10) |
+| R301 | 150 Ω, Yageo RC0603FR-07150RL (Mouser 603-RC0603FR-07150RL, DigiKey 311-150HRCT-ND) | 0603 | Series resistor green LED |
+| R302 | 330 Ω, Yageo RC0603FR-07330RL (Mouser 603-RC0603FR-07330RL, DigiKey 311-330HRCT-ND) | 0603 | Series resistor red LED |
+| Anchor: 5-pin, 4-pin, 2 × 3-pin; J201 (5-pin), J202 (4-pin), J203–J209 (3-pin); J301, J302 (3-pin) | JST XH side entry S5B-XH-A / S4B-XH-A / S3B-XH-A, 2.50 mm pitch (already available) | THT | Cables anchor ↔ distribution (5 + 4 wires), distribution ↔ 7 sensors, anchor ↔ LED board (connector on both sides so the LED board fits either hand) |
+
+Not on the board, wired to it through J203–J209: one TI DRV5055A3QLPG Hall sensor (Mouser 595-DRV5055A3QLPG, DigiKey 296-49443-ND, TO-92 THT) with a 100 nF THT capacitor TDK FG18X7R1H104KNT06 (Mouser 810-FG18X7R1H104KNT6, DigiKey 445-173265-1-ND) soldered directly to its legs, and a Radial Magnets 9098 magnet (Ø3 × 2.5 mm, diametric, DigiKey 469-9098-ND) on the opposite joint segment.
 
 | Board size (mm) | Mounting holes | Connectors at board edge |
 |-----------------|----------------|--------------------------|
-|                 |                |                          |
+| Panel 85 × 79 (course limit 90 × 90), cut apart along 3 mm lanes into: anchor 48 × 46, distribution 67 × 30, LED board 32.5 × 12 | None; the boards are held by the printed holders (Step 7) | Anchor: USB-C of the XIAO flush at the proximal edge, 5-pin + 4-pin XH towards the distribution board, one 3-pin XH for the LED board on each side. Distribution: 6 sensor connectors (fingers + thumb) on the distal edge, 5-pin + 4-pin inputs and the wrist sensor on the proximal edge. LED board: one 3-pin XH on each end |
 
 ### Checklist before upload
 
