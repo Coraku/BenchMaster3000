@@ -308,7 +308,7 @@ The Peak around Second 72 was induced by flicking the MG24 lightly
 
 #### What the AI wrote, what I changed or fixed myself
 
-Blink, Serial, IMU sensor check are all example scripts from the libraries, so no Ai. But in the scripts, I also just put in the right pins / baude rate, rest is stock.
+Blink, Serial, IMU sensor check are all example scripts from the libraries, so no AI. But in the scripts, I also just put in the right pins / baud rate, rest is stock.
 
 ---
 
@@ -335,8 +335,8 @@ Wear the appliance and:
 
 | Two patterns I noticed                                         | One surprising phenomenon                                                                                           |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| - actively looking at the device on the hand                   | when greeting someone, the hand may be perpendicular to the ground -> this may falsely induce an alarm -> edgecase! |
-| - tension while not knowing how the device will react  exactly |                                                                                                                     |
+| - actively looking at the device on the hand                   | when greeting someone, the hand may be perpendicular to the ground -> this may falsely induce an alarm -> edge case! |
+| - tension while not knowing how the device will react exactly |                                                                                                                     |
 
 #### One design change based on this session (3–5 sentences: what, which observation, what it should improve)
 
@@ -349,7 +349,7 @@ Only notify the user when the arm is orthogonal to the ground. Here we also noti
 | do you have the feeling, that the device helps you think less about training hazards | Likert                      | after a Set, at the end of the workout | trust in the device |
 | do you think the device reacted accordingly                                          | yes/no                      | after the Device actively interrupted  | user satisfaction   |
 | what do you think about the method of signaling the device uses                      | open questions              | after the Device actively interrupted  | user satisfaction   |
-| did you notice the device regularly in a negative way                                | likert                      | after the workout                      | distraction         |
+| did you notice the device regularly in a negative way                                | Likert                      | after the workout                      | distraction         |
 | did you feel any changes in comparison to trainings without the device               | open question               | after the workout                      | behavior Changes    |
 
 ---
@@ -523,10 +523,10 @@ One line per use. Add rows as needed.
 | 15.12.2026 | 6 (PCB, schematic) | Claude Opus 5.5 (Anthropic) | Draw the distribution and LED board schematics to match my anchor board connectors | Generated schematics (passive distribution board with 7 sensor connectors, LED board with 2 LEDs and 2 connectors), ERC without errors in KiCad 10; connector pinouts follow my anchor board. To be checked by me before the layout |
 | 16.12.2026 | 6 (PCB, layout review) | Claude Opus 5.5 (Anthropic) | Review my routed PCB (will it work?) | Placed and routed the PCB myself (PCB_own_routing). The review (ERC/DRC in KiCad 10) found no electrical errors and no unrouted connections; two dangling track stubs were removed and my name and matriculation number added to the silkscreen. Remarks on size, USB access and cut lanes noted, layout left as I designed it |
 | 16.12.2026 | 6 (PCB, alternative layout) | Claude Opus 5.5 (Anthropic) | Design and route an alternative layout from the same schematics (PCB_opus_routing) | Placement by Claude, autorouted with Freerouting, DRC clean. Compact boards, USB at the board edge, connectors facing the cable direction, LED board with connectors on opposite sides so the LED order is the same on both hands. I decide which version is submitted |
-|      |      |      |                  |                           |
-|      |      |      |                  |                           |
-|      |      |      |                  |                           |
-|      |      |      |                  |                           |
+| 12.12.2026 | all (AI policy) | Claude Opus 5.5 (Anthropic) | Is my way of working with the AI in line with the workbook's AI rules; which AI log entries are missing | Answer: allowed (wording, PCB, literature search), but every AI fact must be checked in a source I open myself and every use logged. Led to the missing log entries and the fact-checking checklist |
+| 12.12.2026 | all (fact checking) | Claude Opus 5.5 (Anthropic) | Fact-checking checklist of all factual claims the AI gave me (section 10) | List only; the checking itself is done by me against datasheets and sources (open items stay unticked) |
+| 27.12.2026 | 6 (workbook) | Claude Opus 5.5 (Anthropic) | Fill in the Step 6 parts table and the board size / mounting holes / connectors table from my KiCad project and parts list | Checked by me: submitted layout is PCB_opus_routing, D9 = green and D10 = red, SW1 and R3 entries; schematic and layout screenshots and the checklist are my own |
+| 27.12.2026 | 1–6 (workbook) | Claude Opus 5.5 (Anthropic) | Double-check Steps 1–6, fix spelling, format Steps 1–6 as PDF | Spelling fixes only (AI, baud rate, edge case, Likert); content remarks were reported to me and changed by me only where I agreed |
 |      |      |      |                  |                           |
 
 ---
