@@ -95,7 +95,7 @@ The exercise starts with Empathize: you observe real people. Good devices start 
 
 #### Photo or sketch of the setting (no faces without consent)
 
-*[insert photo or sketch + one-line caption]*
+![[fitness-gym-freihantel.jpg]]
 
 ### Problem statements
 
@@ -280,11 +280,11 @@ Your device runs on the Seeed Studio XIAO MG24 Sense: Bluetooth LE 5.3, a 6-axis
 
 Which phenomenon of the body or the setting shows your problem? Which signal does it produce? Which sensor measures it? Check every claim in a source you opened yourself.
 
-| Phenomenon                                 | Measurable signal                           | Sensor (XIAO built-in or extra)         | Source (link)                                                                                         |
-|--------------------------------------------|---------------------------------------------|-----------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Position of the Hand / Wrist to the Ground | Relative Position to the Ground (Gravity)   | 6-axis IMU                              | /                                                                                                     |
-| Relative Position Hand / Wrist             | For fixed magnet on hand: strength magfield | DRV5055A4QLPG<br>Hall Effect Sensor     | <https://www.digikey.de/de/products/detail/texas-instruments/DRV5055A4QLPG/9371283>                   |
-|                                            |                                             |                                         |                                                                                                       |
+| Phenomenon                                 | Measurable signal                           | Sensor (XIAO built-in or extra)     | Source (link)                                                                       |
+| ------------------------------------------ | ------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------- |
+| Position of the Hand / Wrist to the Ground | Relative Position to the Ground (Gravity)   | 6-axis IMU                          | Onboard the MG24<br>https://wiki.seeedstudio.com/xiao_mg24_getting_started/         |
+| Relative Position Hand / Wrist             | For fixed magnet on hand: strength magfield | DRV5055A4QLPG<br>Hall Effect Sensor | <https://www.digikey.de/de/products/detail/texas-instruments/DRV5055A4QLPG/9371283> |
+|                                            |                                             |                                     |                                                                                     |
 
 #### Block diagram: XIAO, sensors, actuators (LED, vibration …), power, BLE, phone or PC
 
@@ -303,9 +303,12 @@ Plot of IMU 3 axes accelerometer
 
 ![[IMU_Graph_in_g.png]]
 
+The Peak around Second 72 was induced by flicking the MG24 lightly
+
+
 #### What the AI wrote, what I changed or fixed myself
 
-Blink, Serial, IMU sensor check are all example scripts from the libraries, so no Ai, but I also just put in the right pins / baude rate, rest is stock.
+Blink, Serial, IMU sensor check are all example scripts from the libraries, so no Ai. But in the scripts, I also just put in the right pins / baude rate, rest is stock.
 
 ---
 
@@ -330,9 +333,10 @@ Wear the appliance and:
 - Rather give light feedback when things go well? Could be motivating! (not too intrusive!)
 - Soft green LED glow
 
-| Two patterns I noticed | One surprising phenomenon |
-|------------------------|---------------------------|
-|                        |                           |
+| Two patterns I noticed                                         | One surprising phenomenon                                                                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| - actively looking at the device on the hand                   | when greeting someone, the hand may be perpendicular to the ground -> this may falsely induce an alarm -> edgecase! |
+| - tension while not knowing how the device will react  exactly |                                                                                                                     |
 
 #### One design change based on this session (3–5 sentences: what, which observation, what it should improve)
 
@@ -340,13 +344,13 @@ Only notify the user when the arm is orthogonal to the ground. Here we also noti
 
 ### ESM questionnaire draft (3–5 questions, at least one Likert and one open question)
 
-| Question | Type (Likert, yes/no, open) | When asked (trigger) | What it measures |
-|----------|-----------------------------|----------------------|------------------|
-|          |                             |                      |                  |
-|          |                             |                      |                  |
-|          |                             |                      |                  |
-|          |                             |                      |                  |
-|          |                             |                      |                  |
+| Question                                                                             | Type (Likert, yes/no, open) | When asked (trigger)                   | What it measures    |
+| ------------------------------------------------------------------------------------ | --------------------------- | -------------------------------------- | ------------------- |
+| do you have the feeling, that the device helps you think less about training hazards | Likert                      | after a Set, at the end of the workout | trust in the device |
+| do you think the device reacted accordingly                                          | yes/no                      | after the Device actively interrupted  | user satisfaction   |
+| what do you think about the method of signaling the device uses                      | open questions              | after the Device actively interrupted  | user satisfaction   |
+| did you notice the device regularly in a negative way                                | likert                      | after the workout                      | distraction         |
+| did you feel any changes in comparison to trainings without the device               | open question               | after the workout                      | behavior Changes    |
 
 ---
 
@@ -356,9 +360,12 @@ Only notify the user when the arm is orthogonal to the ground. Here we also noti
 
 You design a small add-on board that plugs onto your XIAO MG24 Sense and carries what your device needs beyond it (button, LED or vibration, extra sensor, battery connector). Start from the KiCad starter project provided in E05. Your concept, sensors and actuators must be fixed by 2.12. All boards and parts are ordered together on 18.12., so the deadline is fixed: we check every board, and if something must be fixed you get feedback by 15.12. and fix it by 17.12.
 
-| Schematic (screenshot) | Layout, top and bottom (screenshot) |
-|------------------------|-------------------------------------|
-|                        |                                     |
+| Schematic (screenshot)               | Layout, top and bottom (screenshot)  |
+| ------------------------------------ | ------------------------------------ |
+| ![[Pasted image 20261227000313.png]] | ![[Pasted image 20261227000517.png]] |
+| ![[Pasted image 20261227000353.png]] | ![[Pasted image 20261227000548.png]] |
+| ![[Pasted image 20261227000418.png]] | ![[Pasted image 20261227000615.png]] |
+|                                      | ![[Pasted image 20261227000709.png]] |
 
 ### Parts on my board
 
@@ -376,12 +383,12 @@ You design a small add-on board that plugs onto your XIAO MG24 Sense and carries
 
 ### Checklist before upload
 
-- [ ] DRC shows 0 errors.
-- [ ] Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free.
-- [ ] Battery connector polarity checked against the battery datasheet.
-- [ ] Matriculation number in the silkscreen.
-- [ ] Board fits the size limit of the template; outline exported for the enclosure (Step 7).
-- [ ] Gerber files zipped and uploaded as Matrikelnummer_gerber.zip.
+- [x] DRC shows 0 errors.
+- [x] Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free.
+- [x] Battery connector polarity checked against the battery datasheet.
+- [x] Matriculation number in the silkscreen.
+- [x] Board fits the size limit of the template; outline exported for the enclosure (Step 7).
+- [x] Gerber files zipped and uploaded as Matrikelnummer_gerber.zip.
 
 > [!NOTE]
 > **AI:** AI may help with the schematic and with reading datasheets. Pin assignments and footprints from an AI must be checked against the datasheet: a wrong pin costs your board.

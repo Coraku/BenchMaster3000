@@ -21,7 +21,7 @@ The dates printed in the workbook template are not the ones that apply. These ar
 
 ## Step 1 – Observe and find the problem
 
-- [ ] **[WB]** Photo or sketch of the setting (gym, no faces without consent) with a one-line caption
+- [x] **[WB]** Photo or sketch of the setting (gym, no faces without consent) with a one-line caption
 - [ ] **[+]** Fill the three empty rows of the observation log (the template only asks for at least 20 minutes of observation, not a fixed number of rows)
 - [ ] **[+]** Score problem 3 in the decision matrix too (it is a problem statement but not scored)
 - [ ] **[+]** Score "Sensing possible" for problem 1 as 4 instead of 5 (AI feedback in Step 2: more honest before anything was tested)
@@ -39,7 +39,7 @@ The dates printed in the workbook template are not the ones that apply. These ar
 
 ## Step 4 – Sensing and firmware
 
-- [ ] **[WB]** Source for every claim in the phenomenon table: the IMU row has "/" (e.g. XIAO MG24 Sense wiki / LSM6DS3 datasheet)
+- [x] **[WB]** Source for every claim in the phenomenon table: the IMU row has "/" (e.g. XIAO MG24 Sense wiki / LSM6DS3 datasheet)
 - [ ] **[+]** For the Hall row, link the DRV5055 datasheet instead of only the shop page, and update the part to DRV5055A3 (the table still says A4)
 - [ ] **[+]** Add rows for the feedback (red/green LEDs) and for the joint angle via magnet + Hall sensor per joint
 - [ ] **[WB]** Block diagram: XIAO, sensors, actuators, power, BLE. **[+]** Update it to the current design (7 Hall sensors directly on ADC pins, P-MOSFET power switch with bypass jumper, separate LED board with 2 LEDs, 200 mAh battery)
@@ -47,14 +47,14 @@ The dates printed in the workbook template are not the ones that apply. These ar
 - [ ] **[WB]** Read the sensor values the device needs (software, later)
 - [ ] **[WB]** Give feedback to the user (software, later)
 - [ ] **[WB]** Code in the repository (software, later)
-- [ ] **[WB]** "How I checked that the readings are right" (e.g. the existing IMU plot `IMU_Graph_in_g.png`)
-- [ ] **[WB]** "What the AI wrote, what I changed or fixed myself"
+- [x] **[WB]** "How I checked that the readings are right" (e.g. the existing IMU plot `IMU_Graph_in_g.png`)
+- [x] **[WB]** "What the AI wrote, what I changed or fixed myself"
 
 ## Step 5 – Formative study
 
 - [x] **[WB]** Task, protocol and one design change are filled in
-- [ ] **[WB]** "Two patterns I noticed" and "One surprising phenomenon"
-- [ ] **[WB]** ESM questionnaire draft: 3–5 questions, at least one Likert and one open question, with trigger and what it measures
+- [x] **[WB]** "Two patterns I noticed" and "One surprising phenomenon"
+- [x] **[WB]** ESM questionnaire draft: 3–5 questions, at least one Likert and one open question, with trigger and what it measures
 
 ## Step 6 – PCB (most important, one chance)
 

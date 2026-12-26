@@ -13,12 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/kicad-tutorial.md",
+                "file": "docs/workbook/README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "kicad-tutorial"
+              "title": "README"
+            }
+          },
+          {
+            "id": "5d763489bf04b50c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "docs/workbook/TODO.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "TODO"
             }
           }
         ]
@@ -83,8 +97,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "4d1a96d6eeb40fb7",
@@ -191,6 +204,24 @@
   },
   "active": "e1569e352e00b0a0",
   "lastOpenFiles": [
+    "Pasted image 20261227000709.png",
+    "Pasted image 20261227000615.png",
+    "Pasted image 20261227000548.png",
+    "Pasted image 20261227000517.png",
+    "Pasted image 20261227000418.png",
+    "Pasted image 20261227000353.png",
+    "docs/workbook/images/Pasted image 20261227000313.png",
+    "hardware/benchmaster-glove/PCB_opus_routing/~PCB-Design.kicad_sch.lck",
+    "hardware/benchmaster-glove/PCB_opus_routing/~PCB-Design.kicad_pcb.lck",
+    "hardware/benchmaster-glove/PCB_opus_routing/~PCB-Design.kicad_pro.lck",
+    "docs/workbook/TODO.md",
+    "docs/workbook/README.md",
+    "docs/workbook/images/fitness-gym-freihantel.jpg",
+    "docs/workbook/fitness-gym-freihantel.jpg",
+    "docs/fitness-gym-freihantel.jpg",
+    "fitness-gym-freihantel.jpg",
+    "README.md",
+    "docs/kicad-tutorial.md",
     "hardware/benchmaster-glove/PCB-Design/~PCB-Design.kicad_sch.lck",
     "hardware/benchmaster-glove/PCB-Design/led.kicad_sch",
     "hardware/benchmaster-glove/PCB-Design/distribution.kicad_sch",
@@ -198,16 +229,7 @@
     "hardware/benchmaster-glove/PCB-Design/PCB-Design.kicad_prl",
     "hardware/libs/Seeed_Studio_XIAO_Series.pretty/XIAO-MG24-SMD.kicad_mod",
     "hardware/libs/Seeed_Studio_XIAO_Series.pretty/XIAO-MG24-DIP.kicad_mod",
-    "hardware/libs/Seeed_Studio_XIAO_Series.kicad_sym",
-    "hardware/libs/Seeed_Studio_XIAO_Series.pretty/Seeed_Studio_XIAO_Series.kicad_sym",
-    "hardware/libs/Seeed_Studio_XIAO_Series.pretty",
-    "hardware/libs",
     "docs/bom-draft.md",
-    "docs/design-notes.md",
-    "docs/kicad-tutorial.md",
-    "docs/workbook/README.md",
-    "docs/workbook/TODO.md",
-    "docs/workbook/images/IMU_Graph_in_g.png",
-    "README.md"
+    "docs/design-notes.md"
   ]
 }
