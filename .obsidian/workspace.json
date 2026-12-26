@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "docs/workbook/TODO.md",
+                "file": "docs/workbook/README.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "TODO"
+              "title": "README"
             }
           },
           {
@@ -207,6 +207,8 @@
   },
   "active": "e1569e352e00b0a0",
   "lastOpenFiles": [
+    "docs/workbook/2702126_Workbook.pdf",
+    "docs/workbook/TODO.md",
     "docs/workbook/README.md",
     "Pasted image 20261227000709.png",
     "Pasted image 20261227000615.png",
@@ -218,7 +220,6 @@
     "hardware/benchmaster-glove/PCB_opus_routing/~PCB-Design.kicad_sch.lck",
     "hardware/benchmaster-glove/PCB_opus_routing/~PCB-Design.kicad_pcb.lck",
     "hardware/benchmaster-glove/PCB_opus_routing/~PCB-Design.kicad_pro.lck",
-    "docs/workbook/TODO.md",
     "docs/workbook/images/fitness-gym-freihantel.jpg",
     "docs/workbook/fitness-gym-freihantel.jpg",
     "docs/fitness-gym-freihantel.jpg",

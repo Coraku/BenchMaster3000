@@ -161,9 +161,9 @@ The 10+10 method: first many different concepts, then many variations of the bes
 
 **4. Magnetic Encoders**
 
-- No Mechanical Interaction
-- Sensor Cheap
-- Would be a satisfactory solution (I assume)
+No Mechanical Interaction mean less impairment, less wear.
+Sensor is Cheap and widely used, so I assume it to be robust and reliable.
+Would be a satisfactory solution, as it would solve the problem without creating a lot of extra problems.
 
 ### 10 variations of the chosen concept (photo)
 
@@ -398,7 +398,7 @@ Not on the board, wired to it through J203–J209: one TI DRV5055A3QLPG Hall sen
 - [x] Add-on stacks correctly on the XIAO (pin rows checked in the 3D view, not mirrored); USB-C stays free.
 - [x] Battery connector polarity checked against the battery datasheet.
 - [x] Matriculation number in the silkscreen.
-- [x] Board fits the size limit of the template; outline exported for the enclosure (Step 7).
+- [ ] Board fits the size limit of the template; outline exported for the enclosure (Step 7).
 - [x] Gerber files zipped and uploaded as Matrikelnummer_gerber.zip.
 
 > [!NOTE]
